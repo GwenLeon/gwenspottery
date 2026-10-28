@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-label="Highlight Über mich">
+  <title>Highlight Über mich</title>
+  <rect width="1080" height="1080" fill="#EDE8E1"/>
+  <g aria-hidden="true" fill="none" stroke="#65605A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M452 330 H628 V400 Q628 470 540 470 Q452 470 452 400 Z"/>
+    <path d="M628 352 H648 Q670 352 670 374 Q670 396 648 396 H628"/>
+    <path d="M436 484 H644"/>
+    <path d="M524 296 Q516 282 524 268"/>
+    <path d="M556 296 Q548 282 556 268"/>
+  </g>
+  <text x="540" y="640" text-anchor="middle" font-family="Georgia, serif" font-size="96" fill="#33302C">Über mich</text>
+</svg>

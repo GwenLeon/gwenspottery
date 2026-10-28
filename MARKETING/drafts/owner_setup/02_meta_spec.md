@@ -32,7 +32,7 @@ Erneuerung:
 
 * Gwen erneuert das Token alle 50 Tage. Das Token läuft etwa 60 Tage, damit bleiben 10 Tage Puffer.
 * Gwen setzt sich selbst eine Kalendererinnerung alle 50 Tage. Die Erinnerung legt Gwen selbst an, kein Agent legt sie an.
-* Vergisst Gwen die Erneuerung, stoppt die automatische Auslesung der Insights für Karte G. Die Warteschlange in Meta Business Suite läuft weiter.
+* Vergisst Gwen die Erneuerung, stoppt die automatische Auslesung der Insights für Karte G. Die Warteschlange in Meta Business Suite läuft weiter (Annahme, nicht geprüft).
 * Nach jeder Erneuerung notiert Gwen das neue Ablaufdatum.
 
 ## UI Labels
@@ -87,3 +87,25 @@ Hintergrund Regel für alle Bilder dieser Karte:
 1. Ordner: Passt dir der Ordner MARKETING/assets/insights_woche/ mit den drei Dateinamen? A) Ja B) Nein, ich nenne einen anderen Ordner. Owner: Gwen. Human Gate: Bestätigst du den Ordner?
 2. Speicherort: Bist du einverstanden, dass das Token nur bei dir liegt und nie im Chat, in einer Projektdatei oder im Repository? A) Ja B) Nein, ich nenne einen anderen Ort. Owner: Gwen. Human Gate: Bestätigst du den Speicherort?
 3. Bildregeln: Sollen Straßenschilder, E Mail Adresse und Telefonnummer als neue Regeln für alle Bilder gelten? A) Ja B) Nein. Owner: Gwen. Human Gate: Nimmst du die drei neuen Regeln an?
+
+## Karte M0
+
+**Titel:** Spec Meta bestätigen
+
+**Warum:** Ich habe den Spec für die Karten E, F und G geschrieben. Bevor die Inhaltsaufgabe startet, brauche ich dein Ja zu den drei Fragen unter „Offen für Gwen“: der Ordner für die Insights Bilder, der Speicherort für das Token und die drei neuen Bildregeln. Erst nach deiner Antwort schreibe ich die Kartentexte für E, F und G. Nichts wird angelegt, eingeloggt oder gesendet.
+
+**Human Gate:** Bestätigst du den Spec?
+
+**Dauer (Minuten):** 10 (Schätzung, bitte selbst einschätzen)
+
+**Schritte:**
+1. Lies diesen Spec von oben nach unten. Achte besonders auf die Abschnitte „Token“ und „Speicherung“.
+2. Lies den Abschnitt „UI Labels“. Alles mit dem Zusatz (bitte in der App prüfen) prüfst du später selbst in der App. Jetzt musst du in Meta nichts öffnen.
+3. Beantworte die drei Fragen unter „Offen für Gwen“ im Chat mit A oder B. Bei B nennst du kurz, was stattdessen gelten soll.
+4. Schreib kein Token und kein Passwort in den Chat. Das Token bleibt bei dir.
+
+**Fertig wenn:**
+- Du hast alle drei Fragen unter „Offen für Gwen“ mit A oder B beantwortet.
+- Jede Antwort B nennt den anderen Ordner, Ort oder die andere Regel.
+
+**Rückmeldung an uns:** Schreib uns im Chat „Spec Meta ok“, wenn alles passt. Schreib „Spec Meta Frage“, wenn ein Punkt offen ist, und nenne die Nummer der Frage.

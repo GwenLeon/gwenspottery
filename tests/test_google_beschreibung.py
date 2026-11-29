@@ -7,7 +7,8 @@ LIMIT = 750
 
 FORBIDDEN_TERMS = [
     "shop", "versand", "versende", "verschick", "etsy", "pinterest",
-    "rabatt", "prozent", "gutschein", "angebot", "adresse", "straße",
+    "rabatt", "prozent", "prozent auf", "gutschein", "gutscheincode",
+    "reduziert", "aktionspreis", "angebot", "adresse", "straße",
     "strasse", "olivgrün", "intern", "preis", "€", "euro",
 ]
 
@@ -21,21 +22,27 @@ RULE_IDS = [
     "brand_voice",
 ]
 
+SERVICE_AREA_NOTE = (
+    "Hinweis: Im Google Unternehmensprofil ist das Einzugsgebiet noch auf ganz "
+    "Deutschland eingestellt. Es muss auf Hamburg begrenzt werden. Diese Änderung "
+    "ist eine eigene Human Gate Karte für Gwen und nicht Teil dieser Aufgabe."
+)
+
 
 def text():
     return DRAFT.read_text(encoding="utf-8")
 
 
 def description():
-    blocks = re.findall(r"^```\n(.*?)^```$", text(), flags=re.M | re.S)
-    assert len(blocks) == 1
-    return blocks[0].strip()
+    match = re.search(r"^## Text\n\n(.*?)\n\nZeichenzahl: \d+$", text(), flags=re.M | re.S)
+    assert match, "Text section or count line missing"
+    return match.group(1).strip()
 
 
 def test_description_within_limit_and_count_stated():
     desc = description()
     assert len(desc) <= LIMIT
-    stated = re.search(r"Zeichenzahl des Textes: (\d+) Zeichen", text())
+    stated = re.search(r"^Zeichenzahl: (\d+)$", text(), flags=re.M)
     assert stated, "count line missing"
     assert int(stated.group(1)) == len(desc)
 
@@ -45,15 +52,14 @@ def test_required_facts_present():
     for term in [
         "Hamburg",
         "Schilfgrün",
-        "An der Nordsee",
         "Unikat",
-        "spülmaschinenfest",
-        "mikrowellenfest",
-        "persönlich in Hamburg",
+        "spülmaschinengeeignet",
+        "mikrowellengeeignet",
+        "persönlich geliefert nur in Hamburg",
         "Info@gwenspottery.de",
-        "E Mail",
-        "telefonisch",
-        "Instagram",
+        "Mail",
+        "Telefon",
+        "Instagram Nachricht",
     ]:
         assert term in desc, term
 
@@ -71,7 +77,7 @@ def test_no_forbidden_terms_in_file():
         assert term not in lower, term
 
 
-def test_no_prices_in_description():
+def test_no_prices_or_digits_in_description():
     assert not re.search(r"\d", description())
 
 
@@ -80,11 +86,9 @@ def test_no_dashes_or_hyphens_in_file():
         assert ch not in text(), repr(ch)
 
 
-def test_service_area_note_present():
-    t = text()
-    assert "Einzugsbereich" in t
-    assert "auf Hamburg verkleinert" in t
-    assert "Human Gate" in t
+def test_service_area_note_exact():
+    assert SERVICE_AREA_NOTE in text()
+    assert "Human Gate" in text()
 
 
 def test_self_check_lists_rule_ids():

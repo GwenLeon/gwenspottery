@@ -53,6 +53,12 @@ def test_only_allowed_prices():
     assert prices <= {"350", "15", "20"}
 
 
+def test_slot_one_names_only_s3():
+    row = next(line for line in text().splitlines() if line.startswith("1. Slot 1."))
+    assert "S3" in row
+    assert "S4" not in row
+
+
 def test_rule_check_uses_ids_only():
     check = text().split("## Prüfung der Regeln")[1]
     assert "delivery_hamburg_only: ok" in check

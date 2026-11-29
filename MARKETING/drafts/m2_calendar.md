@@ -8,7 +8,7 @@ Hashtags, 5 bis 8 pro Beitrag: #handgemachtekeramik #keramikhamburg #töpfereiha
 
 ## Woche 1
 
-1. Slot 1. Dienstag. Format: Reel. Thema: Vom Ton zum Becher in 15 Sekunden, ich drehe, dann glasiere ich. Produkt: Becher in Schilfgrün. Shot: S3 (Drehen), dazu S4 (Glasieren).
+1. Slot 1. Dienstag. Format: Reel. Thema: Vom Ton zum Becher in 15 Sekunden, ich drehe, dann glasiere ich. Produkt: Becher in Schilfgrün. Shot: S3 (Drehen).
 2. Slot 2. Donnerstag. Format: Foto. Thema: Der kleine und der große Becher nebeneinander, welcher passt zu dir? Produkt: Becher klein und groß. Shot: S7 (Foto im Querformat).
 3. Slot 3. Samstag. Format: Story. Thema: Die Geschichte von meinem Großvater und der Nordsee, als Text über dem Bild. Produkt: Becher in Schilfgrün. Shot: S2 (Foto vom Becher mit Tee). Ein eigenes Foto von dir an der Nordsee kannst du später gern ergänzen, nötig ist es nicht.
 

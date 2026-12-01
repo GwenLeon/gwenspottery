@@ -1,0 +1,84 @@
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PART = ROOT / "MARKETING/research/_parts/graph_api.md"
+
+
+def read():
+    return PART.read_text(encoding="utf-8")
+
+
+def table_rows(text):
+    return [line for line in text.splitlines() if re.match(r"\|\s*G\d+\s*\|", line)]
+
+
+def section_of(text, heading):
+    start = text.index(heading) + len(heading)
+    rest = text[start:]
+    m = re.search(r"\n## ", rest)
+    return rest[: m.start()] if m else rest
+
+
+def test_file_exists_with_table_header():
+    text = read()
+    assert "| Nr | Aussage | Status | Quell URL | Zugriffsdatum | Zitat |" in text
+
+
+def test_sixteen_rows_in_order_and_unverified():
+    rows = table_rows(read())
+    assert len(rows) == 16
+    for i, row in enumerate(rows, start=1):
+        cells = [c.strip() for c in row.strip().strip("|").split("|")]
+        assert len(cells) == 6, row
+        assert cells[0] == f"G{i}", row
+        assert cells[2] == "nicht verifiziert", row
+        assert cells[3] == "", row
+        assert cells[4] == "", row
+        assert cells[5] == "", row
+
+
+def test_statements_contain_no_numbers():
+    for row in table_rows(read()):
+        statement = row.strip().strip("|").split("|")[1]
+        assert not re.search(r"\d", statement), row
+
+
+def test_intro_note_present():
+    text = read()
+    assert "Die Graph API Details sind nicht verifiziert" in text
+    assert "ohne Shell nicht möglich" in text
+
+
+def test_open_point_has_no_decision():
+    section = section_of(read(), "## Offener Punkt")
+    assert "keine Entscheidung" in section
+    assert "100" in section and "50" in section
+    assert "24 Stunden" in section
+
+
+def test_no_forbidden_references():
+    text = read()
+    for term in [
+        "/tmp/gapi_raw",
+        "curl",
+        "gapi-m1-fetch",
+        "graph-api-s1-quotes",
+        "gapi-m1-quotes",
+        "gapi-r-formats-quotes",
+    ]:
+        assert term not in text, term
+
+
+def test_no_dashes_as_punctuation():
+    text = read()
+    assert "—" not in text
+    assert "–" not in text
+    assert " - " not in text
+    assert not re.search(r"\w-\w", text)
+
+
+def test_no_prices():
+    text = read()
+    assert "€" not in text
+    assert "EUR" not in text

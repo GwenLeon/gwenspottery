@@ -62,10 +62,10 @@ Gwen zählt einmal pro Woche manuell, wie oft sie jede Vorlage genutzt hat und w
 
 constraints.yaml liegt nicht im Arbeitsordner. Geprüft wurde gegen die Projektregeln aus dem Auftrag.
 
-- no_private_address: ok
-- delivery_hamburg_only: ok
-- fixed_prices: ok, nur 350, 15 und 20 EUR, je Produkt geprüft
-- no_platform_automation: ok
-- external_publish: ok
-- ad_spend: ok
-- brand_voice: ok
+* no_private_address: ok
+* delivery_hamburg_only: ok
+* fixed_prices: ok, nur 350, 15 und 20 EUR, je Produkt geprüft
+* no_platform_automation: ok
+* external_publish: ok
+* ad_spend: ok
+* brand_voice: ok

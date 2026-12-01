@@ -29,24 +29,29 @@ def test_file_exists_with_table_header():
 
 
 TOPICS = [
-    "Foto",
-    "Reels",
-    "Karussell",
-    "Stories",
-    "Kontoart",
-    "Veröffentlichungslimit pro 24 Stunden",
-    "Berechtigungen",
+    ("G1", "Foto"),
+    ("G2", "Reels"),
+    ("G3", "Karussell"),
+    ("G4", "Stories"),
+    ("G5", "Kontoart"),
+    ("G6", "Veröffentlichungslimit pro 24 Stunden"),
+    ("G7", "Berechtigungen"),
+    ("G11", "Statusabfrage des Containers"),
+    ("G12", "Rate Limit"),
+    ("G13", "Hashtags"),
+    ("G14", "Markierungen"),
+    ("G15", "Thema offen"),
 ]
 
 
-def test_seven_topic_rows_in_order_and_unverified():
+def test_topic_rows_in_order_and_unverified():
     rows = table_rows(read())
-    assert len(rows) == len(TOPICS) == 7
-    for i, row in enumerate(rows, start=1):
+    assert len(rows) == len(TOPICS) == 12
+    for row, (nr, topic) in zip(rows, TOPICS):
         cells = [c.strip() for c in row.strip().strip("|").split("|")]
         assert len(cells) == 6, row
-        assert cells[0] == f"G{i}", row
-        assert cells[1].startswith(TOPICS[i - 1] + ":"), row
+        assert cells[0] == nr, row
+        assert cells[1].startswith(topic + ":"), row
         assert cells[5] == "nicht verifiziert", row
         assert cells[2] == "", row
         assert cells[3] == "", row
@@ -65,16 +70,26 @@ def test_intro_note_present():
     section = section_of(text, "## Vorbemerkung")
     assert "nicht im Browser Wort für Wort geprüft" in section
     assert "kein Browser verfügbar" in section
+    assert "G1 bis G3, G7 und G11 bis G15 wurden nicht im Browser" in section
     assert "G1 Foto, G2 Reels und G3 Karussell" in section
     assert "U1" in section
+    assert "aus dem Wortlaut der Aufgabe abgeleitet" in section
     assert "30.11.2026" not in text
 
 
-def test_open_point_has_no_decision():
+def test_g9_g10_not_in_this_file():
+    text = read()
+    assert not re.search(r"\|\s*G(9|10)\s*\|", text)
+
+
+def test_open_point_only_points_to_limits_task():
     section = section_of(read(), "## Offener Punkt")
     assert "keine Entscheidung" in section
     assert "100" in section and "50" in section
     assert "24 Stunden" in section
+    assert "`graph-api-v3-limits`" in section
+    vorbemerkung = section_of(read(), "## Vorbemerkung")
+    assert "`graph-api-v3-limits`" in vorbemerkung
 
 
 def test_no_forbidden_references():
@@ -95,7 +110,9 @@ def test_no_dashes_as_punctuation():
     assert "—" not in text
     assert "–" not in text
     assert " - " not in text
-    assert not re.search(r"\w-\w", re.sub(r"https?://\S+", "", text))
+    prose = re.sub(r"https?://\S+", "", text)
+    prose = re.sub(r"`[^`]*`", "", prose)
+    assert not re.search(r"\w-\w", prose)
 
 
 def test_no_prices():

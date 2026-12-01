@@ -56,10 +56,20 @@ def test_sections_come_in_order():
     assert body.index("## Verifikation") < body.index("## Ergebnis")
 
 
-def test_no_dashes_as_punctuation_in_prose():
+def prose_lines():
+    # Fenced code blocks hold the exact pytest command, whose "-m" flag is not punctuation.
+    prose, fenced = [], False
+    for line in lines():
+        if line.startswith("```"):
+            fenced = not fenced
+        elif not fenced:
+            prose.append(line)
     # Table lines carry the required header and separator syntax, so they are skipped.
-    prose = [l for l in lines() if not l.startswith("|") and not l.startswith("Nr |")]
-    for line in prose:
+    return [l for l in prose if not l.startswith("|") and not l.startswith("Nr |")]
+
+
+def test_no_dashes_as_punctuation_in_prose():
+    for line in prose_lines():
         assert not DASHES.search(line), line
 
 

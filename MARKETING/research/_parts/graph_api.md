@@ -1,40 +1,35 @@
 # Graph API: Instagram Content Publishing (offene Aussagen)
 
-**Hinweis:** Die Graph API Details sind nicht verifiziert. Der Abruf der Originalseite war ohne Shell nicht möglich. Quell URL, Zugriffsdatum und Zitat bleiben leer, bis eine Prüfung sie belegt.
+## Vorbemerkung
 
-| Nr | Aussage | Status | Quell URL | Zugriffsdatum | Zitat |
+Stand 01.12.2026: G1 bis G3 wurden nicht im Browser Wort für Wort geprüft. Es war kein Browser verfügbar, und eine Zusammenfassung der Seite zählt nicht als Prüfung. Es wurde nichts geprüft, der Rest bleibt offen. Alle Zeilen sind nicht verifiziert, Quelle, Zugriff und Zitat sind leer, nichts ist erfunden.
+
+Nummerierung: G1 Foto (Bildformat), G2 Reels, G3 Karussell (Medienanzahl), G4 Stories, G5 Kontoart, G6 Veröffentlichungslimit pro 24 Stunden, G7 Berechtigungen. G9 und G10 gehören zu einer anderen Aufgabe und stehen hier nicht.
+
+Übergabe: Die nächste Person mit Browser prüft zuerst G1 Foto, G2 Reels und G3 Karussell. Als erste Seite öffnet sie U1. Bei einem Treffer trägt sie Quelle, Zugriff (Datum des Abrufs, Format TT.MM.JJJJ) und ein wörtliches Zitat von höchstens 25 Wörtern ein und setzt den Status auf verifiziert. Wird der Satz nicht gefunden, bleibt die Zeile nicht verifiziert mit leeren Feldern.
+
+## Quellen
+
+| Nr | Quelle |
+|---|---|
+| U1 | https://developers.facebook.com/docs/instagram-platform/content-publishing |
+| U1m | |
+| U2m | |
+
+U1m und U2m sind leer, weil die Datei keine weiteren offiziellen Meta Seiten nennt.
+
+## Aussagen
+
+| Nr | Aussage | Quelle | Zugriff | Zitat | Status |
 |---|---|---|---|---|---|
-| G1 | Kontoart: Verfügbarkeit ist nicht verifiziert | nicht verifiziert | | | |
-| G2 | Foto: Veröffentlichung ist nicht verifiziert | nicht verifiziert | | | |
-| G3 | Reels: Veröffentlichung ist nicht verifiziert | nicht verifiziert | | | |
-| G4 | Karussell: Veröffentlichung ist nicht verifiziert | nicht verifiziert | | | |
-| G5 | Stories: Veröffentlichung ist nicht verifiziert | nicht verifiziert | | | |
-| G6 | Veröffentlichungslimit pro 24 Stunden: Grenze ist nicht verifiziert | nicht verifiziert | | | |
-| G7 | Berechtigungen: benötigte Berechtigungen sind nicht verifiziert | nicht verifiziert | | | |
+| G1 | Foto: Bildformat ist nicht verifiziert | | | | nicht verifiziert |
+| G2 | Reels: Veröffentlichung ist nicht verifiziert | | | | nicht verifiziert |
+| G3 | Karussell: Medienanzahl ist nicht verifiziert | | | | nicht verifiziert |
+| G4 | Stories: Veröffentlichung ist nicht verifiziert | | | | nicht verifiziert |
+| G5 | Kontoart: Verfügbarkeit ist nicht verifiziert | | | | nicht verifiziert |
+| G6 | Veröffentlichungslimit pro 24 Stunden: Grenze ist nicht verifiziert | | | | nicht verifiziert |
+| G7 | Berechtigungen: benötigte Berechtigungen sind nicht verifiziert | | | | nicht verifiziert |
 
 ## Offener Punkt
 
 Bei der Grenze für Beiträge pro 24 Stunden (G6) gibt es einen Widerspruch: 100 gegen 50. Beide Zahlen sind unbelegt. Es gibt dazu keine Entscheidung, keine Quelle und keine Zitate. Eine Person mit Browser klärt den Widerspruch später aus der offiziellen Meta Seite.
-
-## Handoff
-
-Eine Person mit Browser öffnet die offizielle Meta Dokumentation zu Instagram Content Publishing. Sie trägt Quell URL, Zugriffsdatum und ein wörtliches Zitat nur dort ein, wo die Seite die Aussage wirklich zeigt. Zeilen ohne Beleg bleiben nicht verifiziert mit leerer Quelle. Der offene Punkt zu G6 wird auf derselben Seite geklärt.
-
-## Formate
-
-Diese Tabelle gehört zu G2 bis G5. Jede Zeile nennt die Aussage, die für unseren Instagram Plan belegt werden muss. Ein Zitat steht nur dort, wo es wörtlich in der abgerufenen Meta Seite zu Content Publishing steht.
-
-| Nr | Aussage | Status | Quell URL | Zugriffsdatum | Zitat |
-|---|---|---|---|---|---|
-| F1 | Foto: Ein einzelnes Bild lässt sich über die API als Feed Beitrag veröffentlichen, zum Beispiel ein Foto vom Sylt Geschirr | nicht verifiziert | | | |
-| F2 | Reels: Ein Video lässt sich über die API als Reel veröffentlichen, zum Beispiel ein kurzer Clip an der Drehscheibe | nicht verifiziert | | | |
-| F3 | Karussell: Mehrere Bilder oder Videos lassen sich über die API als ein Karussell Beitrag veröffentlichen | nicht verifiziert | | | |
-| F4 | Stories: Ein Bild oder Video lässt sich über die API als Story veröffentlichen | nicht verifiziert | | | |
-
-### Übergabe Formate
-
-Stand am 2026-12-01: Die Rohdatei des Seitenabrufs lag nicht vor, der Ordner dafür fehlte ganz. Deshalb ist keine der vier Aussagen belegt. Quelle, Zugriffsdatum und Zitat bleiben leer, ich habe nichts erfunden.
-
-Belegt: nichts.
-
-Offen: F1 Foto, F2 Reels, F3 Karussell und F4 Stories. Sobald der Abruf eine Rohdatei abgelegt hat, sucht der nächste Lauf je Format eine kurze Stelle, die Zeichen für Zeichen dort steht. Nur dann kommen Quell URL, Zugriffsdatum 2026-11-30 und Zitat in die Zeile. Ohne Fundstelle bleibt die Zeile nicht verifiziert. Der Abruf selbst wird hier nicht wiederholt.

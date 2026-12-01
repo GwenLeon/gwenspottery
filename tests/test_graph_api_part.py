@@ -22,15 +22,18 @@ def section_of(text, heading):
 
 def test_file_exists_with_table_header():
     text = read()
-    assert "| Nr | Aussage | Status | Quell URL | Zugriffsdatum | Zitat |" in text
+    assert "| Nr | Aussage | Quelle | Zugriff | Zitat | Status |" in text
+    assert "## Vorbemerkung" in text
+    for u in ["U1 |", "U1m |", "U2m |"]:
+        assert f"| {u}" in text
 
 
 TOPICS = [
-    "Kontoart",
     "Foto",
     "Reels",
     "Karussell",
     "Stories",
+    "Kontoart",
     "Veröffentlichungslimit pro 24 Stunden",
     "Berechtigungen",
 ]
@@ -44,10 +47,10 @@ def test_seven_topic_rows_in_order_and_unverified():
         assert len(cells) == 6, row
         assert cells[0] == f"G{i}", row
         assert cells[1].startswith(TOPICS[i - 1] + ":"), row
-        assert cells[2] == "nicht verifiziert", row
+        assert cells[5] == "nicht verifiziert", row
+        assert cells[2] == "", row
         assert cells[3] == "", row
         assert cells[4] == "", row
-        assert cells[5] == "", row
 
 
 def test_statements_contain_no_numbers_except_topic_label():
@@ -59,8 +62,12 @@ def test_statements_contain_no_numbers_except_topic_label():
 
 def test_intro_note_present():
     text = read()
-    assert "Die Graph API Details sind nicht verifiziert" in text
-    assert "ohne Shell nicht möglich" in text
+    section = section_of(text, "## Vorbemerkung")
+    assert "nicht im Browser Wort für Wort geprüft" in section
+    assert "kein Browser verfügbar" in section
+    assert "G1 Foto, G2 Reels und G3 Karussell" in section
+    assert "U1" in section
+    assert "30.11.2026" not in text
 
 
 def test_open_point_has_no_decision():
@@ -88,7 +95,7 @@ def test_no_dashes_as_punctuation():
     assert "—" not in text
     assert "–" not in text
     assert " - " not in text
-    assert not re.search(r"\w-\w", text)
+    assert not re.search(r"\w-\w", re.sub(r"https?://\S+", "", text))
 
 
 def test_no_prices():

@@ -32,3 +32,15 @@ def test_unverified_rows_have_no_source():
     for row in rows:
         if "| nicht verifiziert |" in row:
             assert row.endswith("| | | |"), row
+
+
+def test_handoff_names_b5_to_b8():
+    text = PART.read_text(encoding="utf-8")
+    handoff = text.split("**Handoff:**", 1)[1]
+    for term in ("B5", "B6", "B7", "B8", "Kontoart", "Zeitraum im Voraus", "Anzahl", "weitere Grenzen"):
+        assert term in handoff, term
+
+
+def test_one_consistent_date():
+    text = PART.read_text(encoding="utf-8")
+    assert set(re.findall(r"\d{2}\.\d{2}\.\d{4}", text)) == {"01.12.2026"}

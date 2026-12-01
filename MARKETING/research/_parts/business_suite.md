@@ -1,6 +1,6 @@
 # Business Suite Prüfung
 
-**Stand der Prüfung:** 30.11.2026. Bisher wurde keine Seite gelesen und es fanden keine Testläufe statt. Alle Aussagen unten sind nicht verifiziert. Quell URL, Zugriffsdatum und Zitat bleiben leer, bis eine Prüfung sie belegt.
+**Stand der Prüfung:** 01.12.2026. Bisher wurde keine Seite im Fließtext gelesen und es fanden keine Testläufe statt. Alle Aussagen unten sind nicht verifiziert. Quell URL, Zugriffsdatum und Zitat bleiben leer, bis eine Prüfung sie belegt.
 
 | Nr | Aussage | Status | Quell URL | Zugriffsdatum | Zitat |
 |---|---|---|---|---|---|
@@ -22,4 +22,6 @@ Die offizielle Meta Hilfe für Unternehmen wurde am 01.12.2026 abgerufen. Zwei S
 
 Eine Websuche fand keine offizielle Seite mit Aussagen zu Reels, Karussells oder Stories. Die Treffer waren Angebote von Drittanbietern (Metricool, Publer, Planable, Adaptlypost, Submagic). Deren Angaben sind nicht belegt und wurden nicht übernommen. Sie widersprechen sich außerdem bei den Zeiträumen für die Vorausplanung.
 
-**Handoff:** Eine Person mit Browser öffnet die Seiten oben, liest den Abschnitt zum Planen von Reels, Karussells und Stories und trägt für B1 bis B4 und B8 URL, Zugriffsdatum und wörtliches Zitat nur dort ein, wo die Seite die Aussage wirklich zeigt. B5 bis B7 bleiben bis dahin nicht verifiziert. Es fanden keine Testläufe statt.
+Am selben Tag wurde die erste Seite oben erneut abgerufen, gezielt nach Kontoart und Grenzen für das Planen von Instagram Beiträgen. Sie lieferte wieder nur ihren Titel. Eine weitere Websuche nach Voraussetzungen und Grenzen fand nur Ratgeber von Drittanbietern und keine Seite der Meta Hilfe. Auch diese Angaben widersprechen sich und wurden nicht übernommen. B5 bis B8 bleiben daher nicht verifiziert.
+
+**Handoff:** Eine Person mit Browser öffnet die beiden Seiten oben oder die Seite der Meta Hilfe zu Voraussetzungen und Grenzen beim Planen von Instagram Beiträgen in der Business Suite. Sie trägt für B5 Kontoart, B6 Zeitraum im Voraus, B7 Anzahl und B8 weitere Grenzen jeweils URL, Zugriffsdatum und ein kurzes wörtliches Zitat ein, nur dort, wo die Seite die Aussage wirklich zeigt. Zeilen ohne Beleg bleiben nicht verifiziert mit leerer Quelle. Für B1 bis B4 gilt dasselbe mit dem Abschnitt zum Planen von Fotos, Reels, Karussells und Stories. Es fanden keine Testläufe statt.

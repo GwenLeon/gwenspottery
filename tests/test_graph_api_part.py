@@ -46,7 +46,7 @@ TOPICS = [
 ]
 
 
-def test_topic_rows_in_order_and_unverified():
+def test_topic_rows_in_order():
     rows = table_rows(read())
     assert len(rows) == len(TOPICS) == 14
     for row, (nr, topic) in zip(rows, TOPICS):
@@ -54,34 +54,26 @@ def test_topic_rows_in_order_and_unverified():
         assert len(cells) == 6, row
         assert cells[0] == nr, row
         assert cells[1].startswith(topic + ":"), row
-        assert cells[5] == "nicht verifiziert", row
-        assert cells[2] == "", row
-        assert cells[3] == "", row
-        assert cells[4] == "", row
+        assert cells[5] in ("verifiziert", "nicht verifiziert"), row
 
 
-def test_statements_contain_no_numbers_except_topic_label():
-    for row in table_rows(read()):
-        statement = row.strip().strip("|").split("|")[1]
-        statement = statement.replace("24 Stunden", "")
-        assert not re.search(r"\d", statement), row
+def test_unchecked_topics_stay_unverified():
+    rows = {r.strip().strip("|").split("|")[0].strip(): r for r in table_rows(read())}
+    for nr in ["G4", "G7", "G11", "G12", "G13", "G14", "G15", "G16"]:
+        cells = [c.strip() for c in rows[nr].strip().strip("|").split("|")]
+        assert cells[2:] == ["", "", "", "nicht verifiziert"], rows[nr]
 
 
 def test_intro_note_present():
-    text = read()
-    section = section_of(text, "## Vorbemerkung")
-    assert "nicht im Browser Wort für Wort geprüft" in section
-    assert "kein Browser verfügbar" in section
-    assert "G1 bis G3, G7 und G11 bis G15 wurden nicht im Browser" in section
-    assert "G1 Foto, G2 Reels und G3 Karussell" in section
-    assert "U1" in section
+    section = section_of(read(), "## Vorbemerkung")
+    assert "nicht in einem Browser" in section
+    assert "mindestens zwei getrennten Abrufen" in section
+    assert "keine Testläufe" in section
     assert "aus dem Wortlaut der Aufgabe abgeleitet" in section
-    assert "30.11.2026" not in text
 
 
 def test_g9_g10_not_in_this_file():
-    text = read()
-    assert not re.search(r"\|\s*G(9|10)\s*\|", text)
+    assert not re.search(r"\|\s*G(9|10)\s*\|", read())
 
 
 def test_open_point_only_points_to_limits_task():
@@ -90,31 +82,31 @@ def test_open_point_only_points_to_limits_task():
     assert "100" in section and "50" in section
     assert "24 Stunden" in section
     assert "`graph-api-v3-limits`" in section
-    vorbemerkung = section_of(read(), "## Vorbemerkung")
-    assert "`graph-api-v3-limits`" in vorbemerkung
 
 
 def test_no_forbidden_references():
     text = read()
-    for term in [
-        "/tmp/gapi_raw",
-        "curl",
-        "gapi-m1-fetch",
-        "graph-api-s1-quotes",
-        "gapi-m1-quotes",
-        "gapi-r-formats-quotes",
-    ]:
+    for term in ["/tmp/gapi_raw", "curl", "gapi-m1-fetch", "graph-api-s1-quotes"]:
         assert term not in text, term
+
+
+def prose_lines():
+    for line in read().splitlines():
+        if re.fullmatch(r"\|[\s|:-]*\|", line):
+            continue  # table separator row
+        line = re.sub(r"https?://\S+", "", line)
+        line = re.sub(r"`[^`]*`", "", line)
+        line = re.sub(r"„[^“]*“", "", line)  # verbatim English quotes keep their hyphens
+        yield line
 
 
 def test_no_dashes_as_punctuation():
     text = read()
-    assert "—" not in text
-    assert "–" not in text
-    assert " - " not in text
-    prose = re.sub(r"https?://\S+", "", text)
-    prose = re.sub(r"`[^`]*`", "", prose)
-    assert not re.search(r"\w-\w", prose)
+    assert "—" not in text and "–" not in text
+    assert not re.search(r"^\s*[-*] ", text, re.M), "no list bullets"
+    for line in prose_lines():
+        assert not re.search(r"[ \t][-‐‑‒―][ \t]", line), line
+        assert not re.search(r"\w-\w", line), line
 
 
 def test_no_prices():

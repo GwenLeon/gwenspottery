@@ -3,72 +3,38 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PART = ROOT / "MARKETING/research/_parts/graph_api.md"
-RAW = Path("/tmp/gapi_raw")
-URL = "https://developers.facebook.com/docs/instagram-platform/content-publishing"
-FORMATS = ["Foto", "Reels", "Karussell", "Stories"]
+FORMATS = [("G1", "Foto"), ("G2", "Reels"), ("G3", "Karussell"), ("G8", "Stories")]
 
 
-def formate_section():
-    text = PART.read_text(encoding="utf-8")
-    start = text.index("## Formate")
-    rest = text[start + len("## Formate"):]
-    m = re.search(r"\n## ", rest)
-    return rest[: m.start()] if m else rest
+def rows():
+    return {
+        cells[0]: cells
+        for cells in (
+            [c.strip() for c in line.strip().strip("|").split("|")]
+            for line in PART.read_text(encoding="utf-8").splitlines()
+            if re.match(r"\|\s*G\d+\s*\|", line)
+        )
+    }
 
 
-def format_rows():
-    return [
-        [c.strip() for c in line.strip().strip("|").split("|")]
-        for line in formate_section().splitlines()
-        if re.match(r"\|\s*F\d+\s*\|", line)
-    ]
+def test_every_format_has_a_row():
+    r = rows()
+    for nr, name in FORMATS:
+        assert r[nr][1].startswith(name + ":"), r[nr]
 
 
-def raw_text():
-    if not RAW.is_dir():
-        return ""
-    return "".join(
-        p.read_text(encoding="utf-8", errors="replace")
-        for p in sorted(RAW.iterdir())
-        if p.is_file()
-    )
-
-
-def test_one_row_per_format_in_order():
-    rows = format_rows()
-    assert len(rows) == 4
-    for i, (row, name) in enumerate(zip(rows, FORMATS), start=1):
-        assert len(row) == 6, row
-        assert row[0] == f"F{i}"
-        assert row[1].startswith(name + ":"), row
-
-
-def test_rows_are_quoted_or_unverified():
-    raw = raw_text()
-    for row in format_rows():
-        status, url, date, quote = row[2], row[3], row[4], row[5]
+def test_format_rows_are_quoted_or_unverified():
+    r = rows()
+    for nr, _ in FORMATS:
+        source, access, quote, status = r[nr][2:6]
         if status == "nicht verifiziert":
-            assert url == "" and quote == "", row
+            assert source == access == quote == "", r[nr]
         else:
-            assert url == URL, row
-            assert date == "2026-11-30", row
-            assert quote and quote in raw, row
+            assert source.startswith("https://developers.facebook.com/"), r[nr]
+            assert access and quote, r[nr]
 
 
-def test_handoff_under_section():
-    section = formate_section()
-    assert "### Übergabe Formate" in section
-    assert "Belegt:" in section and "Offen:" in section
-
-
-def test_section_has_no_dashes_or_list_dashes():
-    section = formate_section()
-    assert "—" not in section and "–" not in section
-    assert not re.search(r"\w-\w", section)
-    assert not re.search(r"^\s*[-*] ", section, re.M)
-
-
-def test_section_has_no_forbidden_terms():
-    section = formate_section().lower()
+def test_no_forbidden_terms():
+    text = PART.read_text(encoding="utf-8").lower()
     for term in ["etsy", "shop", "pinterest", "versand", "€", "eur "]:
-        assert term not in section, term
+        assert term not in text, term

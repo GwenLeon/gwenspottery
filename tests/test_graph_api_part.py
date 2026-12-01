@@ -32,21 +32,23 @@ TOPICS = [
     ("G1", "Foto"),
     ("G2", "Reels"),
     ("G3", "Karussell"),
-    ("G4", "Stories"),
+    ("G4", "Foto Parameter"),
     ("G5", "Kontoart"),
     ("G6", "Veröffentlichungslimit pro 24 Stunden"),
     ("G7", "Berechtigungen"),
+    ("G8", "Stories"),
     ("G11", "Statusabfrage des Containers"),
     ("G12", "Rate Limit"),
     ("G13", "Hashtags"),
     ("G14", "Markierungen"),
     ("G15", "Thema offen"),
+    ("G16", "media_publish"),
 ]
 
 
 def test_topic_rows_in_order_and_unverified():
     rows = table_rows(read())
-    assert len(rows) == len(TOPICS) == 12
+    assert len(rows) == len(TOPICS) == 14
     for row, (nr, topic) in zip(rows, TOPICS):
         cells = [c.strip() for c in row.strip().strip("|").split("|")]
         assert len(cells) == 6, row

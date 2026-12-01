@@ -25,22 +25,35 @@ def test_file_exists_with_table_header():
     assert "| Nr | Aussage | Status | Quell URL | Zugriffsdatum | Zitat |" in text
 
 
-def test_sixteen_rows_in_order_and_unverified():
+TOPICS = [
+    "Kontoart",
+    "Foto",
+    "Reels",
+    "Karussell",
+    "Stories",
+    "Veröffentlichungslimit pro 24 Stunden",
+    "Berechtigungen",
+]
+
+
+def test_seven_topic_rows_in_order_and_unverified():
     rows = table_rows(read())
-    assert len(rows) == 16
+    assert len(rows) == len(TOPICS) == 7
     for i, row in enumerate(rows, start=1):
         cells = [c.strip() for c in row.strip().strip("|").split("|")]
         assert len(cells) == 6, row
         assert cells[0] == f"G{i}", row
+        assert cells[1].startswith(TOPICS[i - 1] + ":"), row
         assert cells[2] == "nicht verifiziert", row
         assert cells[3] == "", row
         assert cells[4] == "", row
         assert cells[5] == "", row
 
 
-def test_statements_contain_no_numbers():
+def test_statements_contain_no_numbers_except_topic_label():
     for row in table_rows(read()):
         statement = row.strip().strip("|").split("|")[1]
+        statement = statement.replace("24 Stunden", "")
         assert not re.search(r"\d", statement), row
 
 

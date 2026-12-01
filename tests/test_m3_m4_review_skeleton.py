@@ -79,5 +79,15 @@ def test_no_forbidden_terms():
         assert term not in body, term
 
 
+def without_pytest_output():
+    # The pasted pytest output may quote a price from a failing assertion, so only that
+    # fenced block is exempt. The rest of the file, including the Testlauf prose, is scanned.
+    body = text()
+    start = body.index("Ausgabe des Laufs")
+    fence_open = body.index("```\n", start) + 4
+    fence_close = body.index("\n```", fence_open)
+    return body[:fence_open] + body[fence_close:]
+
+
 def test_no_prices():
-    assert not PRICE.search(text())
+    assert not PRICE.search(without_pytest_output())

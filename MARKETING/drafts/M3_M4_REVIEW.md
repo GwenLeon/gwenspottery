@@ -9,7 +9,7 @@ Nr | Regel-ID | Datei und Zeile | Befehl | Status
 
 ## Testlauf
 
-Status: nicht geprüft
+Status: ausgeführt, 43 passed, 1 failed
 
 Testpfade:
 
@@ -26,7 +26,38 @@ Befehl:
 python3 -m pytest tests/test_m3_anzeige.py tests/test_m4_antworten.py tests/test_m4_bewertungsanfrage.py tests/test_m3_m4_review_skeleton.py
 ```
 
-Hinweis: Der Lauf war im Setup nicht erlaubt, deshalb gibt es keine Ergebnisse.
+Ausgabe des Laufs, unverändert:
+
+```
+============================= test session starts ==============================
+platform darwin -- Python 3.13.16, pytest-9.1.1, pluggy-1.7.0
+rootdir: /Users/gwen/Documents/Claude/gwenspottery/.worktrees/m3-m4-testlauf-runner-a5
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 44 items
+
+tests/test_m3_anzeige.py ............                                    [ 27%]
+tests/test_m4_antworten.py .F...........                                 [ 56%]
+tests/test_m4_bewertungsanfrage.py ............                          [ 84%]
+tests/test_m3_m4_review_skeleton.py .......                              [100%]
+
+=================================== FAILURES ===================================
+________________________ test_whole_file_has_no_dashes _________________________
+
+    def test_whole_file_has_no_dashes():
+>       assert not DASHES.search(text())
+E       AssertionError: assert not <re.Match object; span=(2785, 2786), match='-'>
+E        +  where <re.Match object; span=(2785, 2786), match='-'> = <built-in method search of re.Pattern object at 0x10b8510c0>('# Antworten auf Nachrichten und Kommentare\n\nAlle Vorlagen sind Entwürfe. Gwen liest sie, passt sie an und sendet si... 20 EUR, je Produkt geprüft\n- no_platform_automation: ok\n- external_publish: ok\n- ad_spend: ok\n- brand_voice: ok\n')
+E        +    where <built-in method search of re.Pattern object at 0x10b8510c0> = re.compile('[-–—]').search
+E        +    and   '# Antworten auf Nachrichten und Kommentare\n\nAlle Vorlagen sind Entwürfe. Gwen liest sie, passt sie an und sendet si... 20 EUR, je Produkt geprüft\n- no_platform_automation: ok\n- external_publish: ok\n- ad_spend: ok\n- brand_voice: ok\n' = text()
+
+tests/test_m4_antworten.py:66: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_m4_antworten.py::test_whole_file_has_no_dashes - AssertionE...
+========================= 1 failed, 43 passed in 0.06s =========================
+```
+
+Ergebnis des Laufs: 43 passed, 1 failed. Der eine Fehler liegt in tests/test_m4_antworten.py und betrifft MARKETING/drafts/m4_antworten.md, eine Datei außerhalb dieses Auftrags.
 
 ## Ergebnis
 

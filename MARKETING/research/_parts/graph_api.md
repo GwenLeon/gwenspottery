@@ -30,6 +30,22 @@ U1m und U2m sind leer, weil die Datei keine weiteren offiziellen Meta Seiten nen
 | G6 | Veröffentlichungslimit pro 24 Stunden: Grenze ist nicht verifiziert | | | | nicht verifiziert |
 | G7 | Berechtigungen: benötigte Berechtigungen sind nicht verifiziert | | | | nicht verifiziert |
 
+## Planen und Grenzen
+
+Stand 01.12.2026. Dieser Abschnitt belegt nichts. Eine Zusammenfassung der Seite durch ein Werkzeug zählt nicht als wörtliche Prüfung im Browser, deshalb sind alle Felder unten leer und nicht verifiziert.
+
+Die beiden Werte aus G6 heißen hier L100 (100 Beiträge) und L50 (50 Beiträge).
+
+| Nr | Aussage | Quelle | Zugriff | Zitat | Status |
+|---|---|---|---|---|---|
+| P1 | Planen über die API ist möglich | | | | nicht verifiziert |
+| L100 | Grenze 100 Beiträge pro 24 Stunden | | | | nicht verifiziert |
+| L50 | Grenze 50 Beiträge pro 24 Stunden | | | | nicht verifiziert |
+
+Welche der beiden Grenzen aktuell ist: nicht entschieden, weil keine Seite im Browser gelesen wurde. Der Widerspruch zwischen L100 und L50 bleibt offen. Ein Datum oder Hinweis auf der Seite, der eine Zahl als aktuell ausweist, wurde nicht gefunden und nicht belegt.
+
+Übergabe: Die Folgeaufgabe graph_api_s3_verify_limits (Verifikation im Browser, Karte an Gwen, falls kein Browser verfügbar ist) öffnet U1, zitiert die Stelle mit 100 und die Stelle mit 50 jeweils wörtlich mit URL und Zugriffsdatum, sucht auf der Seite ein Datum oder einen Hinweis zur Aktualität und prüft, ob die Seite Planen über die API ausdrücklich beschreibt. Danach füllt sie P1, L100 und L50 und G6 aus.
+
 ## Offener Punkt
 
 Bei der Grenze für Beiträge pro 24 Stunden (G6) gibt es einen Widerspruch: 100 gegen 50. Beide Zahlen sind unbelegt. Es gibt dazu keine Entscheidung, keine Quelle und keine Zitate. Eine Person mit Browser klärt den Widerspruch später aus der offiziellen Meta Seite.

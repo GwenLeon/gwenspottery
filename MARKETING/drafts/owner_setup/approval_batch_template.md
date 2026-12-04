@@ -2,12 +2,14 @@
 
 Diese Vorlage liegt bei dir, bevor etwas veröffentlicht, eingeplant oder gesendet wird. Den Ablauf der Woche beschreibt MARKETING/WEEKLY_CYCLE.md.
 
+Nichts wird veröffentlicht, bevor du bei einem Beitrag A angekreuzt hast. Der Status wartet auf Freigabe von Gwen gilt, bis du entschieden hast oder das Freigabefenster schließt.
+
 ## Kopf des Wochenbatches
 
 * Erscheinungswoche: KW JJJJ_WW
-* Status: wartet auf Freigabe
-* Freigabefenster: ab Mittwoch, bis Sonntag 20:00 Uhr
-* Erlaubte Status: Entwurf, wartet auf Freigabe, freigegeben, überarbeiten, abgelehnt, offen, eingeplant, veröffentlicht
+* Status: wartet auf Freigabe von Gwen
+* Freigabefenster: Mittwoch bis Sonntag 20:00 Uhr
+* Erlaubte Status: Entwurf, wartet auf Freigabe von Gwen, freigegeben, überarbeiten, abgelehnt, offen, eingeplant, veröffentlicht
 
 ## Beitrag 1 von 3 (Dienstag)
 
@@ -39,7 +41,7 @@ Termin:
 Entscheidung: [ ] A freigeben   [ ] B überarbeiten   [ ] C ablehnen
 Anmerkung von Gwen:
 
-Ohne eine Entscheidung bleibt ein Beitrag offen. Ein offener Beitrag wird nicht eingeplant.
+Ohne eine Entscheidung bleibt ein Beitrag offen. Ein offener Beitrag bleibt in der Warteschlange, wird nicht eingeplant und nicht veröffentlicht.
 
 ## Prüfung gegen die Regeln
 

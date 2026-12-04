@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CYCLE = ROOT / "MARKETING" / "WEEKLY_CYCLE.md"
 TEMPLATE = ROOT / "MARKETING" / "drafts" / "owner_setup" / "approval_batch_template.md"
 
-# Provenance: this list is copied from FORBIDDEN_TERMS in tests/test_m2_calendar.py.
+# Provenance: this list is an identical copy of FORBIDDEN_TERMS in tests/test_m2_calendar.py (lines 7-11).
 # constraints.yaml is not in the worktree, so this copy is a placeholder until it can be checked.
 FORBIDDEN_TERMS = [
     "shop", "versand", "versende", "verschick", "etsy", "pinterest",
@@ -93,6 +93,30 @@ def test_rule_lines_are_unverified_not_ok():
 
 def test_template_cites_forbidden_term_source():
     assert "tests/test_m2_calendar.py" in template()
+
+
+def test_waiting_state_is_centred_on_gwen():
+    assert "wartet auf Freigabe von Gwen" in cycle()
+    assert "Nichts wird veröffentlicht" in cycle()
+    assert "Der Zustand wartet auf Freigabe von Gwen" in cycle()
+    assert "Nichts wird veröffentlicht, bevor du bei einem Beitrag A angekreuzt hast" in template()
+
+
+def test_template_shows_the_fields_gwen_sees_in_waiting_state():
+    text = template()
+    assert "Status: wartet auf Freigabe von Gwen" in text
+    assert "Freigabefenster: Mittwoch bis Sonntag 20:00 Uhr" in text
+
+
+def test_open_post_stays_in_queue_after_window_closes():
+    text = cycle()
+    assert "bleibt in der Warteschlange mit dem Status offen" in text
+    assert "Er wird nicht eingeplant und nicht veröffentlicht" in text
+    assert "bleibt in der Warteschlange, wird nicht eingeplant und nicht veröffentlicht" in text
+
+
+def test_testlauf_note_is_present():
+    assert "tests/test_weekly_cycle.py nicht ausgeführt (im Worktree nicht erlaubt)" in cycle()
 
 
 def test_no_dashes_as_punctuation():

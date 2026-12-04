@@ -7,6 +7,20 @@ Ich prüfe hier die Entwürfe für m3 und m4 gegen constraints.yaml Version 2.
 Nr | Regel-ID | Datei und Zeile | Befehl | Status
 |---|---|---|---|---|
 
+## Prüfzeilen
+
+Jede Regel ID steht hier genau einmal und prüft MARKETING/drafts/m3_anzeige.md.
+
+| Regel ID | Datei und Zeile | Befund |
+|---|---|---|
+| brand_voice | MARKETING/drafts/m3_anzeige.md:63 | nicht geprüft |
+| fixed_prices | MARKETING/drafts/m3_anzeige.md:64 | nicht geprüft |
+| delivery_hamburg_only | MARKETING/drafts/m3_anzeige.md:9 mit Wortlaut "3. Ort: Hamburg plus 25 km." | nicht geprüft, siehe MARKETING/drafts/m3_anzeige.md:65 |
+| ad_spend | MARKETING/drafts/m3_anzeige.md:66 | nicht geprüft |
+| no_private_address | MARKETING/drafts/m3_anzeige.md:67 | nicht geprüft |
+| no_platform_automation | MARKETING/drafts/m3_anzeige.md:3 und 34 bis 38 | ok, belegt durch Zeile 3 (Nichts ist angelegt, geschaltet oder bezahlt) und Zeilen 34 bis 38 (Gwen legt die Kampagne selbst an) |
+| external_publish | MARKETING/drafts/m3_anzeige.md:3 und 34 bis 38 | ok, belegt durch Zeile 3 und Zeilen 34 bis 38 (Kampagne pausiert, Start nur mit Gwens Freigabe) |
+
 ## Testlauf
 
 Status: ausgeführt, 43 passed, 1 failed

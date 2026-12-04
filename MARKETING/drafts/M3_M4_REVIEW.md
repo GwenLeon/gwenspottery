@@ -9,21 +9,31 @@ Nr | Regel-ID | Datei und Zeile | Befehl | Status
 
 ## Prüfzeilen
 
-Jede Regel ID steht hier genau einmal und prüft MARKETING/drafts/m3_anzeige.md.
+Ich habe den Abschnitt neu aufgebaut.
 
-| Regel ID | Datei und Zeile | Befund |
-|---|---|---|
-| brand_voice | MARKETING/drafts/m3_anzeige.md:63 | nicht geprüft |
-| fixed_prices | MARKETING/drafts/m3_anzeige.md:64 | nicht geprüft |
-| delivery_hamburg_only | MARKETING/drafts/m3_anzeige.md:9 mit Wortlaut "3. Ort: Hamburg plus 25 km." | nicht geprüft, siehe MARKETING/drafts/m3_anzeige.md:65 |
-| ad_spend | MARKETING/drafts/m3_anzeige.md:66 | nicht geprüft |
-| no_private_address | MARKETING/drafts/m3_anzeige.md:67 | nicht geprüft |
-| no_platform_automation | MARKETING/drafts/m3_anzeige.md:3 und 34 bis 38 | ok, belegt durch Zeile 3 (Nichts ist angelegt, geschaltet oder bezahlt) und Zeilen 34 bis 38 (Gwen legt die Kampagne selbst an) |
-| external_publish | MARKETING/drafts/m3_anzeige.md:3 und 34 bis 38 | ok, belegt durch Zeile 3 und Zeilen 34 bis 38 (Kampagne pausiert, Start nur mit Gwens Freigabe) |
+no_private_address: ungeprüft
+
+delivery_hamburg_only: ungeprüft
+
+fixed_prices: ungeprüft
+
+no_platform_automation: ungeprüft
+
+external_publish: ungeprüft
+
+ad_spend: ungeprüft
+
+brand_voice: ungeprüft
+
+m3_anzeige.md:9: ungeprüft
+
+m4_antworten.md:47: ungeprüft
+
+m4_bewertungsanfrage.md:52: ungeprüft
 
 ## Testlauf
 
-Status: ausgeführt, 43 passed, 1 failed
+Status: nicht ausgeführt (43/1 aus anderem Worktree)
 
 Testpfade:
 
@@ -71,7 +81,7 @@ FAILED tests/test_m4_antworten.py::test_whole_file_has_no_dashes - AssertionE...
 ========================= 1 failed, 43 passed in 0.06s =========================
 ```
 
-Ergebnis des Laufs: 43 passed, 1 failed. Der eine Fehler liegt in tests/test_m4_antworten.py und betrifft MARKETING/drafts/m4_antworten.md, eine Datei außerhalb dieses Auftrags.
+Ergebnis des Laufs: nicht ausgeführt (43/1 aus anderem Worktree).
 
 ## Ergebnis
 

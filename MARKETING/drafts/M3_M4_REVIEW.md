@@ -4,8 +4,15 @@ Ich prüfe hier die Entwürfe für m3 und m4 gegen constraints.yaml Version 2.
 
 ## Verifikation
 
-Nr | Regel-ID | Datei und Zeile | Befehl | Status
-|---|---|---|---|---|
+| Regel ID | Datei und Zeile | Befehl | Status |
+|---|---|---|---|
+| no_private_address | m3_anzeige.md:67 | nicht ausgeführt | nicht geprüft |
+| delivery_hamburg_only | m3_anzeige.md:65, Zitat aus m3_anzeige.md:9: "3. Ort: Hamburg plus 25 km." | nicht ausgeführt | nicht geprüft |
+| fixed_prices | m3_anzeige.md:64 | nicht ausgeführt | nicht geprüft |
+| no_platform_automation | m3_anzeige.md:61 | nicht ausgeführt | nicht geprüft |
+| external_publish | m3_anzeige.md:61 | nicht ausgeführt | nicht geprüft |
+| ad_spend | m3_anzeige.md:66 | nicht ausgeführt | nicht geprüft |
+| brand_voice | m3_anzeige.md:63 | nicht ausgeführt | nicht geprüft |
 
 ## Prüfzeilen
 

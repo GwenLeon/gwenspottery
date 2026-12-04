@@ -32,8 +32,14 @@ def test_testlauf_section_sits_between_verifikation_and_ergebnis():
     assert body.index("## Verifikation") < body.index("## Testlauf") < body.index("## Ergebnis")
 
 
-def test_testlauf_status_is_not_checked():
-    assert "Status: nicht geprüft" in section("Testlauf")
+def test_testlauf_status_is_not_run():
+    # The pasted output comes from another worktree, so it does not count for this branch.
+    assert "Status: nicht ausgeführt" in section("Testlauf")
+
+
+def prose(body):
+    # The fenced blocks hold the command and the pasted output from another worktree.
+    return re.sub(r"```.*?```", "", body, flags=re.DOTALL)
 
 
 def test_testlauf_names_all_four_test_paths():
@@ -48,6 +54,6 @@ def test_testlauf_gives_the_exact_pytest_command():
 
 
 def test_testlauf_has_no_pass_or_fail_counts_and_no_ok_lines():
-    body = section("Testlauf")
+    body = prose(section("Testlauf"))
     assert not COUNT_RESULT.search(body)
     assert not any(l.strip().lower() == "ok" or l.strip().endswith(": ok") for l in body.splitlines())

@@ -9,27 +9,67 @@ Nr | Regel-ID | Datei und Zeile | Befehl | Status
 
 ## Prüfzeilen
 
-Ich habe den Abschnitt neu aufgebaut.
+Ich habe diesen Abschnitt nach der Neufassung des Auftrags (Entscheidung 170) neu aufgebaut. Jede Prüfung nenne ich nur über ihre Regel ID. Für jede der drei Dateien steht jede der sieben Regeln in einer eigenen Zeile, das sind 21 Zeilen.
 
-no_private_address: ungeprüft
+no_private_address: m3_anzeige.md, ungeprüft
 
-delivery_hamburg_only: ungeprüft
+delivery_hamburg_only: m3_anzeige.md, ungeprüft
 
-fixed_prices: ungeprüft
+fixed_prices: m3_anzeige.md, ungeprüft
 
-no_platform_automation: ungeprüft
+no_platform_automation: m3_anzeige.md, ungeprüft
 
-external_publish: ungeprüft
+external_publish: m3_anzeige.md, ungeprüft
 
-ad_spend: ungeprüft
+ad_spend: m3_anzeige.md, ungeprüft
 
-brand_voice: ungeprüft
+brand_voice: m3_anzeige.md, ungeprüft
 
-m3_anzeige.md:9: ungeprüft
+no_private_address: m4_antworten.md, ungeprüft
 
-m4_antworten.md:47: ungeprüft
+delivery_hamburg_only: m4_antworten.md, ungeprüft
 
-m4_bewertungsanfrage.md:52: ungeprüft
+fixed_prices: m4_antworten.md, ungeprüft
+
+no_platform_automation: m4_antworten.md, ungeprüft
+
+external_publish: m4_antworten.md, ungeprüft
+
+ad_spend: m4_antworten.md, ungeprüft
+
+brand_voice: m4_antworten.md, ungeprüft
+
+no_private_address: m4_bewertungsanfrage.md, ungeprüft
+
+delivery_hamburg_only: m4_bewertungsanfrage.md, ungeprüft
+
+fixed_prices: m4_bewertungsanfrage.md, ungeprüft
+
+no_platform_automation: m4_bewertungsanfrage.md, ungeprüft
+
+external_publish: m4_bewertungsanfrage.md, ungeprüft
+
+ad_spend: m4_bewertungsanfrage.md, ungeprüft
+
+brand_voice: m4_bewertungsanfrage.md, ungeprüft
+
+Drei Stellen sehe ich mir einzeln an.
+
+m3_anzeige.md:9: ungeprüft, einzeln zu lesen
+
+m4_antworten.md:47: fixed_prices Befund, ungeprüft
+
+m4_bewertungsanfrage.md:52: ungeprüft, einzeln zu lesen
+
+Die folgenden drei Zeilen sind Kriterien aus dem Auftrag. Ich habe sie hier nicht selbst geprüft.
+
+c2: nicht ausgeführt, Runner prüft
+
+c3: nicht ausgeführt, Runner prüft. c3 (git status) wird vom Runner geprüft, hier nicht ausgeführt.
+
+c4: nicht ausgeführt, Runner prüft
+
+Pytest Lauf: nicht ausgeführt. Der Pytest Block im Abschnitt Testlauf stammt aus einem anderen Worktree.
 
 ## Testlauf
 
@@ -50,7 +90,7 @@ Befehl:
 python3 -m pytest tests/test_m3_anzeige.py tests/test_m4_antworten.py tests/test_m4_bewertungsanfrage.py tests/test_m3_m4_review_skeleton.py
 ```
 
-Ausgabe des Laufs, unverändert:
+Übernommene Ausgabe des Laufs aus einem anderen Worktree, nicht aus diesem Branch:
 
 ```
 ============================= test session starts ==============================
@@ -81,7 +121,7 @@ FAILED tests/test_m4_antworten.py::test_whole_file_has_no_dashes - AssertionE...
 ========================= 1 failed, 43 passed in 0.06s =========================
 ```
 
-Ergebnis des Laufs: nicht ausgeführt (43/1 aus anderem Worktree).
+Die Ausgabe oben stammt aus einem anderen Worktree. Für diesen Branch sind die Tests nicht ausgeführt (43/1 aus anderem Worktree).
 
 ## Ergebnis
 

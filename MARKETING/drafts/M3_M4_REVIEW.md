@@ -7,12 +7,16 @@ Ich prüfe hier die Entwürfe für m3 und m4 gegen constraints.yaml Version 2.
 | Regel ID | Datei und Zeile | Befehl | Status |
 |---|---|---|---|
 | no_private_address | m3_anzeige.md:67 | nicht ausgeführt | nicht geprüft |
-| delivery_hamburg_only | m3_anzeige.md:65, Zitat aus m3_anzeige.md:9: "3. Ort: Hamburg plus 25 km." | nicht ausgeführt | nicht geprüft |
+| delivery_hamburg_only | m3_anzeige.md:65 | nicht ausgeführt | nicht geprüft, so steht es in m3_anzeige.md:65 |
 | fixed_prices | m3_anzeige.md:64 | nicht ausgeführt | nicht geprüft |
 | no_platform_automation | m3_anzeige.md:61 | nicht ausgeführt | nicht geprüft |
 | external_publish | m3_anzeige.md:61 | nicht ausgeführt | nicht geprüft |
 | ad_spend | m3_anzeige.md:66 | nicht ausgeführt | nicht geprüft |
 | brand_voice | m3_anzeige.md:63 | nicht ausgeführt | nicht geprüft |
+
+m3_anzeige.md:9: Befund. Die Zeile lautet "3. Ort: Hamburg plus 25 km." Das Ziel der Anzeige reicht damit 25 km über Hamburg hinaus. m3_anzeige.md:24 sagt dazu "Persönlich geliefert in Hamburg." Gwen sollte entscheiden, ob der Umkreis so bleibt. Ein Status für delivery_hamburg_only folgt daraus nicht, die Regel bleibt nach m3_anzeige.md:65 nicht geprüft.
+
+Die Zeilen für no_platform_automation und external_publish stehen auf nicht geprüft, weil m3_anzeige.md:61 sagt: "Deshalb ist keine Regel als ok markiert."
 
 ## Prüfzeilen
 

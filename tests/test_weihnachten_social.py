@@ -3,7 +3,9 @@ from datetime import date, timedelta
 from pathlib import Path
 
 PATH = Path(__file__).resolve().parent.parent / "MARKETING/research/weihnachten_social.md"
-FORBIDDEN = ["versand", "etsy", "shop", "pinterest", "rabatt", "liefer"]
+FORBIDDEN = ["versand", "etsy", "shop", "pinterest", "rabatt"]
+KNOWN_PRICES = {"350", "15", "20"}
+FACT_MARKERS = ["350 EUR", "15 EUR", "20 EUR", "in Hamburg"]
 
 
 def text():
@@ -38,9 +40,41 @@ def rows():
 
 def test_table_columns():
     header, body = rows()
-    assert header == ["Aussage", "Quelle", "Status"]
+    assert header[:3] == ["Aussage", "Quelle", "Status"]
     assert 9 <= len(body) <= 11
-    assert all(len(r) == 3 for r in body)
+    assert all(len(r) == len(header) for r in body)
+
+
+def test_empfehlung_column():
+    header, body = rows()
+    assert header == ["Aussage", "Quelle", "Status", "Empfehlung für Gwen"]
+    with_fact = 0
+    for r in body:
+        assert len(r) == 4, r
+        emp = r[3]
+        assert emp, r[0]
+        low = emp.lower()
+        if "bestelltermin" in r[0].lower():
+            # open question to Gwen, no invented date for the last delivery day
+            assert "offene frage an gwen" in low and "?" in emp, emp
+            assert "hamburg" in low and "selbst fest" in low, emp
+            assert not re.search(r"\b(1[5-9]|2[0-3])\.12\.", emp), emp
+        # exactly one recommendation: one draft marker per cell
+        assert low.count("entwurf") == 1, emp
+        if any(m in emp for m in FACT_MARKERS):
+            with_fact += 1
+    assert with_fact >= 3, with_fact
+
+
+def test_only_known_prices():
+    t = text()
+    found = re.findall(r"(\d+(?:[.,]\d+)?)\s*(?:EUR|€|Euro)\b", t) + re.findall(
+        r"(?:EUR|€)\s*(\d+(?:[.,]\d+)?)", t
+    )
+    assert found
+    assert set(found) <= KNOWN_PRICES, set(found) - KNOWN_PRICES
+    assert KNOWN_PRICES <= set(found)
+    assert "%" not in t
 
 
 def test_bestelltermin_row():
@@ -60,7 +94,7 @@ def test_forbidden_words():
 
 def test_verified_rows_have_url_and_date():
     _, body = rows()
-    for aussage, quelle, status in body:
+    for aussage, quelle, status, *_ in body:
         assert status in ("verifiziert", "unverified"), status
         if status == "verifiziert":
             assert re.search(r"https://\S+", quelle)

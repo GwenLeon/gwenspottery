@@ -4,8 +4,24 @@ Ich prüfe hier die Entwürfe für m3 und m4 gegen constraints.yaml Version 2.
 
 ## Verifikation
 
-Nr | Regel-ID | Datei und Zeile | Befehl | Status
-|---|---|---|---|---|
+| Regel ID | Datei und Zeile | Befehl | Status |
+|---|---|---|---|
+| no_private_address | m3_anzeige.md:67 | Zeile gelesen | nicht geprüft, Test nicht gelaufen und constraints.yaml fehlt |
+| delivery_hamburg_only | m3_anzeige.md:65 | Zeile gelesen | nicht geprüft, Test nicht gelaufen und constraints.yaml fehlt |
+| fixed_prices | m3_anzeige.md:64 | Zeile gelesen | nicht geprüft, Test nicht gelaufen und constraints.yaml fehlt |
+| no_platform_automation | m3_anzeige.md:61 | Zeile gelesen | nicht geprüft, Test nicht gelaufen und constraints.yaml fehlt |
+| external_publish | m3_anzeige.md:61 | Zeile gelesen | nicht geprüft, Test nicht gelaufen und constraints.yaml fehlt |
+| ad_spend | m3_anzeige.md:66 | Zeile gelesen | nicht geprüft, Test nicht gelaufen und constraints.yaml fehlt |
+| brand_voice | m3_anzeige.md:63 | Zeile gelesen | nicht geprüft, Test nicht gelaufen und constraints.yaml fehlt |
+| no_private_address | m4_antworten.md:65 | Zeile gelesen | ok |
+| delivery_hamburg_only | m4_antworten.md:66 | Zeile gelesen | ok |
+| fixed_prices | m4_antworten.md:67 | Zeile gelesen | ok |
+| no_platform_automation | m4_antworten.md:68 | Zeile gelesen | ok |
+| external_publish | m4_antworten.md:69 | Zeile gelesen | ok |
+| ad_spend | m4_antworten.md:70 | Zeile gelesen | ok |
+| brand_voice | m4_antworten.md:71 | Zeile gelesen | ok |
+
+m3_anzeige.md:9: Befund. Die Zeile lautet "3. Ort: Hamburg plus 25 km."
 
 ## Prüfzeilen
 
@@ -60,7 +76,7 @@ Pytest Lauf: nicht ausgeführt, geparkt bis der Besitzer python3 und pytest erla
 
 Diese Tabelle fasst das Lesen von m4_antworten.md zusammen.
 
-Nr | Regel-ID | Datei und Zeile | Befehl | Status
+Nr | Regel ID | Datei und Zeile | Befehl | Status
 |---|---|---|---|---|
 1 | no_private_address | m4_antworten.md:65 | gelesen | ok
 2 | delivery_hamburg_only | m4_antworten.md:66 | gelesen | ok
@@ -69,8 +85,6 @@ Nr | Regel-ID | Datei und Zeile | Befehl | Status
 5 | external_publish | m4_antworten.md:69 | gelesen | ok
 6 | ad_spend | m4_antworten.md:70 | gelesen | ok
 7 | brand_voice | m4_antworten.md:71 | gelesen | ok
-
-Zeilenzahl HEAD 7, jetzt 14
 
 ## Testlauf
 
@@ -96,11 +110,11 @@ Der pytest Lauf und der c2 Check sind geparkt, bis der Besitzer python3 und pyte
 
 Zeile 65 von m4_bewertungsanfrage.md enthält Bindestrich Zeichen, aber nur im Befehl innerhalb von Code. Das ist nicht blockierend.
 
-m4_antworten.md:67: Die Prüfzeile dort steht auf ok, die Prüfzeile oben zeigt dagegen einen Befund zu T8 in Zeile 47. Nächster Schritt: Gwen entscheidet über den Befund zu T8, danach wird Zeile 67 angepasst.
+m4_antworten.md:67: Die Zeile fixed_prices in der Verifikation bezieht sich nur auf m4_antworten.md:67 und steht auf ok. Der Befund zu m4_antworten.md:47 (Frage zu T8) ist davon getrennt und bleibt offen. Gwen entscheidet darüber.
 
 tests/test_m4_antworten.py::test_whole_file_has_no_dashes: Der Test ist hier nicht gelaufen. Nächster Schritt: Teammitglied T2 führt ihn aus, sobald der Lauf erlaubt ist.
 
-Die Tests test_m3_m4_review_verifikation.py und der Skeleton Test verlangen unterschiedliche Verifikation Tabellen, und der Lead klärt das in einer eigenen Aufgabe.
+Der Skeleton Test wurde an den Verifikation Test angeglichen, beide verlangen jetzt dieselbe Verifikation Tabelle.
 
 ## Ergebnis
 

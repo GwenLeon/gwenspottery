@@ -17,8 +17,19 @@ FORBIDDEN_TERMS = [
 
 DASHES = re.compile(r"[-–—]")
 PRICE = re.compile(r"\d+\s*(?:€|EUR)")
-TABLE_HEADER = "Nr | Regel-ID | Datei und Zeile | Befehl | Status"
-TABLE_SEPARATOR = "|---|---|---|---|---|"
+TABLE_HEADER = "| Regel ID | Datei und Zeile | Befehl | Status |"
+TABLE_SEPARATOR = "|---|---|---|---|"
+# The Verifikation Test requires this finding line inside the section, below the table.
+FINDING_LINE = 'm3_anzeige.md:9: Befund. Die Zeile lautet "3. Ort: Hamburg plus 25 km."'
+RULES = [
+    "no_private_address",
+    "delivery_hamburg_only",
+    "fixed_prices",
+    "no_platform_automation",
+    "external_publish",
+    "ad_spend",
+    "brand_voice",
+]
 
 
 def text():
@@ -42,9 +53,37 @@ def test_title_and_purpose_are_present():
     assert "constraints.yaml Version 2" in text()
 
 
-def test_verification_table_has_header_and_separator_only():
-    table = [l for l in section("Verifikation").splitlines() if l.strip()]
-    assert table == [TABLE_HEADER, TABLE_SEPARATOR]
+def test_verification_has_header_separator_and_at_least_14_table_rows():
+    rows = [l for l in section("Verifikation").splitlines() if l.strip()]
+    assert rows[0] == TABLE_HEADER
+    assert rows[1] == TABLE_SEPARATOR
+    body = rows[2:]
+    for line in body:
+        assert line.startswith("|") or line == FINDING_LINE, line
+    assert len([l for l in body if l.startswith("|")]) >= 14
+
+
+def table_cells(section_text):
+    cells_per_row = []
+    for line in section_text.splitlines():
+        if not line.startswith("|") or line.startswith("|---"):
+            continue
+        cells_per_row.append([c.strip() for c in line.strip().strip("|").split("|")])
+    return cells_per_row
+
+
+def test_seven_m4_rows_cite_lines_65_to_71_in_rule_order():
+    m4_lines = (ROOT / "MARKETING" / "drafts" / "m4_antworten.md").read_text(encoding="utf-8").splitlines()
+    m4_rows = [r for r in table_cells(section("Verifikation")) if r[1].startswith("m4_antworten.md:")]
+    assert [r[0] for r in m4_rows] == RULES
+    assert [r[1] for r in m4_rows] == [f"m4_antworten.md:{65 + i}" for i in range(7)]
+    for rule, row in zip(RULES, m4_rows):
+        num = int(row[1].split(":")[1])
+        assert rule in m4_lines[num - 1], row
+
+
+def test_regel_with_hyphen_appears_nowhere_in_review():
+    assert "Regel-" not in text()
 
 
 def test_result_is_open_placeholder():

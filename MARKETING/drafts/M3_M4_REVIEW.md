@@ -84,6 +84,8 @@ m4_antworten.md:67: Die Prüfzeile dort steht auf ok, die Prüfzeile oben zeigt 
 
 tests/test_m4_antworten.py::test_whole_file_has_no_dashes: Der Test ist hier nicht gelaufen. Nächster Schritt: Teammitglied T2 führt ihn aus, sobald der Lauf erlaubt ist.
 
+Die Tests test_m3_m4_review_verifikation.py und der Skeleton Test verlangen unterschiedliche Verifikation Tabellen, und der Lead klärt das in einer eigenen Aufgabe.
+
 ## Ergebnis
 
 offen

@@ -55,6 +55,45 @@ def assert_paths_exist(text, root):
     assert not missing, "Pfad fehlt: " + ", ".join(missing)
 
 
+RATINGS = {"ja", "angepasst", "nein"}
+REQUIRED_FILES = [
+    "MARKETING/MARKETING_PLAN.md",
+    "MARKETING/drafts/m2_calendar.md",
+    "MARKETING/drafts/m2_captions_w1.md",
+    "MARKETING/drafts/m2_captions_w2.md",
+    "MARKETING/drafts/m2_captions_w3.md",
+    "MARKETING/drafts/m2_captions_w4.md",
+    "MARKETING/drafts/m2_shot_list.md",
+    "MARKETING/drafts/google_posts.md",
+    "MARKETING/drafts/owner_setup/01_accounts_google.md",
+    "MARKETING/drafts/owner_setup/03_material.md",
+]
+
+
+def table_rows(text):
+    rows = []
+    for line in section(text, "Tabelle").splitlines():
+        if not line.startswith("| `"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        rows.append(cells)
+    return rows
+
+
+def assert_ratings(text):
+    rows = table_rows(text)
+    assert rows, "Tabelle enthält keine Zeilen"
+    for cells in rows:
+        assert len(cells) == 4, f"Zeile braucht vier Spalten: {cells[0]}"
+        assert cells[2] in RATINGS, f"Einstufung ungültig in {cells[0]}: {cells[2]}"
+
+
+def assert_required_files(text):
+    listed = set(table_paths(text))
+    missing = [p for p in REQUIRED_FILES if p not in listed]
+    assert not missing, "Datei nicht gesichtet: " + ", ".join(missing)
+
+
 def assert_owner_steps(text):
     lines = [
         line
@@ -145,6 +184,24 @@ def test_dash_check_ignores_urls_and_bullets():
         assert_no_dashes("Set — fein")
     with pytest.raises(AssertionError, match="Bindestrich"):
         assert_no_dashes("Der Owner-Schritt")
+
+
+def test_ratings_valid():
+    text = read_doc()
+    assert_ratings(text)
+    broken = text.replace("| angepasst |", "| mit Anpassung |", 1)
+    assert broken != text
+    with pytest.raises(AssertionError, match="Einstufung ungültig"):
+        assert_ratings(broken)
+
+
+def test_required_files_listed():
+    text = read_doc()
+    assert_required_files(text)
+    broken = text.replace("`MARKETING/MARKETING_PLAN.md`", "`MARKETING/anders.md`", 1)
+    assert broken != text
+    with pytest.raises(AssertionError, match="MARKETING_PLAN"):
+        assert_required_files(broken)
 
 
 # Fehlertests mit tmp_path

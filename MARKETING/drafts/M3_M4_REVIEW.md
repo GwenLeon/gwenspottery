@@ -77,6 +77,12 @@ Ausgabe des Laufs:
 nicht ausgeführt
 ```
 
+Übergabe an den Runner: Der Runner führt beide Läufe der Skeleton Prüfung mit abgeschaltetem Bytecode aus und trägt die Ausgabe in diesen Abschnitt ein. Die genaue Aufgaben ID steht im Block unten. Zum Test der m4 Datei siehe Offene Punkte.
+
+```
+m3-m4-rv-runner-final
+```
+
 ## Offene Punkte
 
 m4_antworten.md:67: Die Prüfzeile dort steht auf ok, die Prüfzeile oben zeigt dagegen einen Befund zu T8 in Zeile 47. Nächster Schritt: Gwen entscheidet über den Befund zu T8, danach wird Zeile 67 angepasst.

@@ -9,67 +9,62 @@ Nr | Regel-ID | Datei und Zeile | Befehl | Status
 
 ## Prüfzeilen
 
-Ich nenne jede Prüfung nur über ihre Regel ID. Für jede Datei steht jede der sieben Regeln in einer eigenen Zeile. Die Zeilen für m4_antworten.md habe ich beim Lesen der Datei geprüft. Für m3_anzeige.md und m4_bewertungsanfrage.md ist nichts neu geprüft, dort stehen die Zeilen wie zuvor.
+Ich habe diesen Abschnitt neu aufgebaut. Ich nenne jede Prüfung nur über ihre Regel ID. Für jede Datei steht jede der sieben Regeln in einer eigenen Zeile. Die Zeilen für m4_antworten.md habe ich beim Lesen der Datei geprüft. Für m3_anzeige.md und m4_bewertungsanfrage.md ist nichts neu geprüft.
 
-Datei m3_anzeige:
+Datei m3_anzeige.md: nicht geprüft, außer Zeile 9 (siehe unten).
 
-no_private_address: nicht geprüft
+no_private_address: m3_anzeige.md,
+delivery_hamburg_only: m3_anzeige.md,
+fixed_prices: m3_anzeige.md,
+no_platform_automation: m3_anzeige.md,
+external_publish: m3_anzeige.md,
+ad_spend: m3_anzeige.md,
+brand_voice: m3_anzeige.md,
 
-delivery_hamburg_only: Befund m3_anzeige.md:9, der Umkreis reicht über Hamburg hinaus, Gwen entscheidet
+m3_anzeige.md:9: delivery_hamburg_only: Befund, der Umkreis reicht über Hamburg hinaus, Gwen entscheidet.
 
-fixed_prices: nicht geprüft
+Datei m4_antworten.md: ok, außer Zeile 47 (siehe unten).
 
-no_platform_automation: nicht geprüft
+no_private_address: m4_antworten.md,
+delivery_hamburg_only: m4_antworten.md,
+fixed_prices: m4_antworten.md,
+no_platform_automation: m4_antworten.md,
+external_publish: m4_antworten.md,
+ad_spend: m4_antworten.md,
+brand_voice: m4_antworten.md,
 
-external_publish: nicht geprüft
+m4_antworten.md:47: fixed_prices: Befund, Frage zu T8, Antwort bleibt beim festen Betrag.
 
-ad_spend: nicht geprüft
+Datei m4_bewertungsanfrage.md: nicht geprüft.
 
-brand_voice: nicht geprüft
+no_private_address: m4_bewertungsanfrage.md,
+delivery_hamburg_only: m4_bewertungsanfrage.md,
+fixed_prices: m4_bewertungsanfrage.md,
+no_platform_automation: m4_bewertungsanfrage.md,
+external_publish: m4_bewertungsanfrage.md,
+ad_spend: m4_bewertungsanfrage.md,
+brand_voice: m4_bewertungsanfrage.md,
 
-Datei m4_antworten:
-
-no_private_address: ok
-
-delivery_hamburg_only: ok
-
-fixed_prices: Befund m4_antworten.md:47, Frage zu T8, Antwort bleibt beim festen Betrag
-
-no_platform_automation: ok
-
-external_publish: ok
-
-ad_spend: ok
-
-brand_voice: ok
-
-Datei m4_bewertungsanfrage:
-
-no_private_address: nicht geprüft
-
-delivery_hamburg_only: nicht geprüft
-
-fixed_prices: nicht geprüft
-
-no_platform_automation: nicht geprüft
-
-external_publish: nicht geprüft, m4_bewertungsanfrage.md:52 einzeln zu lesen
-
-ad_spend: nicht geprüft
-
-brand_voice: nicht geprüft
+m4_bewertungsanfrage.md:52: external_publish: nicht geprüft, einzeln zu lesen.
 
 Die folgenden Zeilen sind Kriterien aus dem Auftrag. Ich habe sie hier nicht selbst geprüft.
 
+c1: nicht ausgeführt, Runner prüft
 c2: nicht ausgeführt, Runner prüft
-
 c3: nicht ausgeführt, Runner prüft
-
 c4: nicht ausgeführt, Runner prüft
 
-Pytest Lauf: nicht ausgeführt, T2 führt die Tests aus.
+Pytest Lauf: nicht ausgeführt, geparkt bis der Besitzer python3 und pytest erlaubt.
 
 ## Testlauf
+
+Status: nicht ausgeführt
+
+Befehl für den späteren Lauf:
+
+```
+python3 -m pytest tests/test_m3_anzeige.py tests/test_m4_antworten.py tests/test_m4_bewertungsanfrage.py tests/test_m3_m4_review_skeleton.py
+```
 
 Ausgabe des Laufs:
 
@@ -77,17 +72,17 @@ Ausgabe des Laufs:
 nicht ausgeführt
 ```
 
-Übergabe an den Runner: Der Runner führt beide Läufe der Skeleton Prüfung mit abgeschaltetem Bytecode aus und trägt die Ausgabe in diesen Abschnitt ein. Die genaue Aufgaben ID steht im Block unten. Zum Test der m4 Datei siehe Offene Punkte.
-
-```
-m3-m4-rv-runner-final
-```
+Übergabe: Der Lauf ist geparkt, bis der Besitzer python3 und pytest erlaubt. Danach führt Teammitglied T2 den Befehl oben aus und trägt die Ausgabe in diesen Abschnitt ein. Zum Test der m4 Datei siehe Offene Punkte.
 
 ## Offene Punkte
 
+Der pytest Lauf und der c2 Check sind geparkt, bis der Besitzer python3 und pytest erlaubt.
+
+Zeile 65 von m4_bewertungsanfrage.md enthält Bindestrich Zeichen, aber nur im Befehl innerhalb von Code. Das ist nicht blockierend.
+
 m4_antworten.md:67: Die Prüfzeile dort steht auf ok, die Prüfzeile oben zeigt dagegen einen Befund zu T8 in Zeile 47. Nächster Schritt: Gwen entscheidet über den Befund zu T8, danach wird Zeile 67 angepasst.
 
-tests/test_m4_antworten.py::test_whole_file_has_no_dashes: Der Test ist hier nicht gelaufen. Nächster Schritt: T2 führt ihn aus.
+tests/test_m4_antworten.py::test_whole_file_has_no_dashes: Der Test ist hier nicht gelaufen. Nächster Schritt: Teammitglied T2 führt ihn aus, sobald der Lauf erlaubt ist.
 
 ## Ergebnis
 

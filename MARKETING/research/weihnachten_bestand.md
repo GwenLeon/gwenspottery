@@ -7,7 +7,7 @@ Stand: 05.12.2026. Ich habe die Entwürfe in MARKETING/drafts gelesen und bewert
 | Pfad | Inhalt in einem Satz | Eignung für Weihnachten |
 |---|---|---|
 | `MARKETING/drafts/google_posts.md` | Vier Beiträge für das Google Profil zu Kollektion, Set, Bechern und Anfragen in Hamburg (Zeilen 9, 24, 39, 54). | mit Anpassung: Keiner der vier Texte hat einen Weihnachtsbezug. Beitrag 2 (Zeile 30) und Beitrag 3 (Zeile 45) brauchen je einen Satz zum Fest. |
-| `MARKETING/drafts/google_produkte.md` | Drei Produkte mit Kosten 350 EUR, 15 EUR und 20 EUR (Zeilen 10, 24, 38). | mit Anpassung: Das Becherfoto fehlt, Platzhalter in Zeile 27 und 41. Die Datei becher_schilfgruen.jpeg muss vorher in Bilder/ liegen (Notiz Zeile 53). Die Texte haben keinen Weihnachtsbezug (Zeilen 16, 30, 44). |
+| `MARKETING/drafts/google_produkte.md` | Drei Produkte mit Kosten 350 EUR, 15 EUR und 20 EUR (Zeilen 10, 24, 38). | mit Anpassung: Das Becherfoto liegt laut Notiz Zeile 53 schon in Bilder/, sein Dateiname passt aber nicht. Vor dem Upload umbenennen in becher_schilfgruen.jpeg. Platzhalter in Zeile 27 und 41. Die Texte haben keinen Weihnachtsbezug (Zeilen 16, 30, 44). |
 | `MARKETING/drafts/instagram_bio.md` | Bio mit 146 Zeichen ohne Zeilenumbruch, Ort nur Hamburg (Zeilen 7 bis 13). | ja: Die Bio gilt dauerhaft und braucht kein Fest. Offen ist nur der Kollektionsname, Sylt oder An der Nordsee (Zeile 41). |
 | `MARKETING/drafts/faq.md` | Antworten zu Set, Kosten, Pflege, Übergabe in Hamburg und Zahlung (Zeilen 5 bis 33). | mit Anpassung: Pflegehinweis (Zeile 13), Frage zur Übergabe (Zeile 25) und Zahlung (Zeile 33) sind mit OFFEN markiert. Ein Abschnitt zum Fest fehlt. |
 | `MARKETING/drafts/m2_calendar.md` | Redaktionskalender mit zwölf Beiträgen in vier Wochen (Zeile 3). | mit Anpassung: Kein Slot hat ein Weihnachtsthema (Zeilen 11 bis 31). Slot 7 mit dem Set (Zeile 23) und Slot 12 mit den Bechern (Zeile 31) sind die besten Ansatzpunkte. |
@@ -22,8 +22,8 @@ Stand: 05.12.2026. Ich habe die Entwürfe in MARKETING/drafts gelesen und bewert
 
 - Business Konto: offen. Karte A in MARKETING/drafts/owner_setup/01_accounts_google.md:11. Status offen, weil die geforderte Rückmeldung in Zeile 29 im Repo fehlt. Ob das Konto schon ein Business Konto ist: unbekannt, keine Quelle im Repo.
 - Facebook Seite: offen. Karte B in MARKETING/drafts/owner_setup/01_accounts_google.md:33. Ob vorab eine Facebook Seite angelegt werden muss, ist nicht live geprüft (MARKETING/drafts/owner_setup/01_accounts_google.md:35). Status offen, weil die Rückmeldung in Zeile 49 im Repo fehlt.
-- Metricool: offen. Die Owner Karte zur Verbindung mit dem Business Konto steht in MARKETING/drafts/m2_queue_plan.md:81. Automatische Veröffentlichung braucht ein Business oder Creator Konto (lokal MARKETING/research/_parts/metricool.md:45, Quelle https://metricool.com/schedule-instagram-carousel/, Zugriff 30.11.2026).
-- Fotos: offen. Karte H in MARKETING/drafts/owner_setup/03_material.md:13 verlangt vier Fotos. Der Ordner MARKETING/assets/google_fotos/ fehlt im Repo (Suche ohne Treffer). Für die Becher fehlt das Foto (MARKETING/drafts/google_produkte.md:27).
+- Metricool: offen. Die Owner Karte zur Verbindung mit dem Business Konto steht in MARKETING/drafts/m2_queue_plan.md:81. Automatische Veröffentlichung braucht ein Business oder Creator Konto (lokal MARKETING/research/_parts/metricool.md:45, Quelle S3 https://metricool.com/schedule-instagram-carousel/, Zugriff 30.11.2026).
+- Fotos: offen. Karte H in MARKETING/drafts/owner_setup/03_material.md:13 verlangt vier Fotos. Der Ordner MARKETING/assets/google_fotos/ fehlt im Repo (Suche ohne Treffer). Das Becherfoto liegt laut MARKETING/drafts/google_produkte.md:53 in Bilder/, sein Dateiname passt aber nicht. Vor dem Upload umbenennen in becher_schilfgruen.jpeg, für beide Becher (Platzhalter in MARKETING/drafts/google_produkte.md:27 und :41). In diesem Arbeitsbaum fand ich das Becherfoto nicht, nur Bilder/hero_keramik.jpg. Das Vorhandensein des Becherfotos ist deshalb unverified.
 
 ## Testlauf
 
@@ -33,11 +33,11 @@ Anzeigentest laut Brief: offen, nicht ausgeführt.
 
 ## Notizen
 
-Metricool, lokaler Beleg MARKETING/research/_parts/metricool.md. Das Zugriffsdatum laut Quelle ist 30.11.2026 (metricool.md:3). Der Abruf erfolgte also am 30.11.2026, nicht am heutigen Tag.
+Metricool, lokaler Beleg MARKETING/research/_parts/metricool.md. Das Zugriffsdatum laut Quelle ist 30.11.2026 (MARKETING/research/_parts/metricool.md:3). Der Abruf erfolgte also am 30.11.2026, nicht am heutigen Tag.
 
-1. Automatische Veröffentlichung braucht ein Business oder Creator Konto (metricool.md:45, Quelle S3 https://metricool.com/schedule-instagram-carousel/). Dazu passt die Hilfeseite: "professional business or creator account" (metricool.md:44, Quelle S1 https://help.metricool.com/schedule-and-post-on-instagram-6b6q5).
-2. Karussell: Das Hilfecenter nennt bis 20 Elemente (metricool.md:57, S1). Der Blog nennt bis 10 Elemente (metricool.md:58, S3). Der Widerspruch ist offen (metricool.md:66). Slot 7 hat drei Bilder (MARKETING/drafts/m2_queue_plan.md:50 Format Carousel, MARKETING/drafts/m2_shot_list.md:147 Set mit drei Fotos). Das passt zu beiden Angaben.
-3. Die Zitate sind nicht im Browser gegen die Live Seiten geprüft (metricool.md:7).
+1. Automatische Veröffentlichung braucht ein Business oder Creator Konto (MARKETING/research/_parts/metricool.md:45, Quelle S3 https://metricool.com/schedule-instagram-carousel/, Zugriff 30.11.2026). Dazu passt die Hilfeseite: "professional business or creator account" (MARKETING/research/_parts/metricool.md:44, Quelle S1 https://help.metricool.com/schedule-and-post-on-instagram-6b6q5, Zugriff 30.11.2026).
+2. Karussell: Das Hilfecenter nennt bis 20 Elemente (MARKETING/research/_parts/metricool.md:57, Quelle S1 https://help.metricool.com/schedule-and-post-on-instagram-6b6q5, Zugriff 30.11.2026). Der Blog nennt bis 10 Elemente (MARKETING/research/_parts/metricool.md:58, Quelle S3 https://metricool.com/schedule-instagram-carousel/, Zugriff 30.11.2026). Der Widerspruch ist offen (MARKETING/research/_parts/metricool.md:66). Slot 7 hat drei Bilder (MARKETING/drafts/m2_queue_plan.md:50 Format Carousel, MARKETING/drafts/m2_shot_list.md:147 Set mit drei Fotos). Das passt zu beiden Angaben.
+3. Die Zitate sind nicht im Browser gegen die Live Seiten geprüft (MARKETING/research/_parts/metricool.md:7).
 
 Weitere Belege:
 

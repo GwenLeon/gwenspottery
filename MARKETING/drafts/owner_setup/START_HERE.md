@@ -71,3 +71,71 @@ S7 Kleiner und großer Becher: Clip 6 Sekunden und 2 Fotos. Status: nicht bekann
 Vor dem Ablegen schaust du jedes Bild auf Hausnummern, Namensschilder und den Eingang. Die Bilder gehen erst raus, wenn du sie freigegeben hast.
 
 Nichts wird gesendet, veröffentlicht oder geändert. Du entscheidest, was wann passiert.
+
+## 4. Geplante Änderungen am Google Profil, nur Vorschlag
+
+Nichts davon ist live. Ich habe am Google Profil, bei Instagram, bei Meta und bei Metricool nichts geändert. Alles unten ist nur ein Vorschlag, den du lesen und entscheiden kannst. Jede spätere Live Änderung bekommt eine eigene Human Gate Karte, und erst nach deiner Freigabe wird sie umgesetzt.
+
+### 4.1 Beschreibung (Vorschlag)
+
+Quelle: MARKETING/drafts/google_beschreibung.md. Ich habe nur einen Satz angepasst. Laut MARKETING/drafts/google_produkte.md gilt die Angabe zur Spülmaschine und zur Mikrowelle nur für das Set, deshalb steht sie hier nur beim Set.
+
+> Ich bin Gwen und töpfere in Hamburg handgemachtes Steinzeug. Am liebsten entstehen Teller, Schalen und Becher für den Alltag, Stücke, die man gern in die Hand nimmt. Meine Kollektion An der Nordsee glasiere ich in Schilfgrün, inspiriert von Dünen, Schilf und stürmischer See. Jedes Stück ist ein Unikat und wird von Hand gemacht. Das Set ist spülmaschinengeeignet und mikrowellengeeignet. Persönlich geliefert nur in Hamburg. Anfragen nehme ich per Mail an Info@gwenspottery.de, am Telefon oder als Instagram Nachricht entgegen.
+
+### 4.2 Produkte (Vorschlag)
+
+Quelle: MARKETING/drafts/google_produkte.md. Es sind genau drei Produkte mit den Preisen 350 EUR, 15 EUR und 20 EUR. Keine anderen Preise, die Preise bleiben wie angegeben.
+
+**Produkt 1: Set für vier, 16 Teile**
+Preis: 350 EUR. Kategorie: Geschirr. Button: Anfragen.
+
+> Mein Set für vier hat 16 Teile: vier große Teller, vier kleine Teller, vier Pasta Bowls und vier Müslischüsseln. Ich töpfere jedes Teil in Hamburg von Hand und glasiere es in Schilfgrün, darum ist jedes Stück ein Unikat. Das Steinzeug ist spülmaschinenfest und mikrowellenfest. Die Kollektion An der Nordsee ist von meinem Großvater inspiriert, von den Dünen, dem Schilf und der stürmischen See. Ich wünsche mir, dass an deinem Tisch damit neue Geschichten entstehen. Das Set wird persönlich geliefert in Hamburg, ich bringe es dir selbst vorbei. Frag einfach bei mir an, per E Mail, Telefon oder Instagram Nachricht.
+
+**Produkt 2: Becher klein**
+Preis: 15 EUR. Kategorie: Becher. Button: Nachricht.
+
+> Mein kleiner Becher ist aus Steinzeug und in Schilfgrün glasiert. Ich töpfere ihn in Hamburg von Hand, deshalb gleicht keiner dem anderen. Er gehört zur Kollektion An der Nordsee, die von meinem Großvater und der stürmischen See erzählt. Vielleicht wird er dein Becher für den ersten Kaffee am Morgen. Er wird persönlich geliefert in Hamburg, ich bringe ihn dir selbst vorbei. Frag einfach bei mir an, per E Mail, Telefon oder Instagram Nachricht.
+
+**Produkt 3: Becher groß**
+Preis: 20 EUR. Kategorie: Becher. Button: Nachricht.
+
+> Mein großer Becher ist aus Steinzeug und in Schilfgrün glasiert. Ich töpfere ihn in Hamburg von Hand, jeder ist ein Unikat. Er gehört zur Kollektion An der Nordsee, inspiriert von den Dünen und dem Schilf, die ich von meinem Großvater kenne. Er ist für die langen Gespräche gemacht, bei denen du gern noch eine Weile am Tisch sitzen bleibst. Er wird persönlich geliefert in Hamburg, ich bringe ihn dir selbst vorbei. Frag einfach bei mir an, per E Mail, Telefon oder Instagram Nachricht.
+
+Für die Becher gibt es keine Angabe zur Spülmaschine und zur Mikrowelle, weil sie nicht belegt ist (unverified). Deshalb steht sie in den Bechertexten nicht. Für die Becher fehlt außerdem noch das passende Foto (Platzhalter in google_produkte.md, Notiz 3).
+
+### 4.3 Öffnungszeiten (offene Frage an Gwen)
+
+Die vorhandenen Quellen nennen keine Öffnungszeiten, deshalb schlage ich keine vor.
+
+Offene Frage an Gwen: Sollen feste Öffnungszeiten im Profil stehen, oder soll „nach Vereinbarung“ gewählt werden? Die Optionen stehen in MARKETING/drafts/owner_setup/01_accounts_google.md, Karte D. Dort ist nicht live geprüft, wie sie für Besucher aussehen (bitte in der App prüfen).
+
+### 4.4 Servicegebiet (Vorschlag)
+
+Servicegebiet: Hamburg
+
+Der Eintrag Deutschland wird entfernt. Im Profil steht nur die Stadt Hamburg, keine Stadtteile. Quelle: Hinweis in MARKETING/drafts/google_beschreibung.md und Karte C in MARKETING/drafts/owner_setup/01_accounts_google.md. Nicht live geprüft: ob Google eine Überprüfung verlangt (bitte in der App prüfen).
+
+### 4.5 Offene Fragen an Gwen
+
+1. Welche Öffnungszeiten sollen im Profil stehen, oder soll „nach Vereinbarung“ gewählt werden?
+2. Ist deine Telefonnummer im Google Profil hinterlegt? Die Texte nennen Telefon als Weg für Anfragen, aber keine Nummer.
+
+### 4.6 Prüfungen
+
+Ich habe die Texte von Hand gelesen und die Wörter durchsucht. Es ist kein Prüfskript gelaufen. Die Datei constraints.yaml gibt es im Repository nicht, deshalb nenne ich die Regel IDs aus dem Auftrag.
+
+no_private_address: ok. Nur Hamburg steht im Abschnitt.
+delivery_hamburg_only: ok. Lieferung nur persönlich in Hamburg.
+fixed_prices: ok. Nur 350 EUR, 15 EUR und 20 EUR, keine Preisänderung.
+no_platform_automation: ok. Nur Entwürfe, nichts ist automatisiert.
+external_publish: ok. Nichts ist veröffentlicht, gesendet oder eingeplant.
+ad_spend: ok. Keine Werbeausgaben im Abschnitt.
+brand_voice: ok. Ich Form in den Texten und keine Striche als Satzzeichen.
+
+### 4.7 Übergabe an einen Runner (Handoff)
+
+Runner Handoff: Den Test für diesen Abschnitt führst du oder ein Runner aus dem Projektordner aus. Der Befehl ist: `python3 -m pytest -q tests/test_start_here.py`
+
+### 4.8 Offene Punkte
+
+Offener Punkt: In MARKETING/drafts/google_beschreibung.md steht in Zeile 5 noch, dass das gesamte Geschirr spülmaschinengeeignet und mikrowellengeeignet ist. Das braucht eine eigene Korrektur. Diese Datei habe ich bewusst nicht geändert.

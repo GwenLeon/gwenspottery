@@ -15,6 +15,7 @@ OWNER_SETUP_FILES = {
     "03_material.md",
     "approval_batch_template.md",
 }
+RUNNER_CMD = "python3 -m pytest -q tests/test_start_here.py"
 DRAFTS = [
     "google_beschreibung.md",
     "google_produkte.md",
@@ -116,7 +117,8 @@ def test_only_allowed_prices():
 
 
 def test_no_dashes_as_punctuation():
-    text = body()
+    # The runner command contains CLI flags (-m, -q); those are not punctuation.
+    text = body().replace(RUNNER_CMD, "")
     for dash in ("-", "–", "—"):
         assert dash not in text, repr(dash)
 
@@ -125,3 +127,78 @@ def test_no_forbidden_terms():
     lower = body().lower()
     for term in FORBIDDEN_TERMS:
         assert term.lower() not in lower, term
+
+
+def sec4():
+    text = body()
+    assert "## 4. Geplante Änderungen am Google Profil, nur Vorschlag" in text
+    return text[text.index("## 4. "):]
+
+
+def test_section_4_says_nothing_is_live():
+    s = sec4()
+    assert "am Google Profil, bei Instagram, bei Meta und bei Metricool nichts geändert" in s
+    assert "eigene Human Gate Karte" in s
+
+
+def test_section_4_product_prices_only():
+    s = sec4()
+    for price in ("350 EUR", "15 EUR", "20 EUR"):
+        assert price in s, price
+    for match in re.finditer(r"(\d[\d.,]*)\s*EUR", s):
+        assert match.group(1) in ALLOWED_PRICE_NUMBERS, match.group(0)
+
+
+def test_google_service_area_is_hamburg():
+    s = sec4()
+    lines = [l.strip() for l in s.splitlines() if l.strip().startswith("Servicegebiet:")]
+    assert lines == ["Servicegebiet: Hamburg"], lines
+    assert "Deutschland wird entfernt" in s
+
+
+def test_opening_hours_is_open_question():
+    s = sec4()
+    assert "Öffnungszeiten" in s
+    assert "offene Frage" in s
+    assert re.search(r"\d{1,2}[:.]\d{2}", s) is None
+
+
+def test_section_4_names_each_rule_id():
+    s = sec4()
+    for rule in (
+        "no_private_address",
+        "delivery_hamburg_only",
+        "fixed_prices",
+        "no_platform_automation",
+        "external_publish",
+        "ad_spend",
+        "brand_voice",
+    ):
+        assert f"{rule}: ok." in s, rule
+
+
+def test_section_4_dishwasher_claim_only_for_set():
+    s = sec4()
+    assert "Das Set ist spülmaschinengeeignet und mikrowellengeeignet." in s
+    assert "Das Geschirr ist spülmaschinengeeignet" not in s
+
+
+def test_no_discount_words_even_in_denial():
+    lower = body().lower()
+    for word in ("Nachlass", "Nachlässe", "Rabatt", "ermäßigt", "Gutschein", "Aktion", "Angebot"):
+        assert word.lower() not in lower, word
+
+
+def test_runner_handoff_for_tests_present():
+    s = sec4()
+    assert "Runner Handoff" in s
+    assert "python3 -m pytest -q tests/test_start_here.py" in s
+
+
+def test_open_point_dishwasher_claim_recorded():
+    s = sec4()
+    assert "### 4.8 Offene Punkte" in s
+    open_points = s[s.index("### 4.8 Offene Punkte"):]
+    assert "google_beschreibung.md" in open_points
+    assert "Zeile 5" in open_points
+    assert "spülmaschinengeeignet und mikrowellengeeignet" in open_points

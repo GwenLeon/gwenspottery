@@ -4,79 +4,61 @@ Ich prüfe hier die Entwürfe für m3 und m4 gegen constraints.yaml Version 2.
 
 ## Verifikation
 
-| Regel ID | Datei und Zeile | Befehl | Status |
-|---|---|---|---|
-| no_private_address | m3_anzeige.md:67 | nicht ausgeführt | nicht geprüft |
-| delivery_hamburg_only | m3_anzeige.md:65 | nicht ausgeführt | nicht geprüft, so steht es in m3_anzeige.md:65 |
-| fixed_prices | m3_anzeige.md:64 | nicht ausgeführt | nicht geprüft |
-| no_platform_automation | m3_anzeige.md:61 | nicht ausgeführt | nicht geprüft |
-| external_publish | m3_anzeige.md:61 | nicht ausgeführt | nicht geprüft |
-| ad_spend | m3_anzeige.md:66 | nicht ausgeführt | nicht geprüft |
-| brand_voice | m3_anzeige.md:63 | nicht ausgeführt | nicht geprüft |
+Ich nenne jede Prüfung nur über ihre Regel ID. Für jede der drei Dateien steht jede der sieben Regeln in einer eigenen Zeile, das sind 21 Zeilen. Ich habe hier keine Regel selbst geprüft, deshalb steht keine auf ok.
 
-m3_anzeige.md:9: Befund. Die Zeile lautet "3. Ort: Hamburg plus 25 km." Das Ziel der Anzeige reicht damit 25 km über Hamburg hinaus. m3_anzeige.md:24 sagt dazu "Persönlich geliefert in Hamburg." Gwen sollte entscheiden, ob der Umkreis so bleibt. Ein Status für delivery_hamburg_only folgt daraus nicht, die Regel bleibt nach m3_anzeige.md:65 nicht geprüft.
+Datei m3_anzeige:
 
-Die Zeilen für no_platform_automation und external_publish stehen auf nicht geprüft, weil m3_anzeige.md:61 sagt: "Deshalb ist keine Regel als ok markiert."
+no_private_address: nicht geprüft
 
-## Prüfzeilen
+delivery_hamburg_only: Befund m3_anzeige.md:9, der Umkreis reicht über Hamburg hinaus, Gwen entscheidet
 
-Ich habe diesen Abschnitt nach der Neufassung des Auftrags (Entscheidung 170) neu aufgebaut. Jede Prüfung nenne ich nur über ihre Regel ID. Für jede der drei Dateien steht jede der sieben Regeln in einer eigenen Zeile, das sind 21 Zeilen.
+fixed_prices: nicht geprüft
 
-no_private_address: m3_anzeige.md, ungeprüft
+no_platform_automation: nicht geprüft
 
-delivery_hamburg_only: m3_anzeige.md, ungeprüft
+external_publish: nicht geprüft
 
-fixed_prices: m3_anzeige.md, ungeprüft
+ad_spend: nicht geprüft
 
-no_platform_automation: m3_anzeige.md, ungeprüft
+brand_voice: nicht geprüft
 
-external_publish: m3_anzeige.md, ungeprüft
+Datei m4_antworten:
 
-ad_spend: m3_anzeige.md, ungeprüft
+no_private_address: nicht geprüft
 
-brand_voice: m3_anzeige.md, ungeprüft
+delivery_hamburg_only: nicht geprüft
 
-no_private_address: m4_antworten.md, ungeprüft
+fixed_prices: Befund m4_antworten.md:47, die Antwort auf diese Frage muss beim veröffentlichten Preis bleiben, Gwen liest gegen
 
-delivery_hamburg_only: m4_antworten.md, ungeprüft
+no_platform_automation: nicht geprüft
 
-fixed_prices: m4_antworten.md, ungeprüft
+external_publish: nicht geprüft
 
-no_platform_automation: m4_antworten.md, ungeprüft
+ad_spend: nicht geprüft
 
-external_publish: m4_antworten.md, ungeprüft
+brand_voice: nicht geprüft
 
-ad_spend: m4_antworten.md, ungeprüft
+Datei m4_bewertungsanfrage:
 
-brand_voice: m4_antworten.md, ungeprüft
+no_private_address: nicht geprüft
 
-no_private_address: m4_bewertungsanfrage.md, ungeprüft
+delivery_hamburg_only: nicht geprüft
 
-delivery_hamburg_only: m4_bewertungsanfrage.md, ungeprüft
+fixed_prices: nicht geprüft
 
-fixed_prices: m4_bewertungsanfrage.md, ungeprüft
+no_platform_automation: nicht geprüft
 
-no_platform_automation: m4_bewertungsanfrage.md, ungeprüft
+external_publish: nicht geprüft, m4_bewertungsanfrage.md:52 einzeln zu lesen
 
-external_publish: m4_bewertungsanfrage.md, ungeprüft
+ad_spend: nicht geprüft
 
-ad_spend: m4_bewertungsanfrage.md, ungeprüft
+brand_voice: nicht geprüft
 
-brand_voice: m4_bewertungsanfrage.md, ungeprüft
-
-Drei Stellen sehe ich mir einzeln an.
-
-m3_anzeige.md:9: ungeprüft, einzeln zu lesen
-
-m4_antworten.md:47: fixed_prices Befund, ungeprüft
-
-m4_bewertungsanfrage.md:52: ungeprüft, einzeln zu lesen
-
-Die folgenden drei Zeilen sind Kriterien aus dem Auftrag. Ich habe sie hier nicht selbst geprüft.
+Die folgenden Zeilen sind Kriterien aus dem Auftrag. Ich habe sie hier nicht selbst geprüft.
 
 c2: nicht ausgeführt, Runner prüft
 
-c3: nicht ausgeführt, Runner prüft. c3 (git status) wird vom Runner geprüft, hier nicht ausgeführt.
+c3: nicht ausgeführt, Runner prüft
 
 c4: nicht ausgeführt, Runner prüft
 

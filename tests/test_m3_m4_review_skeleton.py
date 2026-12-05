@@ -108,8 +108,9 @@ def prose_lines():
 
 
 def test_no_dashes_as_punctuation_in_prose():
+    # Inline code spans hold command flags such as "-B", which are not punctuation.
     for line in prose_lines():
-        assert not DASHES.search(line), line
+        assert not DASHES.search(re.sub(r"`[^`]*`", "", line)), line
 
 
 def test_no_forbidden_terms():
@@ -130,3 +131,35 @@ def without_pytest_output():
 
 def test_no_prices():
     assert not PRICE.search(without_pytest_output())
+
+
+SKELETON_TEST = "tests/test_m3_m4_review_skeleton.py"
+PRUEFZEILEN_TEST = "tests/test_m3_m4_review_pruefzeilen.py"
+SKELETON_CMD = f"python3 -B -m pytest -p no:cacheprovider {SKELETON_TEST}"
+PRUEFZEILEN_CMD = f"python3 -B -m pytest -p no:cacheprovider {PRUEFZEILEN_TEST}"
+IGNORED_PHRASES = ["ignoriert", "ignorierte", "ignorierten", "ignorierter", "__pycache__", ".pyc"]
+
+
+def test_both_test_files_exist():
+    # c2: existence is confirmed by reading only, the git index was not checked.
+    assert (ROOT / SKELETON_TEST).exists()
+    assert (ROOT / PRUEFZEILEN_TEST).exists()
+
+
+def test_testlauf_has_one_shell_sentence_naming_both_commands():
+    sec = section("Testlauf")
+    shell_lines = [l for l in sec.splitlines() if "Die Shell lief nicht" in l]
+    assert len(shell_lines) == 1
+    assert SKELETON_CMD in shell_lines[0]
+    assert PRUEFZEILEN_CMD in shell_lines[0]
+
+
+def test_testlauf_claims_nothing_about_ignored_files_or_pycache():
+    sec = section("Testlauf").lower()
+    for phrase in IGNORED_PHRASES:
+        assert phrase not in sec, phrase
+
+
+def test_git_index_not_checked_is_stated_without_claiming_a_git_result():
+    assert "Der Git Index ist nicht geprüft" in text()
+    assert "getrackt" not in text().lower()

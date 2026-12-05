@@ -56,6 +56,22 @@ c4: nicht ausgeführt, Runner prüft
 
 Pytest Lauf: nicht ausgeführt, geparkt bis der Besitzer python3 und pytest erlaubt.
 
+## Befunde
+
+Diese Tabelle fasst das Lesen von m4_antworten.md zusammen.
+
+Nr | Regel-ID | Datei und Zeile | Befehl | Status
+|---|---|---|---|---|
+1 | no_private_address | m4_antworten.md:65 | gelesen | ok
+2 | delivery_hamburg_only | m4_antworten.md:66 | gelesen | ok
+3 | fixed_prices | m4_antworten.md:47 | gelesen | Befund, Frage zu T8
+4 | no_platform_automation | m4_antworten.md:68 | gelesen | ok
+5 | external_publish | m4_antworten.md:69 | gelesen | ok
+6 | ad_spend | m4_antworten.md:70 | gelesen | ok
+7 | brand_voice | m4_antworten.md:71 | gelesen | ok
+
+Zeilenzahl HEAD 7, jetzt 14
+
 ## Testlauf
 
 Status: nicht ausgeführt

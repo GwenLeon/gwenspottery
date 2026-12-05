@@ -31,6 +31,14 @@ offen, nicht ausgeführt
 
 Anzeigentest laut Brief: offen, nicht ausgeführt.
 
+Runner Karte: Der Testlauf ist offen. In dieser Sitzung wurde die Ausführung des Befehls nicht freigegeben, deshalb gibt es keine Ausgabe. Den Befehl im Projektordner ausführen. Danach die vollständige Ausgabe in einen Codeblock unter diesen Vermerk setzen und den Vermerk offen, nicht ausgeführt entfernen.
+
+```
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -p no:cacheprovider tests/test_weihnachten_bestand.py -v
+```
+
+Die Testdatei tests/test_weihnachten_bestand.py ist im Worktree vorhanden. Ob der Test besteht, ist unbekannt, bis der Lauf erfolgt ist.
+
 ## Notizen
 
 Metricool, lokaler Beleg MARKETING/research/_parts/metricool.md. Das Zugriffsdatum laut Quelle ist 30.11.2026 (MARKETING/research/_parts/metricool.md:3). Der Abruf erfolgte also am 30.11.2026, nicht am heutigen Tag.

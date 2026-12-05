@@ -90,10 +90,12 @@ Nr | Regel ID | Datei und Zeile | Befehl | Status
 
 Status: nicht ausgeführt
 
+Die Shell lief nicht, weil python3, pytest und das Schreiben nach /tmp abgelehnt wurden, deshalb sind der Skeleton Test und der Prüfzeilen Test nicht ausgeführt, ihre Ausgabe steht aus, und die Befehle lauten `python3 -B -m pytest -p no:cacheprovider tests/test_m3_m4_review_skeleton.py` und `python3 -B -m pytest -p no:cacheprovider tests/test_m3_m4_review_pruefzeilen.py`.
+
 Befehl für den späteren Lauf:
 
 ```
-python3 -m pytest tests/test_m3_anzeige.py tests/test_m4_antworten.py tests/test_m4_bewertungsanfrage.py tests/test_m3_m4_review_skeleton.py
+python3 -B -m pytest -p no:cacheprovider tests/test_m3_anzeige.py tests/test_m4_antworten.py tests/test_m4_bewertungsanfrage.py tests/test_m3_m4_review_skeleton.py
 ```
 
 Ausgabe des Laufs:
@@ -107,6 +109,8 @@ nicht ausgeführt
 ## Offene Punkte
 
 Der pytest Lauf und der c2 Check sind geparkt, bis der Besitzer python3 und pytest erlaubt.
+
+Der Git Index ist nicht geprüft, weil keine Git Abfrage gelaufen ist. Die Existenz beider Testdateien ist nur durch Dateilesen bestätigt, und ob sie gegenüber dem vorherigen Stand verändert wurden, ist ohne Git nicht prüfbar.
 
 Zeile 65 von m4_bewertungsanfrage.md enthält Bindestrich Zeichen, aber nur im Befehl innerhalb von Code. Das ist nicht blockierend.
 

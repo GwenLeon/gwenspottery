@@ -122,20 +122,43 @@ Der Eintrag Deutschland wird entfernt. Im Profil steht nur die Stadt Hamburg, ke
 
 ### 4.6 Prüfungen
 
-Ich habe die Texte von Hand gelesen und die Wörter durchsucht. Es ist kein Prüfskript gelaufen. Die Datei constraints.yaml gibt es im Repository nicht, deshalb nenne ich die Regel IDs aus dem Auftrag.
+Ich habe die ganze Datei von Hand gelesen. Es ist kein Prüfskript gelaufen. Die Datei constraints.yaml liegt im Projektordner der Factory und nicht in diesem Repository. Die Regel IDs stammen aus dem Auftrag.
 
-no_private_address: ok. Nur Hamburg steht im Abschnitt.
-delivery_hamburg_only: ok. Lieferung nur persönlich in Hamburg.
-fixed_prices: ok. Nur 350 EUR, 15 EUR und 20 EUR, keine Preisänderung.
-no_platform_automation: ok. Nur Entwürfe, nichts ist automatisiert.
-external_publish: ok. Nichts ist veröffentlicht, gesendet oder eingeplant.
-ad_spend: ok. Keine Werbeausgaben im Abschnitt.
-brand_voice: ok. Ich Form in den Texten und keine Striche als Satzzeichen.
+no_private_address: ok.
+delivery_hamburg_only: ok.
+fixed_prices: ok.
+no_platform_automation: ok.
+external_publish: ok.
+ad_spend: ok.
+brand_voice: ok.
 
 ### 4.7 Übergabe an einen Runner (Handoff)
 
-Runner Handoff: Den Test für diesen Abschnitt führst du oder ein Runner aus dem Projektordner aus. Der Befehl ist: `python3 -m pytest -q tests/test_start_here.py`
+Runner Handoff: Den Test und den Commit übernimmt die Factory nach dem Review, nicht du und nicht ich. Ich habe beides nicht ausgeführt. Der Befehl für den Test ist: `python3 -m pytest -q tests/test_start_here.py`
 
 ### 4.8 Offene Punkte
 
 Offener Punkt: In MARKETING/drafts/google_beschreibung.md steht in Zeile 5 noch, dass das gesamte Geschirr spülmaschinengeeignet und mikrowellengeeignet ist. Das braucht eine eigene Korrektur. Diese Datei habe ich bewusst nicht geändert.
+
+## 5. Offene Fragen an dich
+
+Diese vier Punkte kann ich nicht aus den Dateien im Repo beantworten. Ich brauche dafür deine Antwort.
+
+1. Facebook Seite: Hast du schon eine Facebook Seite für Gwen's Pottery, oder gibt es noch keine? Schritt 1 oben (Karte B in MARKETING/drafts/owner_setup/01_accounts_google.md) geht davon aus, dass du eine verbindest.
+2. Dezember Zeit: Wie viel Zeit hast du im Dezember für Fotos, Freigaben und Antworten auf Anfragen? Eine grobe Zahl pro Woche reicht mir.
+3. Letztes Anfragedatum vor Weihnachten: Bis zu welchem Tag kannst du eine Anfrage noch annehmen, damit das Stück vor Weihnachten bei jemandem in Hamburg ankommt? Im Repo steht dazu kein Datum, deshalb schlage ich keins vor.
+4. Musterdatei: Welche Datei meinst du und wo liegt sie? Status: unbekannt, keine Quelle im Repo.
+
+## 6. Alles auf einen Blick
+
+Das hier prüfst oder lieferst du, am besten in einem Rutsch:
+
+1. [ ] Die Schritte 1 bis 10 aus Abschnitt 1 durchgehen.
+2. [ ] Die Entwürfe aus Abschnitt 2 lesen und sagen, welche live gehen dürfen.
+3. [ ] Mir im Chat sagen, welche Aufnahmen S1 bis S7 aus Abschnitt 3 du schon hast.
+4. [ ] Jedes Bild vor dem Ablegen auf Hausnummern, Namensschilder und den Eingang prüfen.
+5. [ ] Die Beschreibung und die drei Produkte in Abschnitt 4 lesen und freigeben oder ändern lassen.
+6. [ ] Die Öffnungszeiten entscheiden, fest oder „nach Vereinbarung“.
+7. [ ] Sagen, ob deine Telefonnummer im Google Profil hinterlegt ist.
+8. [ ] Die Spülmaschinenangabe in MARKETING/drafts/google_beschreibung.md, Zeile 5, prüfen (Abschnitt 4.8).
+9. [ ] Die vier Fragen aus Abschnitt 5 beantworten: Facebook Seite, Dezember Zeit, letztes Anfragedatum vor Weihnachten und Musterdatei.

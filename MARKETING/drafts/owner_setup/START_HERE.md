@@ -2,7 +2,7 @@
 
 Hallo Gwen, hier findest du alles, was für den Start nötig ist. Ich habe die Entwürfe vorbereitet. Nichts davon wird gesendet, veröffentlicht, eingeplant oder an einem Konto geändert, bevor du es selbst freigibst. Ich frage dich nie nach Zugangsdaten.
 
-Du kannst alles in einem Rutsch durchsehen, am besten an einem ruhigen Abend. Die Lieferung bleibt persönlich in Hamburg.
+Du kannst alles in einem Rutsch durchsehen, am besten an einem ruhigen Abend. Geliefert wird nur persönlich in Hamburg.
 
 ## 1. Schritte in dieser Reihenfolge
 
@@ -14,7 +14,7 @@ Die Zeiten sind grobe Richtwerte. Wo „Schätzung“ steht, habe ich die Zeit g
 4. Die Spezifikation für Meta lesen und bestätigen (Karte M0). Zeit: ca. 10 Minuten (Schätzung). Datei: MARKETING/drafts/owner_setup/02_meta_spec.md
 5. Instagram in Meta Business Suite verbinden und eine eigene Meta App anlegen (Karte E). Zeit: ca. 45 Minuten (Schätzung). Datei: MARKETING/drafts/owner_setup/02_meta.md
 6. Den Token alle 50 Tage erneuern (Karte F). Zeit: ca. 20 Minuten pro Erneuerung (Schätzung). Datei: MARKETING/drafts/owner_setup/02_meta.md
-7. Wöchentliche Insights Screenshots als Rückfallebene machen (Karte G). Zeit: ca. 15 Minuten pro Woche (Schätzung). Datei: MARKETING/drafts/owner_setup/02_meta.md
+7. Jede Woche Screenshots deiner Instagram Insights machen (Karte G). Sie zeigen Reichweite, Profilaufrufe und Follower der letzten 7 Tage. Es sind drei Screenshots pro Woche. Zeit: ca. 15 Minuten pro Woche (Schätzung). Datei: MARKETING/drafts/owner_setup/02_meta.md
 8. Die erste Fotoserie für das Google Profil mit vier Motiven machen (Karte H). Zeit: ca. 120 Minuten (Schätzung). Datei: MARKETING/drafts/owner_setup/03_material.md
 9. Screenshots vom Instagram Profil und den Insights für das Audit machen (Karte I). Zeit: ca. 20 Minuten. Datei: MARKETING/drafts/owner_setup/03_material.md
 10. Den Wochenbatch prüfen und ankreuzen. Zeit: ca. 10 Minuten pro Woche. Datei: MARKETING/drafts/owner_setup/approval_batch_template.md
@@ -46,9 +46,11 @@ Instagram und Fragen:
 
 Anzeige und Antworten:
 
-12. MARKETING/drafts/m3_anzeige.md (Anzeigen werden nur nach deiner Freigabe angelegt, und sie starten pausiert.)
+12. MARKETING/drafts/m3_anzeige.md
 13. MARKETING/drafts/m4_antworten.md
 14. MARKETING/drafts/m4_bewertungsanfrage.md
+
+Anzeigen werden erst nach deiner Freigabe angelegt. Sie starten pausiert.
 
 ## 3. Foto und Clip Status
 
@@ -62,7 +64,7 @@ S3 Drehen an der Scheibe: Clip 10 Sekunden und 2 Fotos. Status: nicht bekannt.
 
 S4 Glasieren: Clip 8 Sekunden und 2 Fotos. Status: nicht bekannt.
 
-S5 Verpacken für die Lieferung in Hamburg: 4 Fotos. Status: nicht bekannt.
+S5 Verpacken für die persönliche Übergabe in Hamburg: 4 Fotos. Status: nicht bekannt.
 
 S6 Set aus 16 Teilen: 3 Fotos. Status: nicht bekannt.
 
@@ -122,7 +124,7 @@ Der Eintrag Deutschland wird entfernt. Im Profil steht nur die Stadt Hamburg, ke
 
 ### 4.6 Prüfungen
 
-Ich habe die ganze Datei von Hand gelesen. Es ist kein Prüfskript gelaufen. Die Datei constraints.yaml liegt im Projektordner der Factory und nicht in diesem Repository. Die Regel IDs stammen aus dem Auftrag.
+Ergebnis der Handprüfung je Regel:
 
 no_private_address: ok.
 delivery_hamburg_only: ok.
@@ -134,7 +136,7 @@ brand_voice: ok.
 
 ### 4.7 Übergabe an einen Runner (Handoff)
 
-Runner Handoff: Den Test und den Commit übernimmt die Factory nach dem Review, nicht du und nicht ich. Ich habe beides nicht ausgeführt. Der Befehl für den Test ist: `python3 -m pytest -q tests/test_start_here.py`
+Runner Handoff: Den automatischen Testlauf für die Datei tests/test_start_here.py übernimmt ein Runner. Du musst dafür nichts tun.
 
 ### 4.8 Offene Punkte
 

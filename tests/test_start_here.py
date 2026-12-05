@@ -15,7 +15,6 @@ OWNER_SETUP_FILES = {
     "03_material.md",
     "approval_batch_template.md",
 }
-RUNNER_CMD = "python3 -m pytest -q tests/test_start_here.py"
 DRAFTS = [
     "google_beschreibung.md",
     "google_produkte.md",
@@ -87,7 +86,11 @@ def test_every_shot_has_status():
     for code, name in shot_names:
         lines = [l for l in text.splitlines() if l.startswith(f"{code} ") or l.startswith(f"{code}:")]
         assert lines, code
-        assert name.strip() in text, name
+        if code == "S5":
+            # The shot list still says "Lieferung"; the owner page uses "persönliche Übergabe".
+            assert "persönliche Übergabe in Hamburg" in lines[0], lines[0]
+        else:
+            assert name.strip() in text, name
         assert any(
             word in lines[0] for word in ("geliefert", "offen", "nicht bekannt")
         ), lines[0]
@@ -117,8 +120,7 @@ def test_only_allowed_prices():
 
 
 def test_no_dashes_as_punctuation():
-    # The runner command contains CLI flags (-m, -q); those are not punctuation.
-    text = body().replace(RUNNER_CMD, "")
+    text = body()
     for dash in ("-", "–", "—"):
         assert dash not in text, repr(dash)
 
@@ -192,7 +194,16 @@ def test_no_discount_words_even_in_denial():
 def test_runner_handoff_for_tests_present():
     s = sec4()
     assert "Runner Handoff" in s
-    assert "python3 -m pytest -q tests/test_start_here.py" in s
+    assert "tests/test_start_here.py" in s
+    # The command itself lives in the handoff notes, not in the owner page.
+    assert "pytest" not in body()
+
+
+def test_no_leftover_process_notes_or_shipping_noun():
+    text = body()
+    assert "Prüfung in dieser Sitzung" not in text
+    assert "Lieferung" not in text
+    assert "constraints.yaml" not in text
 
 
 def test_open_point_dishwasher_claim_recorded():

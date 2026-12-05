@@ -193,3 +193,12 @@ def test_runner_handoff_for_tests_present():
     s = sec4()
     assert "Runner Handoff" in s
     assert "python3 -m pytest -q tests/test_start_here.py" in s
+
+
+def test_open_point_dishwasher_claim_recorded():
+    s = sec4()
+    assert "### 4.8 Offene Punkte" in s
+    open_points = s[s.index("### 4.8 Offene Punkte"):]
+    assert "google_beschreibung.md" in open_points
+    assert "Zeile 5" in open_points
+    assert "spülmaschinengeeignet und mikrowellengeeignet" in open_points

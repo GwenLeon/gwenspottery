@@ -135,3 +135,7 @@ brand_voice: ok. Ich Form in den Texten und keine Striche als Satzzeichen.
 ### 4.7 Übergabe an einen Runner (Handoff)
 
 Runner Handoff: Den Test für diesen Abschnitt führst du oder ein Runner aus dem Projektordner aus. Der Befehl ist: `python3 -m pytest -q tests/test_start_here.py`
+
+### 4.8 Offene Punkte
+
+Offener Punkt: In MARKETING/drafts/google_beschreibung.md steht in Zeile 5 noch, dass das gesamte Geschirr spülmaschinengeeignet und mikrowellengeeignet ist. Das braucht eine eigene Korrektur. Diese Datei habe ich bewusst nicht geändert.

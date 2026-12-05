@@ -105,6 +105,20 @@ def test_owner_steps_in_section():
     assert_owner_steps(read_doc())
 
 
+def test_paths_and_owner_steps():
+    text = read_doc()
+    assert_paths_exist(text, ROOT)
+    assert_owner_steps(text)
+    # Fehlerfälle: ein fehlender Owner Schritt und ein fehlender Pfad lassen die Prüfung fehlschlagen.
+    no_fotos = "\n".join(line for line in text.splitlines() if not line.startswith("- Fotos")) + "\n"
+    with pytest.raises(AssertionError, match="Fotos"):
+        assert_owner_steps(no_fotos)
+    broken_path = text.replace("`MARKETING/drafts/faq.md`", "`MARKETING/drafts/fehlt.md`", 1)
+    assert broken_path != text
+    with pytest.raises(AssertionError, match=re.escape("fehlt.md")):
+        assert_paths_exist(broken_path, ROOT)
+
+
 def test_no_ten_euro():
     assert_no_ten(read_doc())
 

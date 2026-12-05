@@ -1,0 +1,157 @@
+"""Prüft MARKETING/research/weihnachten_bestand.md.
+
+Die Prüfungen laufen am Text der Datei. Die Fehlertests schreiben eine
+kaputte Kopie nach tmp_path und prüfen, dass die Prüfung dann fehlschlägt.
+"""
+
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+DOC = ROOT / "MARKETING" / "research" / "weihnachten_bestand.md"
+
+OWNER_STEPS = ["Business Konto", "Facebook Seite", "Metricool", "Fotos"]
+PRICE_WHITELIST = {"350", "15", "20"}
+PRICE_RE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:€|EUR)")
+FORBIDDEN_TERMS = [
+    "shop", "versand", "versende", "verschick", "etsy", "pinterest",
+    "rabatt", "prozent", "gutschein", "angebot", "adresse", "straße",
+    "strasse", "olivgrün", "liefer", "preis",
+]
+
+
+def read_doc():
+    return DOC.read_text(encoding="utf-8")
+
+
+def section(text, title):
+    match = re.search(
+        rf"^## {re.escape(title)}\s*$(.*?)(?=^## |\Z)",
+        text,
+        flags=re.M | re.S,
+    )
+    assert match, f"Abschnitt fehlt: {title}"
+    return match.group(1)
+
+
+def table_paths(text):
+    paths = []
+    for line in section(text, "Tabelle").splitlines():
+        if not line.startswith("|"):
+            continue
+        first_cell = line.strip().strip("|").split("|")[0]
+        match = re.search(r"`([^`]+)`", first_cell)
+        if match:
+            paths.append(match.group(1))
+    return paths
+
+
+def assert_paths_exist(text, root):
+    paths = table_paths(text)
+    assert paths, "Tabelle enthält keine Pfade"
+    missing = [p for p in paths if not (root / p).exists()]
+    assert not missing, "Pfad fehlt: " + ", ".join(missing)
+
+
+def assert_owner_steps(text):
+    lines = [
+        line
+        for line in section(text, "Offene Owner Schritte").splitlines()
+        if line.startswith("- ")
+    ]
+    for step in OWNER_STEPS:
+        hits = [line for line in lines if line.startswith(f"- {step}")]
+        assert len(hits) == 1, f"Owner Schritt fehlt oder ist doppelt: {step}"
+
+
+def assert_price_whitelist(text):
+    found = {m.group(1) for m in PRICE_RE.finditer(text)}
+    not_allowed = sorted(found - PRICE_WHITELIST)
+    assert not not_allowed, "Betrag nicht erlaubt: " + ", ".join(not_allowed)
+
+
+def assert_no_ten(text):
+    assert not re.search(r"(?<!\d)10\s*(?:EUR|€)", text), "Betrag 10 EUR oder 10 € gefunden"
+
+
+def assert_no_dashes(text):
+    assert not re.search("[—–]", text), "Gedankenstrich gefunden"
+    for number, line in enumerate(text.splitlines(), 1):
+        body = line.lstrip()
+        if body.startswith("- "):
+            body = body[2:]
+        # URLs, Pfade und E Mail Adressen sind keine Satzzeichen.
+        words = [w for w in body.split() if "/" not in w and "@" not in w]
+        joined = " ".join(words)
+        assert not re.search(r"(?<=\w)-(?=\w)", joined), f"Bindestrich in Zeile {number}"
+        assert not re.search(r"(?:^|\s)-(?=\s|$)", joined), f"Gedankenstrich in Zeile {number}"
+
+
+def assert_no_forbidden_terms(text):
+    lowered = text.lower()
+    found = [term for term in FORBIDDEN_TERMS if term in lowered]
+    assert not found, "Verbotener Begriff gefunden: " + ", ".join(found)
+
+
+# Prüfungen am echten Dokument
+
+def test_paths_exist():
+    assert_paths_exist(read_doc(), ROOT)
+
+
+def test_owner_steps_in_section():
+    assert_owner_steps(read_doc())
+
+
+def test_no_ten_euro():
+    assert_no_ten(read_doc())
+
+
+def test_no_dashes():
+    assert_no_dashes(read_doc())
+
+
+def test_price_whitelist():
+    text = read_doc()
+    assert_price_whitelist(text)
+    assert_price_whitelist("Set 350 EUR, Becher 15 € und 20 EUR")
+    with pytest.raises(AssertionError, match=re.escape("25")):
+        assert_price_whitelist("Set 25 EUR")
+
+
+def test_no_forbidden_terms():
+    assert_no_forbidden_terms(read_doc())
+
+
+def test_dash_check_ignores_urls_and_bullets():
+    assert_no_dashes("- Punkt\nhttps://metricool.com/schedule-instagram-carousel/")
+    with pytest.raises(AssertionError, match="Gedankenstrich"):
+        assert_no_dashes("Set — fein")
+    with pytest.raises(AssertionError, match="Bindestrich"):
+        assert_no_dashes("Der Owner-Schritt")
+
+
+# Fehlertests mit tmp_path
+
+def test_missing_path_fails(tmp_path):
+    doc = tmp_path / "weihnachten_bestand.md"
+    doc.write_text(
+        "## Tabelle\n\n"
+        "| Pfad | Inhalt | Eignung |\n"
+        "|---|---|---|\n"
+        "| `MARKETING/drafts/fehlt.md` | Test | ja |\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(AssertionError, match=re.escape("fehlt.md")):
+        assert_paths_exist(doc.read_text(encoding="utf-8"), tmp_path)
+
+
+def test_missing_owner_step_fails(tmp_path):
+    lines = read_doc().splitlines()
+    broken = [line for line in lines if not line.startswith("- Fotos")]
+    doc = tmp_path / "weihnachten_bestand.md"
+    doc.write_text("\n".join(broken) + "\n", encoding="utf-8")
+    with pytest.raises(AssertionError, match=re.escape("Fotos")):
+        assert_owner_steps(doc.read_text(encoding="utf-8"))

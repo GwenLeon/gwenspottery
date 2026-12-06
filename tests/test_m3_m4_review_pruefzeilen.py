@@ -50,12 +50,25 @@ def test_no_dash_as_marker_or_punctuation_except_table_separator():
         assert not DASHES.search(line), line
 
 
+def matching_rule_lines(rule, name):
+    return [l for l in pruef_lines() if l.startswith(f"{rule}: {name},")]
+
+
 def test_21_rule_lines_one_per_rule_and_file():
     rule_lines = [l for l in pruef_lines() if l.split(":", 1)[0] in RULE_IDS]
     assert len(rule_lines) == 21
     for rule in RULE_IDS:
         for name in FILES:
-            assert f"{rule}: {name}," in rule_lines, (rule, name)
+            assert len(matching_rule_lines(rule, name)) == 1, (rule, name)
+
+
+def test_rule_lines_have_a_finding():
+    for rule in RULE_IDS:
+        for name in FILES:
+            lines = matching_rule_lines(rule, name)
+            assert len(lines) == 1, (rule, name)
+            finding = lines[0].split(f"{name},", 1)[1]
+            assert finding.strip(), lines[0]
 
 
 def test_single_lines_have_their_own_line_with_evidence():

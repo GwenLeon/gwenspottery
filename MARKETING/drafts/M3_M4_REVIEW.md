@@ -31,37 +31,37 @@ Prüfzeilen Zählung: HEAD 7, jetzt 14.
 
 Datei m3_anzeige.md: nicht geprüft, außer Zeile 9 (siehe unten).
 
-no_private_address: m3_anzeige.md,
-delivery_hamburg_only: m3_anzeige.md,
-fixed_prices: m3_anzeige.md,
-no_platform_automation: m3_anzeige.md,
-external_publish: m3_anzeige.md,
-ad_spend: m3_anzeige.md,
-brand_voice: m3_anzeige.md,
+no_private_address: m3_anzeige.md, nicht geprüft, constraints.yaml fehlt.
+delivery_hamburg_only: m3_anzeige.md, Befund, Zeile 9 nennt Hamburg plus 25 km, der Umkreis reicht über Hamburg hinaus, Gwen entscheidet.
+fixed_prices: m3_anzeige.md, nicht geprüft, constraints.yaml fehlt.
+no_platform_automation: m3_anzeige.md, nicht geprüft, constraints.yaml fehlt.
+external_publish: m3_anzeige.md, nicht geprüft, constraints.yaml fehlt.
+ad_spend: m3_anzeige.md, nicht geprüft, constraints.yaml fehlt. Zeile 7 nennt das Gesamtbudget für 7 Tage, Zeile 46 verlangt Freigabe.
+brand_voice: m3_anzeige.md, nicht geprüft, constraints.yaml fehlt.
 
 m3_anzeige.md:9: delivery_hamburg_only: Befund, der Umkreis reicht über Hamburg hinaus, Gwen entscheidet.
 
 Datei m4_antworten.md: ok, außer Zeile 47 (siehe unten).
 
-no_private_address: m4_antworten.md,
-delivery_hamburg_only: m4_antworten.md,
-fixed_prices: m4_antworten.md,
-no_platform_automation: m4_antworten.md,
-external_publish: m4_antworten.md,
-ad_spend: m4_antworten.md,
-brand_voice: m4_antworten.md,
+no_private_address: m4_antworten.md, ok, im Text steht keine Anschrift.
+delivery_hamburg_only: m4_antworten.md, ok, Zeile 21 nennt persönlich geliefert in Hamburg, Zeile 27 liefert nur persönlich in Hamburg.
+fixed_prices: m4_antworten.md, Befund zu Zeile 47, Zeile 51 nennt nur die festen Beträge, Gwen entscheidet.
+no_platform_automation: m4_antworten.md, ok, Zeile 3 sagt, Gwen sendet selbst und nichts geht automatisch hinaus.
+external_publish: m4_antworten.md, ok, Zeile 3 und Zeile 7 sagen Entwurf, Gwen sendet selbst.
+ad_spend: m4_antworten.md, ok, die Vorlagen enthalten keine Ausgabe.
+brand_voice: m4_antworten.md, ok, Ich Form in Zeile 9 und 51, keine Striche in den gelesenen Zeilen.
 
 m4_antworten.md:47: fixed_prices: Befund, Beleg m4_antworten.md:47 ist die Überschrift T8, der Antworttext in m4_antworten.md:51 bleibt bei den festen Beträgen, Gwen entscheidet.
 
 Datei m4_bewertungsanfrage.md: Die Prüfungen 1 bis 10 in m4_bewertungsanfrage.md (Zeilen 51 bis 60) sind Angaben des Entwurfs.
 
-no_private_address: m4_bewertungsanfrage.md,
-delivery_hamburg_only: m4_bewertungsanfrage.md,
-fixed_prices: m4_bewertungsanfrage.md,
-no_platform_automation: m4_bewertungsanfrage.md,
-external_publish: m4_bewertungsanfrage.md,
-ad_spend: m4_bewertungsanfrage.md,
-brand_voice: m4_bewertungsanfrage.md,
+no_private_address: m4_bewertungsanfrage.md, nicht geprüft, Zeile 55 ist nur Angabe des Entwurfs.
+delivery_hamburg_only: m4_bewertungsanfrage.md, nicht geprüft, Zeile 19 nennt persönlich geliefert in Hamburg, die Prüfung in Zeile 54 ist nur Angabe des Entwurfs.
+fixed_prices: m4_bewertungsanfrage.md, nicht geprüft, Zeile 53 ist nur Angabe des Entwurfs.
+no_platform_automation: m4_bewertungsanfrage.md, nicht geprüft, Zeile 56 ist nur Angabe des Entwurfs.
+external_publish: m4_bewertungsanfrage.md, nicht geprüft, Zeile 57 ist nur Angabe des Entwurfs.
+ad_spend: m4_bewertungsanfrage.md, nicht geprüft, Zeile 58 ist nur Angabe des Entwurfs.
+brand_voice: m4_bewertungsanfrage.md, nicht geprüft, Zeile 59 ist nur Angabe des Entwurfs.
 
 m4_bewertungsanfrage.md:57: external_publish: nicht geprüft, einzeln zu lesen.
 

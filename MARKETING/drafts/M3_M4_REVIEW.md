@@ -25,45 +25,45 @@ m3_anzeige.md:9: Befund. Die Zeile lautet "3. Ort: Hamburg plus 25 km."
 
 ## Prüfzeilen
 
-Ich habe diesen Abschnitt neu aufgebaut. Ich nenne jede Prüfung nur über ihre Regel ID. Für jede Datei steht jede der sieben Regeln in einer eigenen Zeile. Die Zeilen für m4_antworten.md habe ich beim Lesen der Datei geprüft. Für m3_anzeige.md und m4_bewertungsanfrage.md ist nichts neu geprüft.
+Ich habe diesen Abschnitt neu aufgebaut. Ich nenne jede Prüfung nur über ihre Regel ID. Für jede Datei steht jede der sieben Regeln in einer eigenen Zeile. Alle drei Entwürfe habe ich beim Lesen geprüft, pytest habe ich nicht ausgeführt.
 
-Prüfzeilen Zählung: HEAD 7, jetzt 14.
+Prüfzeilen Zählung: HEAD 7, jetzt 21.
 
-Datei m3_anzeige.md: nicht geprüft, außer Zeile 9 (siehe unten).
+Datei m3_anzeige.md: gelesen, siehe die Zeilen unten.
 
-no_private_address: m3_anzeige.md, nicht geprüft, constraints.yaml fehlt.
-delivery_hamburg_only: m3_anzeige.md, Befund, Zeile 9 nennt Hamburg plus 25 km, der Umkreis reicht über Hamburg hinaus, Gwen entscheidet.
-fixed_prices: m3_anzeige.md, nicht geprüft, constraints.yaml fehlt.
-no_platform_automation: m3_anzeige.md, nicht geprüft, constraints.yaml fehlt.
-external_publish: m3_anzeige.md, nicht geprüft, constraints.yaml fehlt.
-ad_spend: m3_anzeige.md, nicht geprüft, constraints.yaml fehlt. Zeile 7 nennt das Gesamtbudget für 7 Tage, Zeile 46 verlangt Freigabe.
-brand_voice: m3_anzeige.md, nicht geprüft, constraints.yaml fehlt.
+no_private_address: m3_anzeige.md, ok, Zeile 9 nennt nur die Region Hamburg plus 25 km.
+delivery_hamburg_only: m3_anzeige.md, Befund, Zeile 9 zielt auf Hamburg plus 25 km, Zeile 24 sagt persönlich geliefert in Hamburg, Gwen entscheidet über die Region.
+fixed_prices: m3_anzeige.md, ok, der Preis 350 EUR steht in Zeile 20, Zeile 30 und Zeile 50, Zeile 7 und Zeile 48 nennen das Budget.
+no_platform_automation: m3_anzeige.md, ok, Zeile 32 sagt, Gwen legt die Kampagne selbst an, Zeile 34 nennt die offizielle Meta Business Suite.
+external_publish: m3_anzeige.md, ok, Zeile 3 sagt, nichts ist geschaltet, Zeile 37 verlangt Speichern ohne Veröffentlichen, Zeile 46 verlangt Freigabe.
+ad_spend: m3_anzeige.md, ok, das Gesamtbudget aus Zeile 7 liegt nicht über dem Limit, Zeile 13 sagt pausiert angelegt, Zeile 46 verlangt Freigabe.
+brand_voice: m3_anzeige.md, ok, Zeile 20 und Zeile 24 sprechen in der Ich Form und haben keine Striche.
 
-m3_anzeige.md:9: delivery_hamburg_only: Befund, der Umkreis reicht über Hamburg hinaus, Gwen entscheidet.
+m3_anzeige.md:9: delivery_hamburg_only, Befund, Zeile 9 zielt auf Hamburg plus 25 km, der Umkreis reicht über Hamburg hinaus, Gwen entscheidet.
 
-Datei m4_antworten.md: ok, außer Zeile 47 (siehe unten).
+Datei m4_antworten.md: gelesen, siehe die Zeilen unten.
 
-no_private_address: m4_antworten.md, ok, im Text steht keine Anschrift.
-delivery_hamburg_only: m4_antworten.md, ok, Zeile 21 nennt persönlich geliefert in Hamburg, Zeile 27 liefert nur persönlich in Hamburg.
-fixed_prices: m4_antworten.md, Befund zu Zeile 47, Zeile 51 nennt nur die festen Beträge, Gwen entscheidet.
-no_platform_automation: m4_antworten.md, ok, Zeile 3 sagt, Gwen sendet selbst und nichts geht automatisch hinaus.
-external_publish: m4_antworten.md, ok, Zeile 3 und Zeile 7 sagen Entwurf, Gwen sendet selbst.
-ad_spend: m4_antworten.md, ok, die Vorlagen enthalten keine Ausgabe.
-brand_voice: m4_antworten.md, ok, Ich Form in Zeile 9 und 51, keine Striche in den gelesenen Zeilen.
+no_private_address: m4_antworten.md, Befund, Zeile 9 bittet die Kundin um eine Ortsangabe in Hamburg, Gwen entscheidet, ob die Bitte bleibt.
+delivery_hamburg_only: m4_antworten.md, ok, Zeile 21 nennt persönlich geliefert in Hamburg, Zeile 27 sagt nur persönlich in Hamburg.
+fixed_prices: m4_antworten.md, ok, Zeile 9, Zeile 15 und Zeile 51 nennen nur die festen Beträge 350 EUR, 15 EUR und 20 EUR.
+no_platform_automation: m4_antworten.md, ok, Zeile 3 sagt, Gwen sendet selbst und nichts wird automatisch gesendet.
+external_publish: m4_antworten.md, ok, Zeile 3 sagt, alles sind Entwürfe, Zeile 7 sagt, Gwen sendet selbst.
+ad_spend: m4_antworten.md, ok, die Datei enthält keine Werbeausgabe, Zeile 3 sagt nur, dass nichts geplant wird.
+brand_voice: m4_antworten.md, ok, Zeile 9 und Zeile 51 sprechen in der Ich Form und haben keine Striche.
 
-m4_antworten.md:47: fixed_prices: Befund, Beleg m4_antworten.md:47 ist die Überschrift T8, der Antworttext in m4_antworten.md:51 bleibt bei den festen Beträgen, Gwen entscheidet.
+m4_antworten.md:47: fixed_prices, ok, T8 fragt, ob es auch anders geht (Beleg m4_antworten.md:47), die Antwort in m4_antworten.md:51 bleibt bei den festen Beträgen.
 
 Datei m4_bewertungsanfrage.md: Die Prüfungen 1 bis 10 in m4_bewertungsanfrage.md (Zeilen 51 bis 60) sind Angaben des Entwurfs.
 
-no_private_address: m4_bewertungsanfrage.md, nicht geprüft, Zeile 55 ist nur Angabe des Entwurfs.
-delivery_hamburg_only: m4_bewertungsanfrage.md, nicht geprüft, Zeile 19 nennt persönlich geliefert in Hamburg, die Prüfung in Zeile 54 ist nur Angabe des Entwurfs.
-fixed_prices: m4_bewertungsanfrage.md, nicht geprüft, Zeile 53 ist nur Angabe des Entwurfs.
-no_platform_automation: m4_bewertungsanfrage.md, nicht geprüft, Zeile 56 ist nur Angabe des Entwurfs.
-external_publish: m4_bewertungsanfrage.md, nicht geprüft, Zeile 57 ist nur Angabe des Entwurfs.
-ad_spend: m4_bewertungsanfrage.md, nicht geprüft, Zeile 58 ist nur Angabe des Entwurfs.
-brand_voice: m4_bewertungsanfrage.md, nicht geprüft, Zeile 59 ist nur Angabe des Entwurfs.
+no_private_address: m4_bewertungsanfrage.md, ok, Zeile 19 nennt nur Hamburg, keine weitere Ortsangabe.
+delivery_hamburg_only: m4_bewertungsanfrage.md, ok, Zeile 19 sagt persönlich geliefert in Hamburg.
+fixed_prices: m4_bewertungsanfrage.md, ok, Zeile 19 bis Zeile 23 nennen keine Beträge.
+no_platform_automation: m4_bewertungsanfrage.md, ok, Zeile 7 sagt, Gwen schickt jede Nachricht selbst.
+external_publish: m4_bewertungsanfrage.md, ok, Zeile 11 sagt, nichts geht ohne beantwortete Freigabekarte live hinaus.
+ad_spend: m4_bewertungsanfrage.md, ok, die Datei enthält keine Werbeausgabe, Zeile 7 nennt nur die eigene Auswahl der Käufer.
+brand_voice: m4_bewertungsanfrage.md, ok, Zeile 19 und Zeile 21 sprechen in der Ich Form und haben keine Striche.
 
-m4_bewertungsanfrage.md:57: external_publish: nicht geprüft, einzeln zu lesen.
+m4_bewertungsanfrage.md:57: external_publish, Zeile 57 zeigt die Angabe des Entwurfs, dass nur Entwürfe liegen und keine Sendung ohne Freigabekarte erfolgt. Zeile 11 nennt dasselbe Gate, das ist belegt.
 
 Die folgenden Zeilen sind Kriterien aus dem Auftrag. Ich habe sie hier nicht selbst geprüft.
 
@@ -72,7 +72,7 @@ c2: nicht ausgeführt, Runner prüft
 c3: nicht ausgeführt, Runner prüft
 c4: nicht ausgeführt, Runner prüft
 
-Pytest Lauf: nicht ausgeführt, geparkt bis der Besitzer python3 und pytest erlaubt.
+Pytest Lauf: nicht ausgeführt, der Runner führt die Tests aus.
 
 ## Befunde
 

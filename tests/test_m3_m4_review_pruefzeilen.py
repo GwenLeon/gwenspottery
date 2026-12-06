@@ -17,7 +17,7 @@ RULE_IDS = [
     "brand_voice",
 ]
 FILES = ["m3_anzeige.md", "m4_antworten.md", "m4_bewertungsanfrage.md"]
-SINGLE_LINES = ["m3_anzeige.md:9", "m4_antworten.md:47", "m4_bewertungsanfrage.md:52"]
+SINGLE_LINES = ["m3_anzeige.md:9", "m4_antworten.md:47", "m4_bewertungsanfrage.md:57"]
 DASHES = re.compile(r"[-–—]")
 TABLE_SEPARATOR = re.compile(r"^\|?(\s*:?-+:?\s*\|)+\s*$")
 PASSED_CLAIM = re.compile(r"\b(bestanden|passed|erfüllt)\b", re.IGNORECASE)
@@ -62,6 +62,16 @@ def test_single_lines_have_their_own_line():
     for ref in SINGLE_LINES:
         assert sum(1 for l in pruef_lines() if l.startswith(f"{ref}:")) == 1, ref
     assert any(l.startswith("m4_antworten.md:47:") and "fixed_prices" in l for l in pruef_lines())
+
+
+def test_pruefzeilen_count_sentence_is_present():
+    assert "Prüfzeilen Zählung: HEAD 7, jetzt 14." in pruef_lines()
+
+
+def test_m4_bewertungsanfrage_block_is_pinned_in_pruefzeilen():
+    lines = [l for l in pruef_lines() if l.startswith("Datei m4_bewertungsanfrage.md:")]
+    assert len(lines) == 1
+    assert "Die Prüfungen 1 bis 10 in m4_bewertungsanfrage.md (Zeilen 51 bis 60) sind Angaben des Entwurfs" in lines[0]
 
 
 def test_c2_to_c4_are_not_run_and_left_to_runner():

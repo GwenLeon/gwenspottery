@@ -17,7 +17,7 @@ RULE_IDS = [
     "brand_voice",
 ]
 FILES = ["m3_anzeige.md", "m4_antworten.md", "m4_bewertungsanfrage.md"]
-# :52 is the single line the task asks for, :57 is the external_publish check in the draft.
+# The T8 line (:47) names 'Frage zu T8'. :52 is the single line the task asks for, :57 is the external_publish check in the draft.
 SINGLE_LINES = [
     "m3_anzeige.md:9",
     "m4_antworten.md:47",
@@ -113,6 +113,11 @@ def test_single_lines_have_their_own_line_with_evidence():
     assert "EUR" not in line
     assert not re.search(r"\b(350|15|20)\b", line), line
     assert "günstiger" not in line.lower()
+
+
+def test_t8_line_names_frage_zu_t8():
+    line = next(l for l in pruef_lines() if l.startswith("m4_antworten.md:47:"))
+    assert "Frage zu T8" in line
 
 
 def test_pruefzeilen_count_sentence_is_present():

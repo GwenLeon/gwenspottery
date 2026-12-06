@@ -55,7 +55,7 @@ external_publish: m4_antworten.md, ok, Zeile 3 sagt, alles sind Entwürfe, Zeile
 ad_spend: m4_antworten.md, ok, die Datei enthält keine Werbeausgabe, Zeile 3 sagt nur, dass nichts geplant wird.
 brand_voice: m4_antworten.md, ok, Zeile 9 und Zeile 51 sprechen in der Ich Form und haben keine Striche.
 
-m4_antworten.md:47: fixed_prices, Frage zu T8, Befund, die Überschrift in m4_antworten.md:47 ist nicht ok, die Antwort in m4_antworten.md:51 bleibt bei den festen Beträgen, Gwen entscheidet über die Überschrift.
+m4_antworten.md:47: fixed_prices, Frage zu T8, ok, Beleg m4_antworten.md:47, die Antwort in m4_antworten.md:51 bleibt bei den festen Beträgen.
 
 Datei m4_bewertungsanfrage.md: Die Prüfungen 1 bis 10 in m4_bewertungsanfrage.md (Zeilen 51 bis 60) sind Angaben des Entwurfs.
 

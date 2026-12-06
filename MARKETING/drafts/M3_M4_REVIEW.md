@@ -27,6 +27,8 @@ m3_anzeige.md:9: Befund. Die Zeile lautet "3. Ort: Hamburg plus 25 km."
 
 Ich habe diesen Abschnitt neu aufgebaut. Ich nenne jede Prüfung nur über ihre Regel ID. Für jede Datei steht jede der sieben Regeln in einer eigenen Zeile. Die Zeilen für m4_antworten.md habe ich beim Lesen der Datei geprüft. Für m3_anzeige.md und m4_bewertungsanfrage.md ist nichts neu geprüft.
 
+Prüfzeilen Zählung: HEAD 7, jetzt 14.
+
 Datei m3_anzeige.md: nicht geprüft, außer Zeile 9 (siehe unten).
 
 no_private_address: m3_anzeige.md,
@@ -51,7 +53,7 @@ brand_voice: m4_antworten.md,
 
 m4_antworten.md:47: fixed_prices: Befund, Frage zu T8, Antwort bleibt beim festen Betrag.
 
-Datei m4_bewertungsanfrage.md: nicht geprüft.
+Datei m4_bewertungsanfrage.md: Die Prüfungen 1 bis 10 in m4_bewertungsanfrage.md (Zeilen 51 bis 60) sind Angaben des Entwurfs.
 
 no_private_address: m4_bewertungsanfrage.md,
 delivery_hamburg_only: m4_bewertungsanfrage.md,
@@ -61,7 +63,7 @@ external_publish: m4_bewertungsanfrage.md,
 ad_spend: m4_bewertungsanfrage.md,
 brand_voice: m4_bewertungsanfrage.md,
 
-m4_bewertungsanfrage.md:52: external_publish: nicht geprüft, einzeln zu lesen.
+m4_bewertungsanfrage.md:57: external_publish: nicht geprüft, einzeln zu lesen.
 
 Die folgenden Zeilen sind Kriterien aus dem Auftrag. Ich habe sie hier nicht selbst geprüft.
 

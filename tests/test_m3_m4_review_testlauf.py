@@ -10,7 +10,7 @@ TEST_PATHS = [
     "tests/test_m4_bewertungsanfrage.py",
     "tests/test_m3_m4_review_skeleton.py",
 ]
-COMMAND = "python3 -m pytest " + " ".join(TEST_PATHS)
+COMMAND = "python3 -B -m pytest -p no:cacheprovider " + " ".join(TEST_PATHS)
 
 COUNT_RESULT = re.compile(r"\d+\s*(?:passed|failed|errors?|skipped)", re.IGNORECASE)
 
@@ -49,7 +49,7 @@ def test_testlauf_names_all_four_test_paths():
 
 
 def test_testlauf_gives_the_exact_pytest_command():
-    commands = [l for l in section("Testlauf").splitlines() if l.startswith("python3 -m pytest ")]
+    commands = [l for l in section("Testlauf").splitlines() if l.startswith("python3 -B -m pytest ")]
     assert commands == [COMMAND]
 
 

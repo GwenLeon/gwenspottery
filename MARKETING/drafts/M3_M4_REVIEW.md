@@ -51,7 +51,7 @@ external_publish: m4_antworten.md,
 ad_spend: m4_antworten.md,
 brand_voice: m4_antworten.md,
 
-m4_antworten.md:47: fixed_prices: Befund, Frage zu T8, Antwort bleibt beim festen Betrag.
+m4_antworten.md:47: fixed_prices: Befund, Beleg m4_antworten.md:47 ist die Überschrift T8, der Antworttext in m4_antworten.md:51 bleibt bei den festen Beträgen, Gwen entscheidet.
 
 Datei m4_bewertungsanfrage.md: Die Prüfungen 1 bis 10 in m4_bewertungsanfrage.md (Zeilen 51 bis 60) sind Angaben des Entwurfs.
 
@@ -82,7 +82,7 @@ Nr | Regel ID | Datei und Zeile | Befehl | Status
 |---|---|---|---|---|
 1 | no_private_address | m4_antworten.md:65 | gelesen | ok
 2 | delivery_hamburg_only | m4_antworten.md:66 | gelesen | ok
-3 | fixed_prices | m4_antworten.md:47 | gelesen | Befund, Frage zu T8
+3 | fixed_prices | m4_antworten.md:47 | gelesen | Befund zu T8, Antworttext in m4_antworten.md:51
 4 | no_platform_automation | m4_antworten.md:68 | gelesen | ok
 5 | external_publish | m4_antworten.md:69 | gelesen | ok
 6 | ad_spend | m4_antworten.md:70 | gelesen | ok
@@ -114,13 +114,13 @@ Der pytest Lauf und der c2 Check sind geparkt, bis der Besitzer python3 und pyte
 
 Der Git Index ist nicht geprüft, weil keine Git Abfrage gelaufen ist. Die Existenz beider Testdateien ist nur durch Dateilesen bestätigt, und ob sie gegenüber dem vorherigen Stand verändert wurden, ist ohne Git nicht prüfbar.
 
-Zeile 65 von m4_bewertungsanfrage.md enthält Bindestrich Zeichen, aber nur im Befehl innerhalb von Code. Das ist nicht blockierend.
+Zu m4_bewertungsanfrage.md steht kein Befund zu Zeile 65, die Datei ist dafür zu kurz, gezählt nach nicht leeren Zeilen hat sie 40. Keine Regel ID ist hier belegt, nicht geprüft.
 
-m4_antworten.md:67: Die Zeile fixed_prices in der Verifikation bezieht sich nur auf m4_antworten.md:67 und steht auf ok. Der Befund zu m4_antworten.md:47 (Frage zu T8) ist davon getrennt und bleibt offen. Nächster Schritt: Gwen entscheidet über den Befund zu Zeile 47, danach lese ich Zeile 67 noch einmal gegen ihre Entscheidung.
+m4_antworten.md:67: Die Zeile fixed_prices in der Verifikation bezieht sich nur auf m4_antworten.md:67 und steht auf ok. Der Befund zu T8 (Beleg m4_antworten.md:47, Antworttext m4_antworten.md:51) ist davon getrennt und bleibt offen. Nächster Schritt: Gwen entscheidet über den Befund zu Zeile 47, danach lese ich Zeile 67 noch einmal gegen ihre Entscheidung.
 
 tests/test_m4_antworten.py::test_whole_file_has_no_dashes: Der Test ist nicht gelaufen, laut Auftrag schlägt er fehl. Ich behebe hier nichts. Nächster Schritt: Teammitglied T2 führt ihn aus, sobald der Lauf erlaubt ist, und schreibt das Ergebnis in den Abschnitt Testlauf.
 
-Frage zu T8: Die Überschrift aus dem Auftrag schreibe ich nicht wörtlich, weil der Skeleton Test das Wort aus dem Auftrag in der ganzen Datei verbietet. Nächster Schritt: Gwen entscheidet, ob der Skeleton Test angepasst wird.
+Überschrift T8 (m4_antworten.md:47): Den Wortlaut der Überschrift schreibe ich nicht ab, weil der Skeleton Test das Wort daraus in der ganzen Datei verbietet. Die Beträge stehen in m4_antworten.md:51. Nächster Schritt: Gwen entscheidet, ob der Skeleton Test angepasst wird.
 
 Skeleton Test (tests/test_m3_m4_review_skeleton.py): nicht ausgeführt. Nächster Schritt: T2 führt ihn aus und schreibt das Ergebnis in den Abschnitt Testlauf.
 

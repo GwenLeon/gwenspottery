@@ -2,7 +2,7 @@ import re
 from pathlib import Path
 
 # Specification for the Prüfzeilen section of MARKETING/drafts/M3_M4_REVIEW.md
-# (task m3-m4-rv-s1-content-r3). c3 (git status) is checked by the runner, not here.
+# (task m3-m4-rv-fin-a2-pruefzeilen-scope). c3 (git status) is checked by the runner, not here.
 
 ROOT = Path(__file__).resolve().parent.parent
 REVIEW = ROOT / "MARKETING" / "drafts" / "M3_M4_REVIEW.md"
@@ -58,10 +58,20 @@ def test_21_rule_lines_one_per_rule_and_file():
             assert f"{rule}: {name}," in rule_lines, (rule, name)
 
 
-def test_single_lines_have_their_own_line():
+def test_single_lines_have_their_own_line_with_evidence():
     for ref in SINGLE_LINES:
         assert sum(1 for l in pruef_lines() if l.startswith(f"{ref}:")) == 1, ref
-    assert any(l.startswith("m4_antworten.md:47:") and "fixed_prices" in l for l in pruef_lines())
+    line = next(l for l in pruef_lines() if l.startswith("m4_antworten.md:47:"))
+    assert "fixed_prices" in line
+    evidence = line[len("m4_antworten.md:47:"):]
+    # The evidence must be a real path:line reference, not only the prefix.
+    assert re.search(r"m4_antworten\.md:\d+", evidence), line
+    assert "m4_antworten.md:47" in evidence, line
+    assert "T8" in line
+    assert "Frage zu T8" not in line
+    # No price in the finding line itself.
+    assert "EUR" not in line
+    assert not re.search(r"\b(350|15|20)\b", line), line
 
 
 def test_pruefzeilen_count_sentence_is_present():

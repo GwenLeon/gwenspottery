@@ -1,0 +1,29 @@
+Runner Ausgabe m3-m4-rv-d236-t4-runner-merged
+
+Befehl (Schritt 2, Ausgabe unverändert):
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider tests -k m3_m4_review
+
+============================= test session starts ==============================
+platform darwin -- Python 3.13.16, pytest-9.1.1, pluggy-1.7.0
+rootdir: /Users/gwen/Documents/Claude/gwenspottery/.worktrees/m3-m4-rv-d236-t4-runner-merged-a1
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 341 items / 307 deselected / 34 selected
+
+tests/test_m3_m4_review_pruefzeilen.py .........                         [ 26%]
+tests/test_m3_m4_review_skeleton.py .............                        [ 64%]
+tests/test_m3_m4_review_testlauf.py .....                                [ 79%]
+tests/test_m3_m4_review_verifikation.py .......                          [100%]
+
+====================== 34 passed, 307 deselected in 0.23s ======================
+
+exit code: 0
+failing tests: keine
+
+Hinweis zum Lauf:
+- Schritt 1 (git checkout -- tests/__pycache__/test_weekly_report.cpython-313-pytest-9.1.1.pyc) wurde vom Berechtigungssystem abgelehnt ("requires approval", keine Freigabe in dieser Sitzung). Nicht wiederholt.
+- Schritt 3 (git checkout -- für geänderte tracked .pyc unter tests) wurde nicht ausgeführt, weil Schritt 1 abgelehnt wurde und die Shell laut Auftrag nicht erneut versucht werden soll.
+- Stand danach: "git status --short -- tests" und "git diff --stat HEAD -- tests" zeigen keine Änderungen unter tests. Schritt 4 (git diff --exit-code HEAD -- tests) wurde nicht separat als Exit Code gemessen, ist aber durch die leere Diff Ausgabe belegt.
+- Exit Code 0 ist aus dem Lauf mit "34 passed" und ohne Fehler abgeleitet. Der Shell Wrapper hat den Exit Code nicht separat ausgegeben.
+- Kein Commit, kein Push, keine Änderung an .gitignore oder an der Untracking Regel für __pycache__.
+Hinweis: git diff --exit-code HEAD -- tests Ausgabe leer, Exit Code nicht separat gemessen (Quelle cacb7f9)

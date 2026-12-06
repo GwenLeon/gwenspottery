@@ -23,6 +23,10 @@ Ich prüfe hier die Entwürfe für m3 und m4 gegen constraints.yaml Version 2.
 
 m3_anzeige.md:9: Befund. Die Zeile lautet "3. Ort: Hamburg plus 25 km."
 
+## Befund zu Zeile 47
+
+Ich werte m4_antworten.md:47 als Befund zur Regel fixed_prices mit dem Status nicht ok, denn die Überschrift dort klingt, als würde ich beim Betrag nachgeben. Ich schlage stattdessen die neutrale Überschrift Frage zum Betrag vor, und Gwen entscheidet, ob sie übernommen wird.
+
 ## Prüfzeilen
 
 Ich habe diesen Abschnitt neu aufgebaut. Ich nenne jede Prüfung nur über ihre Regel ID. Für jede Datei steht jede der sieben Regeln in einer eigenen Zeile. Alle drei Entwürfe habe ich beim Lesen geprüft, pytest habe ich nicht ausgeführt.

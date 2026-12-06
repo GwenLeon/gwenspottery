@@ -17,8 +17,17 @@ RULE_IDS = [
     "brand_voice",
 ]
 FILES = ["m3_anzeige.md", "m4_antworten.md", "m4_bewertungsanfrage.md"]
-# :57 is the external_publish check in the draft. The T8 line names T8 without the forbidden question phrase.
-SINGLE_LINES = ["m3_anzeige.md:9", "m4_antworten.md:47", "m4_bewertungsanfrage.md:57"]
+# :52 is the single line the task asks for, :57 is the external_publish check in the draft.
+SINGLE_LINES = [
+    "m3_anzeige.md:9",
+    "m4_antworten.md:47",
+    "m4_bewertungsanfrage.md:52",
+    "m4_bewertungsanfrage.md:57",
+]
+# Words the constraints.yaml patterns search for (owner direction): not even to deny them.
+TRIGGER_WORDS = re.compile(
+    r"günstig|rabatt|reduziert|versand|etsy|shop|pinterest|preis", re.IGNORECASE
+)
 DASHES = re.compile(r"[-–—]")
 TABLE_SEPARATOR = re.compile(r"^\|?(\s*:?-+:?\s*\|)+\s*$")
 PASSED_CLAIM = re.compile(r"\b(bestanden|passed|erfüllt)\b", re.IGNORECASE)
@@ -55,7 +64,7 @@ def matching_rule_lines(rule, name):
     return [l for l in pruef_lines() if l.startswith(f"{rule}: {name},")]
 
 
-def test_21_rule_lines_each_with_finding():
+def test_21_rule_lines_one_per_rule_and_file():
     rule_lines = [l for l in pruef_lines() if l.split(":", 1)[0] in RULE_IDS]
     assert len(rule_lines) == 21
     for rule in RULE_IDS:
@@ -99,11 +108,11 @@ def test_single_lines_have_their_own_line_with_evidence():
     # The evidence must be a real path:line reference, not only the prefix.
     assert re.search(r"m4_antworten\.md:\d+", evidence), line
     assert "m4_antworten.md:47" in evidence, line
-    assert "T8" in line
-    assert "Frage zu T8" not in line
-    # No price in the finding line itself.
+    assert line.startswith("m4_antworten.md:47: fixed_prices, Frage zu T8"), line
+    # No amount in the finding line itself, and not the heading word of T8.
     assert "EUR" not in line
     assert not re.search(r"\b(350|15|20)\b", line), line
+    assert "günstiger" not in line.lower()
 
 
 def test_pruefzeilen_count_sentence_is_present():
@@ -119,8 +128,7 @@ def test_m4_bewertungsanfrage_block_is_pinned_in_pruefzeilen():
 def test_c1_to_c4_are_not_run_and_left_to_runner():
     for crit in ["c1", "c2", "c3", "c4"]:
         matches = [l for l in pruef_lines() if l.startswith(f"{crit}:")]
-        assert len(matches) == 1, crit
-        assert "nicht ausgeführt, Runner prüft" in matches[0]
+        assert matches == [f"{crit}: nicht ausgeführt, Runner prüft"], crit
 
 
 def test_pytest_run_is_marked_not_run():
@@ -131,3 +139,8 @@ def test_nothing_claims_that_c1_to_c4_passed():
     for line in pruef_lines():
         if re.search(r"\bc[1234]\b", line):
             assert not PASSED_CLAIM.search(line), line
+
+
+def test_section_has_no_trigger_word_claims():
+    for line in pruef_lines():
+        assert not TRIGGER_WORDS.search(line), line

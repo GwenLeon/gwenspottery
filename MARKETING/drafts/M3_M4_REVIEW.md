@@ -37,7 +37,7 @@ Datei m3_anzeige.md: gelesen, siehe die Zeilen unten.
 
 no_private_address: m3_anzeige.md, ok, Zeile 9 nennt nur die Region Hamburg plus 25 km.
 delivery_hamburg_only: m3_anzeige.md, Befund, Zeile 9 zielt auf Hamburg plus 25 km, Zeile 24 sagt persönlich geliefert in Hamburg, Gwen entscheidet über die Region.
-fixed_prices: m3_anzeige.md, ok, der Preis 350 EUR steht in Zeile 20, Zeile 30 und Zeile 50, Zeile 7 und Zeile 48 nennen das Budget.
+fixed_prices: m3_anzeige.md, ok, der Betrag 350 EUR steht in Zeile 20, Zeile 30 und Zeile 50, Zeile 7 und Zeile 48 nennen das Budget.
 no_platform_automation: m3_anzeige.md, ok, Zeile 32 sagt, Gwen legt die Kampagne selbst an, Zeile 34 nennt die offizielle Meta Business Suite.
 external_publish: m3_anzeige.md, ok, Zeile 3 sagt, nichts ist geschaltet, Zeile 37 verlangt Speichern ohne Veröffentlichen, Zeile 46 verlangt Freigabe.
 ad_spend: m3_anzeige.md, ok, das Gesamtbudget aus Zeile 7 liegt nicht über dem Limit, Zeile 13 sagt pausiert angelegt, Zeile 46 verlangt Freigabe.
@@ -49,13 +49,13 @@ Datei m4_antworten.md: gelesen, siehe die Zeilen unten.
 
 no_private_address: m4_antworten.md, Befund, Zeile 9 bittet die Kundin um eine Ortsangabe in Hamburg, Gwen entscheidet, ob die Bitte bleibt.
 delivery_hamburg_only: m4_antworten.md, ok, Zeile 21 nennt persönlich geliefert in Hamburg, Zeile 27 sagt nur persönlich in Hamburg.
-fixed_prices: m4_antworten.md, ok, Zeile 9, Zeile 15 und Zeile 51 nennen nur die festen Beträge 350 EUR, 15 EUR und 20 EUR.
+fixed_prices: m4_antworten.md, Befund, Zeile 9, Zeile 15 und Zeile 51 nennen nur die festen Beträge 350 EUR, 15 EUR und 20 EUR, die Überschrift in Zeile 47 ist nicht ok, siehe Befund zu Zeile 47.
 no_platform_automation: m4_antworten.md, ok, Zeile 3 sagt, Gwen sendet selbst und nichts wird automatisch gesendet.
 external_publish: m4_antworten.md, ok, Zeile 3 sagt, alles sind Entwürfe, Zeile 7 sagt, Gwen sendet selbst.
 ad_spend: m4_antworten.md, ok, die Datei enthält keine Werbeausgabe, Zeile 3 sagt nur, dass nichts geplant wird.
 brand_voice: m4_antworten.md, ok, Zeile 9 und Zeile 51 sprechen in der Ich Form und haben keine Striche.
 
-m4_antworten.md:47: fixed_prices, ok, T8 fragt, ob es auch anders geht (Beleg m4_antworten.md:47), die Antwort in m4_antworten.md:51 bleibt bei den festen Beträgen.
+m4_antworten.md:47: fixed_prices, Frage zu T8, Befund, die Überschrift in m4_antworten.md:47 ist nicht ok, die Antwort in m4_antworten.md:51 bleibt bei den festen Beträgen, Gwen entscheidet über die Überschrift.
 
 Datei m4_bewertungsanfrage.md: Die Prüfungen 1 bis 10 in m4_bewertungsanfrage.md (Zeilen 51 bis 60) sind Angaben des Entwurfs.
 
@@ -68,6 +68,8 @@ ad_spend: m4_bewertungsanfrage.md, ok, die Datei enthält keine Werbeausgabe, Ze
 brand_voice: m4_bewertungsanfrage.md, ok, Zeile 19 und Zeile 21 sprechen in der Ich Form und haben keine Striche.
 
 m4_bewertungsanfrage.md:57: external_publish, Zeile 57 zeigt die Angabe des Entwurfs, dass nur Entwürfe liegen und keine Sendung ohne Freigabekarte erfolgt. Zeile 11 nennt dasselbe Gate, das ist belegt.
+
+m4_bewertungsanfrage.md:52: nicht geprüft, Zeile 52 ist die Prüfung incentive des Entwurfs, sie gehört zu keiner der sieben Regel IDs, ich habe sie nur gelesen.
 
 Die folgenden Zeilen sind Kriterien aus dem Auftrag. Ich habe sie hier nicht selbst geprüft.
 

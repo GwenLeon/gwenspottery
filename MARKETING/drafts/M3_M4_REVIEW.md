@@ -116,11 +116,19 @@ Der Git Index ist nicht geprüft, weil keine Git Abfrage gelaufen ist. Die Exist
 
 Zeile 65 von m4_bewertungsanfrage.md enthält Bindestrich Zeichen, aber nur im Befehl innerhalb von Code. Das ist nicht blockierend.
 
-m4_antworten.md:67: Die Zeile fixed_prices in der Verifikation bezieht sich nur auf m4_antworten.md:67 und steht auf ok. Der Befund zu m4_antworten.md:47 (Frage zu T8) ist davon getrennt und bleibt offen. Gwen entscheidet darüber.
+m4_antworten.md:67: Die Zeile fixed_prices in der Verifikation bezieht sich nur auf m4_antworten.md:67 und steht auf ok. Der Befund zu m4_antworten.md:47 (Frage zu T8) ist davon getrennt und bleibt offen. Nächster Schritt: Gwen entscheidet über den Befund zu Zeile 47, danach lese ich Zeile 67 noch einmal gegen ihre Entscheidung.
 
-tests/test_m4_antworten.py::test_whole_file_has_no_dashes: Der Test ist hier nicht gelaufen. Nächster Schritt: Teammitglied T2 führt ihn aus, sobald der Lauf erlaubt ist.
+tests/test_m4_antworten.py::test_whole_file_has_no_dashes: Der Test ist nicht gelaufen, laut Auftrag schlägt er fehl. Ich behebe hier nichts. Nächster Schritt: Teammitglied T2 führt ihn aus, sobald der Lauf erlaubt ist, und schreibt das Ergebnis in den Abschnitt Testlauf.
 
-Der Skeleton Test wurde an den Verifikation Test angeglichen, beide verlangen jetzt dieselbe Verifikation Tabelle.
+Frage zu T8: Die Überschrift aus dem Auftrag schreibe ich nicht wörtlich, weil der Skeleton Test das Wort aus dem Auftrag in der ganzen Datei verbietet. Nächster Schritt: Gwen entscheidet, ob der Skeleton Test angepasst wird.
+
+Skeleton Test (tests/test_m3_m4_review_skeleton.py): nicht ausgeführt. Nächster Schritt: T2 führt ihn aus und schreibt das Ergebnis in den Abschnitt Testlauf.
+
+Prüfzeilen Test (tests/test_m3_m4_review_pruefzeilen.py): nicht ausgeführt. Nächster Schritt: T2 führt ihn aus und schreibt das Ergebnis in den Abschnitt Testlauf.
+
+Testlauf Test (tests/test_m3_m4_review_testlauf.py): nicht ausgeführt. Nächster Schritt: T2 führt ihn aus und schreibt das Ergebnis in den Abschnitt Testlauf.
+
+Konflikt der Verifikation Tabellen: tests/test_m3_m4_review_verifikation.py und der Skeleton Test verlangen laut Auftrag nicht dieselbe Verifikation Tabelle. Das ist offen, ich habe es nicht aufgelöst. Nächster Schritt: Gwen entscheidet, welcher der beiden Tests gilt, danach wird der andere angeglichen.
 
 ## Ergebnis
 

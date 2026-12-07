@@ -149,3 +149,50 @@ def test_nothing_claims_that_c1_to_c4_passed():
 def test_section_has_no_trigger_word_claims():
     for line in pruef_lines():
         assert not TRIGGER_WORDS.search(line), line
+
+
+OK_STATUS = re.compile(r"\bok\b")
+AMOUNT_FORMS = re.compile(r"\b(350|15|20)\s*EUR\b|\b(350|15|20)\s+Euro\b")
+
+
+def test_pruefzeilen_has_no_ok_status():
+    # c1: every rule line is 'nicht geprüft' or 'Befund', never 'ok' until a human has checked it.
+    for line in section("Prüfzeilen").splitlines():
+        assert not OK_STATUS.search(line), line
+
+
+def test_pruefzeilen_has_no_amounts():
+    # c1: prices are the owner's decision, so the section names only 'veröffentlichte Beträge'.
+    # Bare 15 and 20 stay allowed, because 'Zeile 15' and 'Zeile 20' are legitimate citations.
+    assert "EUR" not in section("Prüfzeilen")
+    for line in pruef_lines():
+        assert not re.search(r"\b350\b", line), line
+        assert not AMOUNT_FORMS.search(line), line
+
+
+def test_m3_fixed_prices_names_published_amount():
+    # c2: the m3 fixed_prices line carries the status 'nicht geprüft' and names the published amount.
+    lines = [l for l in pruef_lines() if l.startswith("fixed_prices: m3_anzeige.md, nicht geprüft,")]
+    assert len(lines) == 1, lines
+    assert "der veröffentlichte Betrag" in lines[0], lines[0]
+
+
+def befunde_rows():
+    rows = []
+    for line in section("Befunde").splitlines():
+        cells = [c.strip() for c in line.split("|")]
+        if len(cells) >= 3 and cells[1] in RULE_IDS:
+            rows.append(line.strip())
+    return rows
+
+
+def test_befunde_m4_statuses_match_pruefzeilen():
+    # c3 and c4: the Befunde rows agree with the Prüfzeilen statuses. Row 3 keeps the open T8 finding.
+    rows = befunde_rows()
+    assert len(rows) == 7, rows
+    for line in rows:
+        rule = line.split("|")[1].strip()
+        if rule == "fixed_prices":
+            assert "Befund zu T8" in line, line
+        else:
+            assert line.endswith("nicht geprüft"), line

@@ -35,37 +35,37 @@ Prüfzeilen Zählung: HEAD 7, jetzt 21.
 
 Datei m3_anzeige.md: gelesen, siehe die Zeilen unten.
 
-no_private_address: m3_anzeige.md, ok, Zeile 9 nennt nur die Region Hamburg plus 25 km.
+no_private_address: m3_anzeige.md, nicht geprüft, Zeile 9 nennt nur die Region Hamburg plus 25 km.
 delivery_hamburg_only: m3_anzeige.md, Befund, Zeile 9 zielt auf Hamburg plus 25 km, Zeile 24 sagt persönlich geliefert in Hamburg, Gwen entscheidet über die Region.
-fixed_prices: m3_anzeige.md, ok, der Betrag 350 EUR steht in Zeile 20, Zeile 30 und Zeile 50, Zeile 7 und Zeile 48 nennen das Budget.
-no_platform_automation: m3_anzeige.md, ok, Zeile 32 sagt, Gwen legt die Kampagne selbst an, Zeile 34 nennt die offizielle Meta Business Suite.
-external_publish: m3_anzeige.md, ok, Zeile 3 sagt, nichts ist geschaltet, Zeile 37 verlangt Speichern ohne Veröffentlichen, Zeile 46 verlangt Freigabe.
-ad_spend: m3_anzeige.md, ok, das Gesamtbudget aus Zeile 7 liegt nicht über dem Limit, Zeile 13 sagt pausiert angelegt, Zeile 46 verlangt Freigabe.
-brand_voice: m3_anzeige.md, ok, Zeile 20 und Zeile 24 sprechen in der Ich Form und haben keine Striche.
+fixed_prices: m3_anzeige.md, nicht geprüft, der veröffentlichte Betrag steht in Zeile 20, Zeile 30 und Zeile 50, Zeile 7 und Zeile 48 nennen das Budget.
+no_platform_automation: m3_anzeige.md, nicht geprüft, Zeile 32 sagt, Gwen legt die Kampagne selbst an, Zeile 34 nennt die offizielle Meta Business Suite.
+external_publish: m3_anzeige.md, nicht geprüft, Zeile 3 sagt, nichts ist geschaltet, Zeile 37 verlangt Speichern ohne Veröffentlichen, Zeile 46 verlangt Freigabe.
+ad_spend: m3_anzeige.md, nicht geprüft, das Gesamtbudget aus Zeile 7 liegt nicht über dem Limit, Zeile 13 sagt pausiert angelegt, Zeile 46 verlangt Freigabe.
+brand_voice: m3_anzeige.md, nicht geprüft, Zeile 20 und Zeile 24 sprechen in der Ich Form und haben keine Striche.
 
 m3_anzeige.md:9: delivery_hamburg_only, Befund, Zeile 9 zielt auf Hamburg plus 25 km, der Umkreis reicht über Hamburg hinaus, Gwen entscheidet.
 
 Datei m4_antworten.md: gelesen, siehe die Zeilen unten.
 
 no_private_address: m4_antworten.md, Befund, Zeile 9 bittet die Kundin um eine Ortsangabe in Hamburg, Gwen entscheidet, ob die Bitte bleibt.
-delivery_hamburg_only: m4_antworten.md, ok, Zeile 21 nennt persönlich geliefert in Hamburg, Zeile 27 sagt nur persönlich in Hamburg.
-fixed_prices: m4_antworten.md, Befund, Zeile 9, Zeile 15 und Zeile 51 nennen nur die festen Beträge 350 EUR, 15 EUR und 20 EUR, die Überschrift in Zeile 47 ist nicht ok, siehe Befund zu Zeile 47.
-no_platform_automation: m4_antworten.md, ok, Zeile 3 sagt, Gwen sendet selbst und nichts wird automatisch gesendet.
-external_publish: m4_antworten.md, ok, Zeile 3 sagt, alles sind Entwürfe, Zeile 7 sagt, Gwen sendet selbst.
-ad_spend: m4_antworten.md, ok, die Datei enthält keine Werbeausgabe, Zeile 3 sagt nur, dass nichts geplant wird.
-brand_voice: m4_antworten.md, ok, Zeile 9 und Zeile 51 sprechen in der Ich Form und haben keine Striche.
+delivery_hamburg_only: m4_antworten.md, nicht geprüft, Zeile 21 nennt persönlich geliefert in Hamburg, Zeile 27 sagt nur persönlich in Hamburg.
+fixed_prices: m4_antworten.md, Befund, Zeile 9, Zeile 15 und Zeile 51 nennen nur die veröffentlichten Beträge, die Überschrift in Zeile 47 ist ein Befund, siehe Befund zu Zeile 47.
+no_platform_automation: m4_antworten.md, nicht geprüft, Zeile 3 sagt, Gwen sendet selbst und nichts wird automatisch gesendet.
+external_publish: m4_antworten.md, nicht geprüft, Zeile 3 sagt, alles sind Entwürfe, Zeile 7 sagt, Gwen sendet selbst.
+ad_spend: m4_antworten.md, nicht geprüft, die Datei enthält keine Werbeausgabe, Zeile 3 sagt nur, dass nichts geplant wird.
+brand_voice: m4_antworten.md, nicht geprüft, Zeile 9 und Zeile 51 sprechen in der Ich Form und haben keine Striche.
 
-m4_antworten.md:47: fixed_prices, Frage zu T8, ok, Beleg m4_antworten.md:47, die Antwort in m4_antworten.md:51 bleibt bei den festen Beträgen.
+m4_antworten.md:47: fixed_prices, Frage zu T8, nicht geprüft, Beleg m4_antworten.md:47, die Antwort in m4_antworten.md:51 bleibt bei den festen Beträgen.
 
 Datei m4_bewertungsanfrage.md: Die Prüfungen 1 bis 10 in m4_bewertungsanfrage.md (Zeilen 51 bis 60) sind Angaben des Entwurfs.
 
-no_private_address: m4_bewertungsanfrage.md, ok, Zeile 19 nennt nur Hamburg, keine weitere Ortsangabe.
-delivery_hamburg_only: m4_bewertungsanfrage.md, ok, Zeile 19 sagt persönlich geliefert in Hamburg.
-fixed_prices: m4_bewertungsanfrage.md, ok, Zeile 19 bis Zeile 23 nennen keine Beträge.
-no_platform_automation: m4_bewertungsanfrage.md, ok, Zeile 7 sagt, Gwen schickt jede Nachricht selbst.
-external_publish: m4_bewertungsanfrage.md, ok, Zeile 11 sagt, nichts geht ohne beantwortete Freigabekarte live hinaus.
-ad_spend: m4_bewertungsanfrage.md, ok, die Datei enthält keine Werbeausgabe, Zeile 7 nennt nur die eigene Auswahl der Käufer.
-brand_voice: m4_bewertungsanfrage.md, ok, Zeile 19 und Zeile 21 sprechen in der Ich Form und haben keine Striche.
+no_private_address: m4_bewertungsanfrage.md, nicht geprüft, Zeile 19 nennt nur Hamburg, keine weitere Ortsangabe.
+delivery_hamburg_only: m4_bewertungsanfrage.md, nicht geprüft, Zeile 19 sagt persönlich geliefert in Hamburg.
+fixed_prices: m4_bewertungsanfrage.md, nicht geprüft, Zeile 19 bis Zeile 23 nennen keine Beträge.
+no_platform_automation: m4_bewertungsanfrage.md, nicht geprüft, Zeile 7 sagt, Gwen schickt jede Nachricht selbst.
+external_publish: m4_bewertungsanfrage.md, nicht geprüft, Zeile 11 sagt, nichts geht ohne beantwortete Freigabekarte live hinaus.
+ad_spend: m4_bewertungsanfrage.md, nicht geprüft, die Datei enthält keine Werbeausgabe, Zeile 7 nennt nur die eigene Auswahl der Käufer.
+brand_voice: m4_bewertungsanfrage.md, nicht geprüft, Zeile 19 und Zeile 21 sprechen in der Ich Form und haben keine Striche.
 
 m4_bewertungsanfrage.md:57: external_publish, Zeile 57 zeigt die Angabe des Entwurfs, dass nur Entwürfe liegen und keine Sendung ohne Freigabekarte erfolgt. Zeile 11 nennt dasselbe Gate, das ist belegt.
 
@@ -86,13 +86,13 @@ Diese Tabelle fasst das Lesen von m4_antworten.md zusammen.
 
 Nr | Regel ID | Datei und Zeile | Befehl | Status
 |---|---|---|---|---|
-1 | no_private_address | m4_antworten.md:65 | gelesen | ok
-2 | delivery_hamburg_only | m4_antworten.md:66 | gelesen | ok
+1 | no_private_address | m4_antworten.md:65 | gelesen | nicht geprüft
+2 | delivery_hamburg_only | m4_antworten.md:66 | gelesen | nicht geprüft
 3 | fixed_prices | m4_antworten.md:47 | gelesen | Befund zu T8, Antworttext in m4_antworten.md:51
-4 | no_platform_automation | m4_antworten.md:68 | gelesen | ok
-5 | external_publish | m4_antworten.md:69 | gelesen | ok
-6 | ad_spend | m4_antworten.md:70 | gelesen | ok
-7 | brand_voice | m4_antworten.md:71 | gelesen | ok
+4 | no_platform_automation | m4_antworten.md:68 | gelesen | nicht geprüft
+5 | external_publish | m4_antworten.md:69 | gelesen | nicht geprüft
+6 | ad_spend | m4_antworten.md:70 | gelesen | nicht geprüft
+7 | brand_voice | m4_antworten.md:71 | gelesen | nicht geprüft
 
 ## Testlauf
 

@@ -1,4 +1,4 @@
-Runner Ausgabe m3-m4-rv-d236-t4-runner-merged
+Runner Ausgabe m3-m4-rv-d236-t4-runner-r5
 
 Befehl (Schritt 2, Ausgabe unverändert):
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider tests -k m3_m4_review
@@ -20,6 +20,8 @@ tests/test_m3_m4_review_verifikation.py .......                          [100%]
 exit code: 0
 failing tests: keine
 
+Quelle: git show cacb7f9:handoffs/m3_m4_runner_ausgabe.txt, START_HEAD 9668dc776db739f07ef53729e29dd16b2b301de2
+
 Hinweis zum Lauf:
 - Schritt 1 (git checkout -- tests/__pycache__/test_weekly_report.cpython-313-pytest-9.1.1.pyc) wurde vom Berechtigungssystem abgelehnt ("requires approval", keine Freigabe in dieser Sitzung). Nicht wiederholt.
 - Schritt 3 (git checkout -- für geänderte tracked .pyc unter tests) wurde nicht ausgeführt, weil Schritt 1 abgelehnt wurde und die Shell laut Auftrag nicht erneut versucht werden soll.
@@ -28,8 +30,3 @@ Hinweis zum Lauf:
 - Kein Commit, kein Push, keine Änderung an .gitignore oder an der Untracking Regel für __pycache__.
 c5: git diff --exit-code HEAD -- tests Exit Code 0 (gemessen über Bash Tool Status)
 Hinweis: git diff --exit-code HEAD -- tests Ausgabe leer, Exit Code nicht separat gemessen (Quelle cacb7f9)
-Anmerkung zur Quelle:
-Zeile 1 und Zeile 8: die Kopfzeile nennt den Lauf runner-merged, der Inhalt stammt unverändert aus cacb7f9 und wurde mit git show wiederhergestellt.
-Zeile 26: die Git Prüfung gilt für den Stand a43439b561d5ad95da1c1703abed3e0954603a62, mit dem gemessenen Wert 0.
-Zeile 27 bleibt als Rohausgabe stehen und war nur abgeleitet, maßgeblich für den Exit Code ist die c5 Zeile in Zeile 29 mit dem gemessenen Wert 0.
-Kein Commit, kein Push.

@@ -212,3 +212,5 @@ Foto folgt von Gwen: Bilder/social/samstag_19_12_karussell_1.jpg
 Foto folgt von Gwen: Bilder/social/samstag_19_12_karussell_2.jpg
 
 Foto folgt von Gwen: Bilder/social/samstag_19_12_karussell_3.jpg
+
+Die Zuschnitte in 1080x1350 mache ich erst, wenn ich den Beitrag poste.

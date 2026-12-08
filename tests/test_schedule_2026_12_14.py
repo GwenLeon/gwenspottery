@@ -1,5 +1,6 @@
 import json
 import re
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,9 +12,9 @@ SOCIAL_PREFIX = "Bilder/social/"
 # Photos Gwen still has to deliver, per post id. Each path must also be named
 # in that post's needs_from_gwen and in the shot list Nachtrag.
 PLANNED_SOCIAL = {
-    "feed_reel_montag": ["Bilder/social/montag_14_12_reel.jpg"],
-    "story_werkbank_dienstag": ["Bilder/social/dienstag_15_12_story.jpg"],
-    "feed_karussell_samstag": [
+    "reelmontag": ["Bilder/social/montag_14_12_reel.jpg"],
+    "storydienstag": ["Bilder/social/dienstag_15_12_story.jpg"],
+    "karussellsamstag": [
         "Bilder/social/samstag_19_12_karussell_1.jpg",
         "Bilder/social/samstag_19_12_karussell_2.jpg",
         "Bilder/social/samstag_19_12_karussell_3.jpg",
@@ -30,9 +31,13 @@ FORBIDDEN_TERMS = [
     "shop", "etsy", "pinterest",
 ]
 DISCOUNT_WORDS = ["nachl", "rabatt"]
-REQUIRED_KEYS = {"date", "time", "format", "caption", "hashtags", "alt_text", "images", "needs_from_gwen"}
-# Fields that are not copy: file paths and ISO dates contain hyphens by design
-NON_COPY_KEYS = {"images", "date", "week_start"}
+# Format from the brief: one file per week, every post with id, at (time with zone), kind, caption, media
+REQUIRED_KEYS = {"id", "at", "kind", "caption", "hashtags", "alt_text", "media", "needs_from_gwen"}
+ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
+ALLOWED_KINDS = {"image", "carousel", "reel", "story"}
+FEED_KINDS = {"image", "carousel", "reel"}
+# Fields that are not copy: file paths, ISO timestamps and the week date contain hyphens by design
+NON_COPY_KEYS = {"media", "at", "week"}
 
 
 def schedule():
@@ -54,8 +59,12 @@ def nachtrag():
 
 
 def social_paths(post):
-    """Every images entry of a post that points into Bilder/social/."""
-    return [image for image in post["images"] if image.startswith(SOCIAL_PREFIX)]
+    """Every media entry of a post that points into Bilder/social/."""
+    return [image for image in post["media"] if image.startswith(SOCIAL_PREFIX)]
+
+
+def day_of(post):
+    return post["at"][:10]
 
 
 def copy_strings(value, skip_keys=NON_COPY_KEYS):
@@ -71,21 +80,36 @@ def copy_strings(value, skip_keys=NON_COPY_KEYS):
                 yield from copy_strings(item, skip_keys)
 
 
+def test_brief_format():
+    data = schedule()
+    assert data["week"] == "2026-12-14"
+    ids = [post["id"] for post in data["posts"]]
+    assert len(ids) == len(set(ids)), "post ids must be unique"
+    for post in data["posts"]:
+        assert REQUIRED_KEYS <= set(post), post.get("id")
+        assert ID_PATTERN.match(post["id"]), post["id"]
+        assert post["kind"] in ALLOWED_KINDS, post["kind"]
+        # A time with zone: ISO 8601 with a UTC offset, Berlin winter time here
+        stamp = datetime.fromisoformat(post["at"])
+        assert stamp.tzinfo is not None, post["at"]
+        assert post["at"].endswith("+01:00"), post["at"]
+        assert isinstance(post["caption"], str) and post["caption"].strip(), post["id"]
+        assert isinstance(post["media"], list) and post["media"], post["id"]
+        assert all(path.startswith("Bilder/") for path in post["media"]), post["id"]
+
+
 def test_loads_json():
     data = schedule()
-    assert data["week_start"] == "2026-12-14"
     assert data["status"] == "entwurf"
     for post in data["posts"]:
-        assert REQUIRED_KEYS <= set(post), post.get("date")
-        assert post["time"].endswith("+01:00"), post["time"]
-        assert 5 <= len(post["hashtags"]) <= 8, post["date"]
-        assert all(tag.startswith("#") for tag in post["hashtags"]), post["date"]
+        assert 5 <= len(post["hashtags"]) <= 8, post["id"]
+        assert all(tag.startswith("#") for tag in post["hashtags"]), post["id"]
     # The 16.12 feed text and the story overlay are suggestions for Gwen to decide on
-    by_date = {post["date"]: post for post in data["posts"]}
-    assert by_date["2026-12-16"]["markierung"] == "Vorschlag"
+    by_day = {day_of(post): post for post in data["posts"]}
+    assert by_day["2026-12-16"]["markierung"] == "Vorschlag"
     for post in data["posts"]:
         if post["kind"] == "story":
-            assert post["overlay"]["markierung"] == "Vorschlag", post["date"]
+            assert post["overlay"]["markierung"] == "Vorschlag", post["id"]
     # The last enquiry date stays open until Gwen sets it
     assert any("[DATUM]" in text for post in data["posts"] for text in copy_strings(post["caption"]))
     assert any("[DATUM]" in item for post in data["posts"] for item in post["needs_from_gwen"])
@@ -94,7 +118,7 @@ def test_loads_json():
 def test_post_counts():
     kinds = [post["kind"] for post in schedule()["posts"]]
     assert len(kinds) == 4
-    assert kinds.count("feed") == 3
+    assert sum(kind in FEED_KINDS for kind in kinds) == 3
     assert kinds.count("story") == 1
 
 
@@ -113,7 +137,7 @@ def test_planned_social_matches_schedule():
 
 def test_media_exists_or_listed_in_needs_from_gwen():
     for post in posts():
-        for image in post["images"]:
+        for image in post["media"]:
             if (ROOT / image).is_file():
                 # A delivered photo is fine if it is a website photo or a planned social photo
                 assert IMAGE_PATTERN.match(image) or image in PLANNED_SOCIAL.get(post["id"], []), image
@@ -140,7 +164,7 @@ def test_no_dashes():
     for post in posts():
         for text in copy_strings(post):
             for dash in DASHES:
-                assert dash not in text, (post["date"], dash, text)
+                assert dash not in text, (post["id"], dash, text)
     for dash in DASHES:
         assert dash not in nachtrag(), repr(dash)
 

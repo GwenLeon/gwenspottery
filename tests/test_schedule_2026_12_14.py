@@ -61,11 +61,6 @@ def nachtrag():
     return match.group(1)
 
 
-def social_paths(post):
-    """Every media entry of a post that points into Bilder/social/."""
-    return [image for image in post["media"] if image.startswith(SOCIAL_PREFIX)]
-
-
 def day_of(post):
     return post["at"][:10]
 
@@ -130,12 +125,22 @@ def test_owner_approved_false():
     assert data["owner_approved"] is False
 
 
-def test_planned_social_matches_schedule():
+def test_planned_social_listed_in_needs_from_gwen():
+    # Gwen's own photos are still planned, so each one must be asked for in that post's needs_from_gwen
     by_id = {post["id"]: post for post in posts()}
     assert set(PLANNED_SOCIAL) <= set(by_id)
-    # Drift guard in both directions: every social image in a post is planned, and every planned path is used
-    for post_id, post in by_id.items():
-        assert social_paths(post) == PLANNED_SOCIAL.get(post_id, []), post_id
+    for post_id, paths in PLANNED_SOCIAL.items():
+        for path in paths:
+            assert f"{PLACEHOLDER}: {path}" in by_id[post_id]["needs_from_gwen"], (post_id, path)
+
+
+def test_images_point_to_released_photos():
+    # Every post shows an existing website photo, never a planned social crop, the WhatsApp photos or the logo
+    for post in posts():
+        for image in post["media"]:
+            assert IMAGE_PATTERN.match(image), (post["id"], image)
+            assert (ROOT / image).is_file(), (post["id"], image)
+            assert not image.startswith(SOCIAL_PREFIX), (post["id"], image)
 
 
 def test_media_exists_or_listed_in_needs_from_gwen():
@@ -150,9 +155,8 @@ def test_media_exists_or_listed_in_needs_from_gwen():
 
 def test_shot_list_nachtrag_names_social_paths():
     lines = nachtrag().splitlines()
-    paths = {path for post in posts() for path in social_paths(post)}
-    paths |= {path for planned in PLANNED_SOCIAL.values() for path in planned}
-    assert paths, "schedule has no planned Bilder/social paths"
+    paths = {path for planned in PLANNED_SOCIAL.values() for path in planned}
+    assert paths, "PLANNED_SOCIAL has no paths"
     for path in sorted(paths):
         assert any(line.strip() == f"{PLACEHOLDER}: {path}" for line in lines), path
 

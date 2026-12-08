@@ -149,6 +149,37 @@ D166 Handprüfung: offen
 
 D169: offen
 
+Die roten Tests zu D169 sind nicht benannt, weil kein Lauf stattfand. Jeder von ihnen bleibt offen.
+
+### Vorher
+
+```
+offen
+```
+
+### Nachher
+
+```
+offen
+```
+
+Die Shell lief nicht für `PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider tests` und damit auch nicht für `python3 -B -m pytest -p no:cacheprovider tests/test_m3_m4_review_skeleton.py` und `python3 -B -m pytest -p no:cacheprovider tests/test_m3_m4_review_pruefzeilen.py`, deshalb steht in beiden Blöcken nur offen.
+
+Ausgabe von `git status --porcelain` vor der Bearbeitung: leer. Die Warnungen zu der nicht lesbaren globalen Git Ignore Datei habe ich weggelassen, weil sie den Heimverzeichnis Pfad enthalten.
+
+Ausgabe von `git status --porcelain` nach der Bearbeitung:
+
+```
+ M MARKETING/drafts/M3_M4_REVIEW.md
+```
+
+Ausgabe von `git diff --stat` nach der Bearbeitung:
+
+```
+ MARKETING/drafts/M3_M4_REVIEW.md | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+```
+
 ## Offene Punkte
 
 Der pytest Lauf und der c2 Check sind geparkt, bis der Besitzer python3 und pytest erlaubt.

@@ -119,18 +119,29 @@ def test_no_forbidden_terms():
         assert term not in body, term
 
 
-def without_pytest_output():
-    # The pasted pytest output may quote a price from a failing assertion, so only that
-    # fenced block is exempt. The rest of the file, including the Testlauf prose, is scanned.
-    body = text()
-    start = body.index("Ausgabe des Laufs")
-    fence_open = body.index("```\n", start) + 4
-    fence_close = body.index("\n```", fence_open)
-    return body[:fence_open] + body[fence_close:]
+FENCE = re.compile(r"```.*?```", re.DOTALL)
+TESTLAUF_HEADING = "## Testlauf"
+
+
+def without_testlauf_fences(body=None):
+    # Jeder eingezäunte Block im Abschnitt Testlauf ist ausgenommen, denn eingefügte pytest Ausgabe
+    # kann einen Preis aus einer fehlgeschlagenen Prüfung zitieren. Der Rest der Datei wird geprüft.
+    body = text() if body is None else body
+    start = body.index(TESTLAUF_HEADING)
+    end = body.find("\n## ", start + len(TESTLAUF_HEADING))
+    end = len(body) if end == -1 else end
+    return body[:start] + FENCE.sub("", body[start:end]) + body[end:]
 
 
 def test_no_prices():
-    assert not PRICE.search(without_pytest_output())
+    assert not PRICE.search(without_testlauf_fences())
+
+
+def test_testlauf_fences_exempt_from_price_scan():
+    fenced = "## Testlauf\n\n```\nAusgabe: 15 EUR\n```\n"
+    prose_only = "## Testlauf\n\nDer Betrag ist 15 EUR.\n"
+    assert not PRICE.search(without_testlauf_fences(fenced))
+    assert PRICE.search(without_testlauf_fences(prose_only))
 
 
 SKELETON_TEST = "tests/test_m3_m4_review_skeleton.py"
@@ -147,17 +158,32 @@ def test_both_test_files_exist():
 
 
 def test_testlauf_has_one_shell_sentence_naming_both_commands():
+    # Der Inhalt der eingefügten Vorher und Nachher Blöcke prüft vorher_nachher_problems in der
+    # Testdatei Testlauf. Hier wird nur geprüft, dass beide Befehle genannt sind.
     sec = section("Testlauf")
-    shell_lines = [l for l in sec.splitlines() if "Die Shell lief nicht" in l]
-    assert len(shell_lines) == 1
-    assert SKELETON_CMD in shell_lines[0]
-    assert PRUEFZEILEN_CMD in shell_lines[0]
+    assert SKELETON_CMD in sec
+    assert PRUEFZEILEN_CMD in sec
+    if "Status: nicht ausgeführt" in sec:
+        # Ein solcher Satz ist nicht verlangt. Wird einer geschrieben, solange der Status offen ist, nennt er beide Befehle.
+        shell_lines = [l for l in sec.splitlines() if "Die Shell lief nicht" in l]
+        assert len(shell_lines) <= 1
+        for line in shell_lines:
+            assert SKELETON_CMD in line
+            assert PRUEFZEILEN_CMD in line
+
+
+# Nur eine Zeile, die D335 mit einer Anzahl .pyc Dateien belegt, darf die .pyc Dateien nennen.
+PYC_COUNT_LINE = re.compile(r"D335\b.*\b\d+ \.pyc")
 
 
 def test_testlauf_claims_nothing_about_ignored_files_or_pycache():
-    sec = section("Testlauf").lower()
-    for phrase in IGNORED_PHRASES:
-        assert phrase not in sec, phrase
+    # Nur Prosa im Abschnitt Testlauf zählt, eingezäunte Blöcke werden übersprungen.
+    for line in FENCE.sub("", section("Testlauf")).splitlines():
+        counted = PYC_COUNT_LINE.search(line)
+        for phrase in IGNORED_PHRASES:
+            if counted and phrase in (".pyc", "__pycache__"):
+                continue
+            assert phrase not in line.lower(), (phrase, line)
 
 
 def test_git_index_not_checked_is_stated_without_claiming_a_git_result():

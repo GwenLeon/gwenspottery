@@ -1,15 +1,13 @@
 {
-  "week_start": "2026-12-14",
+  "week": "2026-12-14",
   "status": "entwurf",
   "owner_approved": false,
   "hinweis": "Entwurf zur Freigabe von Gwen. Nichts davon ist veröffentlicht oder geplant. Quelle: MARKETING/drafts/woche_2026_12_14.md",
   "posts": [
     {
-      "id": "feed_reel_montag",
-      "kind": "feed",
-      "date": "2026-12-14",
-      "time": "18:30+01:00",
-      "format": "Reel",
+      "id": "reelmontag",
+      "at": "2026-12-14T18:30:00+01:00",
+      "kind": "reel",
       "caption": "Aus einem Klumpen Ton wird dein Frühstücksteller. Ich zeige dir in diesem Reel, wie das in meiner Werkstatt aussieht, von der Scheibe bis zur Glasur. Handgetöpfert in Hamburg, jedes Stück ein Unikat. Schreib mir, was bei dir morgens auf dem Teller liegt.",
       "hashtags": [
         "#handgemachtekeramik",
@@ -20,7 +18,7 @@
         "#slowliving"
       ],
       "alt_text": "Standbild des Reels: ein Frühstücksteller in Schilfgrün auf hellem Holz, Tageslicht vom Fenster.",
-      "images": [
+      "media": [
         "Bilder/social/montag_14_12_reel.jpg"
       ],
       "needs_from_gwen": [
@@ -30,11 +28,9 @@
       ]
     },
     {
-      "id": "story_werkbank_dienstag",
+      "id": "storydienstag",
+      "at": "2026-12-15T12:30:00+01:00",
       "kind": "story",
-      "date": "2026-12-15",
-      "time": "12:30+01:00",
-      "format": "Story",
       "overlay": {
         "text": "Adventsfenster Nummer drei",
         "markierung": "Vorschlag"
@@ -48,7 +44,7 @@
         "#handgetöpfert"
       ],
       "alt_text": "Werkbank in der Werkstatt mit Ton und einem gezeichneten Fensterrahmen, Tageslicht.",
-      "images": [
+      "media": [
         "Bilder/social/dienstag_15_12_story.jpg"
       ],
       "needs_from_gwen": [
@@ -58,11 +54,9 @@
       ]
     },
     {
-      "id": "feed_becher_mittwoch",
-      "kind": "feed",
-      "date": "2026-12-16",
-      "time": "18:30+01:00",
-      "format": "Einzelbild",
+      "id": "bechermittwoch",
+      "at": "2026-12-16T18:30:00+01:00",
+      "kind": "image",
       "markierung": "Vorschlag",
       "caption": "Ein Becher ist ein Geschenk, das jeden Morgen wieder auftaucht. Beim ersten Kaffee, beim Tee am Abend, ganz still und jeden Tag. Jeder Becher ist ein Unikat, kein Becher gleicht dem anderen. Der kleine kostet 15 EUR, der große 20 EUR. Ich liefere beide persönlich in Hamburg. Bis [DATUM] nehme ich noch Anfragen für Weihnachtsgeschenke an. Schreib mir, für wen der Becher sein soll, dann sage ich dir, welche Größe passt.",
       "hashtags": [
@@ -74,7 +68,7 @@
         "#slowliving"
       ],
       "alt_text": "Zwei Becher in Schilfgrün auf hellem Leinen, der kleine vorn, der große dahinter, weiße Wand im Hintergrund.",
-      "images": [
+      "media": [
         "Bilder/keramik-becher-schilfgruen.jpeg"
       ],
       "needs_from_gwen": [
@@ -83,11 +77,9 @@
       ]
     },
     {
-      "id": "feed_karussell_samstag",
-      "kind": "feed",
-      "date": "2026-12-19",
-      "time": "18:30+01:00",
-      "format": "Karussell",
+      "id": "karussellsamstag",
+      "at": "2026-12-19T18:30:00+01:00",
+      "kind": "carousel",
       "markierung": "Vorschlag",
       "caption": "Das Set für vier auf dem Familientisch, Hände von mehreren Generationen und eine handgeschriebene Karte daneben. So sieht bei mir ein Tisch aus, an dem Geschichten entstehen. Das Set mit 16 Teilen kostet 350 EUR. Ich liefere es persönlich in Hamburg. Schreib mir, wer bei dir am Weihnachtstisch sitzt.",
       "hashtags": [
@@ -99,7 +91,7 @@
         "#geschirrhandgemacht"
       ],
       "alt_text": "Ein Familientisch mit Tellern in Schilfgrün, Hände greifen nach dem Brot, daneben eine handgeschriebene Karte.",
-      "images": [
+      "media": [
         "Bilder/social/samstag_19_12_karussell_1.jpg",
         "Bilder/social/samstag_19_12_karussell_2.jpg",
         "Bilder/social/samstag_19_12_karussell_3.jpg"

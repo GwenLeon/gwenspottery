@@ -84,6 +84,18 @@ def test_lauf_nach_d335_output_block_holds_only_offen():
     assert re.search(r"Ausgabe:\s*```[^\n]*\n\s*offen\s*\n```", subsection())
 
 
+def test_lauf_nach_d335_note_follows_output_block():
+    body = subsection()
+    output = re.search(r"Ausgabe:\s*```[^\n]*\n.*?```", body, re.DOTALL)
+    assert output, "Ausgabe block missing"
+    after = [l.strip() for l in body[output.end():].splitlines() if l.strip()]
+    note = after[0]
+    assert note.startswith("Der Lauf am 8. Dezember 2026"), note
+    assert note.endswith("offen."), note
+    assert "-" not in note, note
+    assert not re.search(r"\d+\s*(?:bestanden|gesammelt|fehlgeschlagen)", note), note
+
+
 def test_git_status_block_is_the_recorded_output_under_its_label():
     assert re.search(r"git status vor dem Lauf:\s*```[^\n]*\nOn branch .*?```", subsection(), re.DOTALL)
 

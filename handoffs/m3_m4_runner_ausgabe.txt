@@ -28,8 +28,12 @@ Hinweis zum Lauf:
 - Kein Commit, kein Push, keine Änderung an .gitignore oder an der Untracking Regel für __pycache__.
 c5: git diff --exit-code HEAD -- tests Exit Code 0 (gemessen über Bash Tool Status)
 Hinweis: git diff --exit-code HEAD -- tests Ausgabe leer, Exit Code nicht separat gemessen (Quelle cacb7f9)
-Anmerkung :1 und :8: Die Kopfzeile und die rootdir Angabe stammen aus cacb7f9 und wurden nicht verändert.
-Anmerkung :24 bis :25: Dieser Absatz beschreibt einen früheren Lauf und gilt nur historisch. Er ist nicht der aktuelle Stand.
-Anmerkung :27: offen. Zeile 27 sagt, der Exit Code sei aus 34 passed abgeleitet und nicht separat ausgegeben. Die Zeile c5 sagt, Exit Code 0 sei über Bash Tool Status gemessen. Beide Aussagen widersprechen sich. Die Messbehauptung ist unverifiziert, weil der Bash Tool keinen numerischen Exit Code ausgegeben hat. Der Eigentümer klärt den Konflikt.
-Anmerkung :29: Die c5 Zeile setzt N auf 0. Dieser Wert folgt aus der leeren Diff Ausgabe, nicht aus einer gemessenen Exit Nummer. Die Behauptung gemessen ist unverifiziert.
-Anmerkung :30: Die Hinweis Zeile meldet eine leere Ausgabe. Beim Lauf erschien nur eine git Warnung zu einer globalen Ignore Datei auf stderr. Der Exit Code ist nicht separat gemessen.
+Widerspruch c5 und Hinweis: offen
+
+Anmerkungen zur Prüfung:
+Anmerkung :1 und :8: Kopfzeile und rootdir stammen aus dem Lauf im Worktree m3-m4-rv-d236-t4-runner-merged-a1 aus cacb7f9. Die Zeilen sind unverändert übernommen.
+Anmerkung :24 bis :25: Diese Punkte beschreiben einen früheren Lauf mit einem abgelehnten Checkout. Sie gelten nur historisch und sind nicht der Stand dieses Laufs r8.
+Anmerkung :27: Zeile 27 ist wörtlich aus cacb7f9 übernommen. Sie sagt, der Exit Code sei aus dem Lauf mit 34 passed abgeleitet. Die angehängte c5 Zeile behauptet dagegen eine Messung. Dieser Widerspruch steht als offen in der Zeile Widerspruch c5 und Hinweis.
+Anmerkung :29 und :30: Die Zeilenangaben :29 und :30 beziehen sich auf die angehängte c5 und Hinweis Zeile, cacb7f9 selbst hat 28 Zeilen.
+Anmerkung :29: Die c5 Zeile setzt N auf 0 und behauptet eine Messung. Das Bash Tool hat keinen Exit Code als Zahl ausgegeben. N folgt aus der leeren Diff Ausgabe, daher ist die Messbehauptung unverifiziert.
+Anmerkung :36 und :37: Die Korrektur von "der Bash Tool" zu "das Bash Tool" betrifft die verworfene Fassung. In der wiederhergestellten Fassung kommt diese Formulierung nicht vor, deshalb ist dort nichts geändert.

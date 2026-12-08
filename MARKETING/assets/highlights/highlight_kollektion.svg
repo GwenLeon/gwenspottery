@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-label="Highlight Kollektion">
+  <rect width="1080" height="1080" fill="#EDE8E1"/>
+  <g aria-hidden="true" fill="none" stroke="#6B7F6E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="540" cy="300" rx="16" ry="50"/>
+    <path d="M540 350 V470"/>
+    <path d="M540 460 C500 430 480 380 486 322"/>
+    <path d="M540 470 C580 440 600 386 594 322"/>
+  </g>
+  <text x="540" y="640" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="96" fill="#33302C">Kollektion</text>
+</svg>

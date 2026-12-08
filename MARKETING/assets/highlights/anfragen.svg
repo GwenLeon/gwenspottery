@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-labelledby="anfragen-title anfragen-desc">
+  <title id="anfragen-title">Anfragen</title>
+  <desc id="anfragen-desc">Ein Briefumschlag als Symbol für Anfragen</desc>
+  <rect width="1080" height="1080" fill="#EDE8E1"/>
+  <g aria-hidden="true" fill="none" stroke="#65605A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="420" y="300" width="240" height="170" rx="8"/>
+    <path d="M420 308 L540 392 L660 308"/>
+  </g>
+  <text x="540" y="650" text-anchor="middle" font-family="Georgia, serif" font-size="96" fill="#33302C">Anfragen</text>
+</svg>

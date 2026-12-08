@@ -192,3 +192,11 @@ Dieser Plan führt dich durch sieben Aufnahmen. Du brauchst zwei Sitzungen: Sitz
 1. Alle Clips und Fotos einmal durchsehen.
 2. Noch einmal auf Namen, Post, Hausnummer und Umgebung achten.
 3. Die Bilder gehen erst raus, wenn du sie freigegeben hast.
+
+## Nachtrag 14.12.
+
+Diese drei Aufnahmen fehlen noch für die Woche vom 14. bis 20. Dezember. Alles bleibt ein Entwurf, bis du freigibst. Keine Namen und keine Ortsangaben im Bild.
+
+1. Montag, 14.12., Reel: Clip mit Untertiteln, rund 15 Sekunden hochkant. Ton auf der Scheibe, Glasur aus dem Eimer, zum Schluss der fertige Frühstücksteller im Licht vom Fenster. Dazu zwei Sätze von dir.
+2. Dienstag, 15.12., Story: Werkbank im Tageslicht, mit einem gezeichneten Fensterrahmen als Umrandung. Ein kurzer Clip geht auch.
+3. Samstag, 19.12., Karussell: drei Bilder. Das Set für vier auf dem Familientisch, Hände von mehreren Generationen, eine handgeschriebene Karte daneben. Nur Hände, keine Gesichter. Einmal von oben, einmal von der Seite, Tageslicht.

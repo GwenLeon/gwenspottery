@@ -1,0 +1,136 @@
+{
+  "week_start": "2026-12-14",
+  "status": "entwurf",
+  "owner_approved": false,
+  "hinweis": "Entwurf zur Freigabe von Gwen. Nichts davon ist veröffentlicht oder geplant. Quelle: MARKETING/drafts/woche_2026_12_14.md",
+  "posts": [
+    {
+      "id": "feed_reel_montag",
+      "kind": "feed",
+      "date": "2026-12-14",
+      "time": "18:30+01:00",
+      "format": "Reel",
+      "caption": "Aus einem Klumpen Ton wird dein Frühstücksteller. Ich zeige dir in diesem Reel, wie das in meiner Werkstatt aussieht, von der Scheibe bis zur Glasur. Handgetöpfert in Hamburg, jedes Stück ein Unikat. Schreib mir, was bei dir morgens auf dem Teller liegt.",
+      "hashtags": [
+        "#handgemachtekeramik",
+        "#keramikhamburg",
+        "#töpfereihamburg",
+        "#steinzeug",
+        "#geschirrhandgemacht",
+        "#slowliving"
+      ],
+      "alt_text": "Standbild des Reels: ein Frühstücksteller in Schilfgrün auf hellem Holz, Tageslicht vom Fenster.",
+      "images": [
+        "Foto folgt von Gwen"
+      ],
+      "needs_from_gwen": [
+        "Reel drehen, rund 15 Sekunden hochkant, Shot steht im Nachtrag 14.12. unter Montag, 14.12.",
+        "Freigabe der Bildunterschrift"
+      ]
+    },
+    {
+      "id": "story_werkbank_dienstag",
+      "kind": "story",
+      "date": "2026-12-15",
+      "time": "12:30+01:00",
+      "format": "Story",
+      "overlay": {
+        "text": "Adventsfenster Nummer drei",
+        "markierung": "Vorschlag"
+      },
+      "caption": "Adventsfenster Nummer drei. Heute steht die Werkbank im Bild, der Ton wartet auf die Glasur. Schreib mir, was bei dir im Advent auf den Tisch kommt.",
+      "hashtags": [
+        "#handgemachtekeramik",
+        "#keramikhamburg",
+        "#adventszeit",
+        "#steinzeug",
+        "#handgetöpfert"
+      ],
+      "alt_text": "Werkbank in der Werkstatt mit Ton und einem gezeichneten Fensterrahmen, Tageslicht.",
+      "images": [
+        "Foto folgt von Gwen"
+      ],
+      "needs_from_gwen": [
+        "Foto der Werkbank bei Tageslicht, Shot steht im Nachtrag 14.12. unter Dienstag, 15.12.",
+        "Overlay Vorschlag freigeben"
+      ]
+    },
+    {
+      "id": "feed_becher_mittwoch",
+      "kind": "feed",
+      "date": "2026-12-16",
+      "time": "18:30+01:00",
+      "format": "Einzelbild",
+      "markierung": "Vorschlag",
+      "caption": "Ein Becher ist ein Geschenk, das jeden Morgen wieder auftaucht. Beim ersten Kaffee, beim Tee am Abend, ganz still und jeden Tag. Jeder Becher ist ein Unikat, kein Becher gleicht dem anderen. Der kleine kostet 15 EUR, der große 20 EUR. Ich liefere beide persönlich in Hamburg. Bis [DATUM] nehme ich noch Anfragen für Weihnachtsgeschenke an. Schreib mir, für wen der Becher sein soll, dann sage ich dir, welche Größe passt.",
+      "hashtags": [
+        "#handgemachtekeramik",
+        "#keramikhamburg",
+        "#handgetöpfert",
+        "#steinzeug",
+        "#geschirrhandgemacht",
+        "#slowliving"
+      ],
+      "alt_text": "Zwei Becher in Schilfgrün auf hellem Leinen, der kleine vorn, der große dahinter, weiße Wand im Hintergrund.",
+      "images": [
+        "Bilder/keramik-becher-schilfgruen.jpeg"
+      ],
+      "needs_from_gwen": [
+        "Letzten Anfragetermin [DATUM] festlegen, der Text bleibt bis dahin offen",
+        "Vorschlagstext für Mittwoch, 16.12. freigeben"
+      ]
+    },
+    {
+      "id": "story_glasur_donnerstag",
+      "kind": "story",
+      "date": "2026-12-17",
+      "time": "12:30+01:00",
+      "format": "Story",
+      "overlay": {
+        "text": "Glasur aus der Nähe",
+        "markierung": "Vorschlag"
+      },
+      "caption": "Glasur aus der Nähe. Schilfgrün, mit dem Licht vom Fenster. Schreib mir, welche Schale bei dir auf den Tisch kommt.",
+      "hashtags": [
+        "#handgemachtekeramik",
+        "#keramikhamburg",
+        "#steinzeug",
+        "#handgetöpfert",
+        "#nordseeliebe"
+      ],
+      "alt_text": "Zwei Schalen in Schilfgrün ineinander auf hellem Leinen, weiße Wand im Hintergrund.",
+      "images": [
+        "Bilder/keramik-schalen-schilfgruen-leinen.jpeg"
+      ],
+      "needs_from_gwen": [
+        "Overlay Vorschlag freigeben"
+      ]
+    },
+    {
+      "id": "feed_karussell_samstag",
+      "kind": "feed",
+      "date": "2026-12-19",
+      "time": "18:30+01:00",
+      "format": "Karussell",
+      "markierung": "Vorschlag",
+      "caption": "Das Set für vier auf dem Familientisch, Hände von mehreren Generationen und eine handgeschriebene Karte daneben. So sieht bei mir ein Tisch aus, an dem Geschichten entstehen. Das Set mit 16 Teilen kostet 350 EUR. Ich liefere es persönlich in Hamburg. Schreib mir, wer bei dir am Weihnachtstisch sitzt.",
+      "hashtags": [
+        "#handgemachtekeramik",
+        "#keramikhamburg",
+        "#handgetöpfert",
+        "#steinzeug",
+        "#nordseeliebe",
+        "#geschirrhandgemacht"
+      ],
+      "alt_text": "Ein Familientisch mit Tellern in Schilfgrün, Hände greifen nach dem Brot, daneben eine handgeschriebene Karte.",
+      "images": [
+        "Foto folgt von Gwen"
+      ],
+      "needs_from_gwen": [
+        "Drei Bilder für das Karussell fotografieren, Shots stehen im Nachtrag 14.12. unter Samstag, 19.12.",
+        "Datum 19.12. bestätigen, der Entwurf folgt dem Wochenplan",
+        "Vorschlagstext für Samstag, 19.12. freigeben"
+      ]
+    }
+  ]
+}

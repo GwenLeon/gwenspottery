@@ -114,7 +114,7 @@ nicht ausgeführt
 
 Übergabe: Der Lauf steht aus. Danach führt Teammitglied T2 den Befehl oben aus und trägt die Ausgabe in diesen Abschnitt ein. Zum Test der m4 Datei siehe Offene Punkte.
 
-### Lauf nach D-335
+### Lauf nach D335
 
 ```
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider tests
@@ -130,7 +130,7 @@ Der Lauf am 8. Dezember 2026 ist nicht erfolgt. Pytest von der Shell nicht freig
 
 offen
 
-Übergabe: Erledigt sind die Befehlszeile, die git status Ausgabe und der Befund zu den .pyc Dateien. Offen ist der pytest Lauf, sobald die Shell ihn freigibt.
+Übergabe: Erledigt sind die Befehlszeile und die git status Ausgabe. Der Befund zu D335 steht unten als offen. Offen ist der pytest Lauf, sobald die Shell ihn freigibt.
 
 git status vor dem Lauf:
 
@@ -141,13 +141,13 @@ nothing to commit, working tree clean
 
 Ausschnitt der Ausgabe. Die Warnungen zu einer nicht lesbaren globalen Git Ignore Datei habe ich weggelassen, weil sie den Heimverzeichnis Pfad des Rechners enthalten. Die Ausgabe wurde vor der Bearbeitung der Datei erfasst.
 
-Befund zu D-335: git status zeigt vor dem Lauf 0 .pyc Dateien. Ich fasse keine .pyc Datei an und lasse alle .pyc Dateien nach D-335 unberührt.
+Befund zu D335: offen
 
-D-165 Handprüfung: offen
+D165 Handprüfung: offen
 
-D-166 Handprüfung: offen
+D166 Handprüfung: offen
 
-D-169: offen
+D169: offen
 
 ## Offene Punkte
 

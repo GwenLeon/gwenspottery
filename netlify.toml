@@ -28,3 +28,59 @@
   from = "/impressum"
   to = "/impressum.html"
   status = 200
+
+# Working files of the AI factory and internal notes stay in the repository but are never served
+# on gwenspottery.de: drafts, tests, scripts, handoffs and planning documents.
+[[redirects]]
+  from = "/MARKETING/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tests/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/handoffs/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/CLAUDE.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/_PROJEKT_KONTEXT.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/SESSION_UEBERGABE_2026-03-29.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/branding-plan.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/seo-research.md"
+  to = "/404.html"
+  status = 404
+  force = true

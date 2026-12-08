@@ -15,7 +15,7 @@ Die Quellen sind überwiegend Blogs von Anbietern, harte Verkaufszahlen für Tö
 | 3 | Pinterest | 0 € | Wohn und Tischdeko Ideen werden dort geplant, Pins leben Monate bis Jahre und verlinken direkt auf die Website. Gut für Traffic ohne laufende Arbeit. |
 | 4 | Lokale Märkte und Kunsthandwerkermärkte in Hamburg | Standgebühr | Bei 350 € Preis kaufen viele Menschen erst nach Anfassen. Auch Quelle für Instagram Follower. |
 | 5 | Bezahlte Instagram Anzeige | 10 € | Nur als Verstärker für einen Beitrag, der organisch schon gut läuft. |
-| Später | Etsy | Gebühren | Größter Marktplatz für Keramik, aber starke Preiskonkurrenz. Erst sinnvoll, wenn Versand geklärt ist. |
+| Entfällt | Etsy | Gebühren | Kein Versand außerhalb Hamburgs, daher aktuell nicht sinnvoll. |
 
 Was bei 10 € realistisch ist: Je nach Quelle liegt der Klickpreis zwischen etwa 0,40 € und über 3 $. Das ergibt grob 1.400 Einblendungen und 3 bis 25 Klicks. Das reicht für einen Test und für ein paar neue Follower, nicht für einen Verkauf eines 350 € Sets. Der Hauptgewinn liegt in den kostenlosen Kanälen.
 
@@ -76,9 +76,11 @@ gwenspottery.de
 
 Alternative: Die 10 € in einen Stand auf einem Hamburger Markt oder in Pinterest Anzeigen stecken. Meine Empfehlung bleibt der Instagram Test, weil er am schnellsten Daten liefert.
 
+Fertige Texte für Google Profil, Instagram und Anzeige: siehe TEXTE_GOOGLE_INSTAGRAM.md. Das Google Business Profil ist verifiziert, das Servicegebiet sollte auf Hamburg geändert werden.
+
 ## 6. Offene Fragen an Gwen
 
-1. Versendest du auch außerhalb von Hamburg? Das entscheidet über Reichweite der Anzeigen und über Etsy.
+1. ~~Versand außerhalb Hamburgs~~ Geklärt: nur persönliche Lieferung in Hamburg.
 2. Gibt es Videos oder bessere Fotos als die vorhandenen? Tischszenen mit Essen verkaufen deutlich besser als Stapelbilder.
 3. Soll ich Texte für das Profil, die Reels und die FAQ schreiben?
 4. Darf ich die Änderungen an der Website auf GitHub veröffentlichen? Dadurch geht die Seite sofort live.

@@ -1,4 +1,4 @@
-Runner Ausgabe m3-m4-rv-d236-t4-runner-r5
+Runner Ausgabe aus cacb7f9, unverändert wiederhergestellt durch die Aufgabe runner final, in dieser Aufgabe lief kein pytest
 
 Befehl (Schritt 2, Ausgabe unverändert):
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider tests -k m3_m4_review
@@ -20,13 +20,14 @@ tests/test_m3_m4_review_verifikation.py .......                          [100%]
 exit code: 0
 failing tests: keine
 
-Quelle: git show cacb7f9:handoffs/m3_m4_runner_ausgabe.txt, START_HEAD 9668dc776db739f07ef53729e29dd16b2b301de2
+Quelle: git show cacb7f9:handoffs/m3_m4_runner_ausgabe.txt, START_HEAD d060e5e9c537d8ed6f7a787c1f96f9f729db62a0, das rootdir in Zeile 8 ist der Worktree von runner-merged-a1, dort lief der ursprüngliche pytest Lauf
 
+Historisch, aus dem Lauf in cacb7f9, nicht in diesem Lauf geprüft:
 Hinweis zum Lauf:
 - Schritt 1 (git checkout -- tests/__pycache__/test_weekly_report.cpython-313-pytest-9.1.1.pyc) wurde vom Berechtigungssystem abgelehnt ("requires approval", keine Freigabe in dieser Sitzung). Nicht wiederholt.
 - Schritt 3 (git checkout -- für geänderte tracked .pyc unter tests) wurde nicht ausgeführt, weil Schritt 1 abgelehnt wurde und die Shell laut Auftrag nicht erneut versucht werden soll.
 - Stand danach: "git status --short -- tests" und "git diff --stat HEAD -- tests" zeigen keine Änderungen unter tests. Schritt 4 (git diff --exit-code HEAD -- tests) wurde nicht separat als Exit Code gemessen, ist aber durch die leere Diff Ausgabe belegt.
 - Exit Code 0 ist aus dem Lauf mit "34 passed" und ohne Fehler abgeleitet. Der Shell Wrapper hat den Exit Code nicht separat ausgegeben.
 - Kein Commit, kein Push, keine Änderung an .gitignore oder an der Untracking Regel für __pycache__.
-c5: git diff --exit-code HEAD -- tests Exit Code 0 (gemessen über Bash Tool Status)
+c5: git diff --exit-code HEAD -- tests Exit Code offen (nicht gemessen)
 Hinweis: git diff --exit-code HEAD -- tests Ausgabe leer, Exit Code nicht separat gemessen (Quelle cacb7f9)

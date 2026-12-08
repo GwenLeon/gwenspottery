@@ -1,0 +1,16 @@
+# gwenspottery.de is published by GitHub Pages from this branch. The AI factory keeps its drafts,
+# tests and notes in this repository; they stay in git but are never served on the website.
+exclude:
+  - MARKETING
+  - tests
+  - scripts
+  - handoffs
+  - netlify.toml
+  - CLAUDE.md
+  - AGENTS.md
+  - SESSION_UEBERGABE_2026-03-29.md
+  - branding-plan.md
+  - seo-research.md
+  - "*.py"
+  - "*.pyc"
+  - __pycache__

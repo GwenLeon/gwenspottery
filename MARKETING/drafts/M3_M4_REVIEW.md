@@ -126,16 +126,20 @@ Ausgabe:
 offen
 ```
 
-Der Lauf am 8. Dezember 2026 ist einmal ausgeführt worden, die Ausgabe ist gekürzt, daher offen.
+Der Lauf am 8. Dezember 2026 ist nicht erfolgt. Pytest von der Shell nicht freigegeben, Lauf offen.
+
+offen
+
+Übergabe: Erledigt sind die Befehlszeile, die git status Ausgabe und der Befund zu den .pyc Dateien. Offen ist der pytest Lauf, sobald die Shell ihn freigibt.
 
 git status vor dem Lauf:
 
 ```
-On branch factory/m3-m4-rv-c5a-r2-testlauf-d335-edit-a2
+On branch factory/m3-m4-rv-split-c4-runner-testlauf-d335-a4
 nothing to commit, working tree clean
 ```
 
-Die Warnungen zu einer nicht lesbaren globalen Git Ignore Datei habe ich weggelassen, weil sie den Heimverzeichnis Pfad des Rechners enthalten.
+Ausschnitt der Ausgabe. Die Warnungen zu einer nicht lesbaren globalen Git Ignore Datei habe ich weggelassen, weil sie den Heimverzeichnis Pfad des Rechners enthalten. Die Ausgabe wurde vor der Bearbeitung der Datei erfasst.
 
 Befund zu D-335: git status zeigt vor dem Lauf 0 .pyc Dateien. Ich fasse keine .pyc Datei an und lasse alle .pyc Dateien nach D-335 unberührt.
 

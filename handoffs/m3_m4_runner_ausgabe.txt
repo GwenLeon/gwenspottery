@@ -34,3 +34,4 @@ Stand dieser Aufgabe:
 c5: git diff --exit-code HEAD -- tests Exit Code 0 (gemessen über Bash Tool Status)
 Hinweis: git diff --exit-code HEAD -- tests Ausgabe leer, Exit Code nicht separat gemessen (Quelle cacb7f9)
 Wiederherstellung aus cacb7f9 offen
+Prüfung nach Bearbeitung: HEAD 77f708154f486aec899c53cce62f6913038cbb51, git diff tests Exit Code offen (nur Warnung zur globalen Git Ignore Datei, Exit Code nicht ausgegeben), pytest offen (Shell abgelehnt, D-343)

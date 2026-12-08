@@ -58,7 +58,7 @@ def test_each_shot_has_brand_props_and_phone_tip():
 def test_privacy_section_is_present():
     body = text()
     assert "## Datenschutz zuerst" in body
-    assert "Hausnummer" in body
+    assert "Zuhause" in body
 
 
 def test_no_internal_qa_section():

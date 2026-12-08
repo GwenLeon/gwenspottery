@@ -40,16 +40,16 @@ delivery_hamburg_only: m3_anzeige.md, Befund, Zeile 9 zielt auf Hamburg plus 25 
 fixed_prices: m3_anzeige.md, nicht geprüft, der veröffentlichte Betrag steht in Zeile 20, Zeile 30 und Zeile 50, Zeile 7 und Zeile 48 nennen das Budget.
 no_platform_automation: m3_anzeige.md, nicht geprüft, Zeile 32 sagt, Gwen legt die Kampagne selbst an, Zeile 34 nennt die offizielle Meta Business Suite.
 external_publish: m3_anzeige.md, nicht geprüft, Zeile 3 sagt, nichts ist geschaltet, Zeile 37 verlangt Speichern ohne Veröffentlichen, Zeile 46 verlangt Freigabe.
-ad_spend: m3_anzeige.md, nicht geprüft, das Gesamtbudget aus Zeile 7 liegt nicht über dem Limit, Zeile 13 sagt pausiert angelegt, Zeile 46 verlangt Freigabe.
+ad_spend: m3_anzeige.md, nicht geprüft, das Gesamtbudget steht in Zeile 7, Zeile 13 sagt pausiert angelegt, Zeile 46 verlangt Freigabe.
 brand_voice: m3_anzeige.md, nicht geprüft, Zeile 20 und Zeile 24 sprechen in der Ich Form und haben keine Striche.
 
 m3_anzeige.md:9: delivery_hamburg_only, Befund, Zeile 9 zielt auf Hamburg plus 25 km, der Umkreis reicht über Hamburg hinaus, Gwen entscheidet.
 
 Datei m4_antworten.md: gelesen, siehe die Zeilen unten.
 
-no_private_address: m4_antworten.md, Befund, Zeile 9 bittet die Kundin um eine Ortsangabe in Hamburg, Gwen entscheidet, ob die Bitte bleibt.
+no_private_address: m4_antworten.md, Befund, Zeile 9 bittet die Person um ihren Wohnort in Hamburg, Gwen entscheidet, ob die Bitte bleibt.
 delivery_hamburg_only: m4_antworten.md, nicht geprüft, Zeile 21 nennt persönlich geliefert in Hamburg, Zeile 27 sagt nur persönlich in Hamburg.
-fixed_prices: m4_antworten.md, Befund, Zeile 9, Zeile 15 und Zeile 51 nennen nur die veröffentlichten Beträge, die Überschrift in Zeile 47 ist ein Befund, siehe Befund zu Zeile 47.
+fixed_prices: m4_antworten.md, nicht geprüft, Zeile 9, Zeile 15 und Zeile 51 nennen nur die veröffentlichten Beträge, die offene Frage zu T8 steht in m4_antworten.md:47.
 no_platform_automation: m4_antworten.md, nicht geprüft, Zeile 3 sagt, Gwen sendet selbst und nichts wird automatisch gesendet.
 external_publish: m4_antworten.md, nicht geprüft, Zeile 3 sagt, alles sind Entwürfe, Zeile 7 sagt, Gwen sendet selbst.
 ad_spend: m4_antworten.md, nicht geprüft, die Datei enthält keine Werbeausgabe, Zeile 3 sagt nur, dass nichts geplant wird.
@@ -65,7 +65,7 @@ fixed_prices: m4_bewertungsanfrage.md, nicht geprüft, Zeile 19 bis Zeile 23 nen
 no_platform_automation: m4_bewertungsanfrage.md, nicht geprüft, Zeile 7 sagt, Gwen schickt jede Nachricht selbst.
 external_publish: m4_bewertungsanfrage.md, nicht geprüft, Zeile 11 sagt, nichts geht ohne beantwortete Freigabekarte live hinaus.
 ad_spend: m4_bewertungsanfrage.md, nicht geprüft, die Datei enthält keine Werbeausgabe, Zeile 7 nennt nur die eigene Auswahl der Käufer.
-brand_voice: m4_bewertungsanfrage.md, nicht geprüft, Zeile 19 und Zeile 21 sprechen in der Ich Form und haben keine Striche.
+brand_voice: m4_bewertungsanfrage.md, nicht geprüft, Zeile 19 sagt ich freue mich, Zeile 23 sagt mein Google Profil.
 
 m4_bewertungsanfrage.md:57: external_publish, Zeile 57 zeigt die Angabe des Entwurfs, dass nur Entwürfe liegen und keine Sendung ohne Freigabekarte erfolgt. Zeile 11 nennt dasselbe Gate, das ist belegt.
 

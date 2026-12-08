@@ -98,7 +98,7 @@ Nr | Regel ID | Datei und Zeile | Befehl | Status
 
 Status: nicht ausgeführt
 
-Die Shell lief nicht, weil python3, pytest und das Schreiben nach /tmp abgelehnt wurden, deshalb sind der Skeleton Test und der Prüfzeilen Test nicht ausgeführt, ihre Ausgabe steht aus, und die Befehle lauten `python3 -B -m pytest -p no:cacheprovider tests/test_m3_m4_review_skeleton.py` und `python3 -B -m pytest -p no:cacheprovider tests/test_m3_m4_review_pruefzeilen.py`.
+Der Skeleton Test und der Prüfzeilen Test sind in diesem Abschnitt nicht ausgeführt, ihre Ausgabe steht aus. Die Befehle lauten `python3 -B -m pytest -p no:cacheprovider tests/test_m3_m4_review_skeleton.py` und `python3 -B -m pytest -p no:cacheprovider tests/test_m3_m4_review_pruefzeilen.py`.
 
 Befehl für den späteren Lauf:
 
@@ -112,7 +112,36 @@ Ausgabe des Laufs:
 nicht ausgeführt
 ```
 
-Übergabe: Der Lauf ist geparkt, bis der Besitzer python3 und pytest erlaubt. Danach führt Teammitglied T2 den Befehl oben aus und trägt die Ausgabe in diesen Abschnitt ein. Zum Test der m4 Datei siehe Offene Punkte.
+Übergabe: Der Lauf steht aus. Danach führt Teammitglied T2 den Befehl oben aus und trägt die Ausgabe in diesen Abschnitt ein. Zum Test der m4 Datei siehe Offene Punkte.
+
+### Lauf nach D-335
+
+```
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider tests
+```
+
+Ausgabe:
+
+```
+offen
+```
+
+git status vor dem Lauf:
+
+```
+On branch factory/m3-m4-rv-c5a-testlauf-d335-status-a9
+nothing to commit, working tree clean
+```
+
+Die Warnungen zu einer nicht lesbaren globalen Git Ignore Datei habe ich weggelassen, weil sie den Heimverzeichnis Pfad des Rechners enthalten.
+
+Befund zu D-335: git status zeigt vor dem Lauf 0 .pyc Dateien. Ich fasse keine .pyc Datei an und lasse alle .pyc Dateien nach D-335 unberührt.
+
+D-165 Handprüfung: offen
+
+D-166 Handprüfung: offen
+
+D-169: offen
 
 ## Offene Punkte
 

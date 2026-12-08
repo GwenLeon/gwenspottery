@@ -57,3 +57,63 @@ def test_testlauf_has_no_pass_or_fail_counts_and_no_ok_lines():
     body = prose(section("Testlauf"))
     assert not COUNT_RESULT.search(body)
     assert not any(l.strip().lower() == "ok" or l.strip().endswith(": ok") for l in body.splitlines())
+
+
+CODE_BLOCK = re.compile(r"```[^\n]*\n(.*?)```", re.DOTALL)
+INLINE_CODE = re.compile(r"`[^`]*`")
+D_ID = re.compile(r"D-\d+")
+NO_BYTECODE_COMMAND = "PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider tests"
+
+
+def subsection():
+    body = section("Testlauf")
+    return body[body.index("### Lauf nach D-335"):]
+
+
+def test_lauf_nach_d335_subsection_sits_before_offene_punkte():
+    body = text()
+    assert body.index("## Testlauf") < body.index("### Lauf nach D-335") < body.index("## Offene Punkte")
+
+
+def test_lauf_nach_d335_gives_the_no_bytecode_command_in_a_code_block():
+    blocks = [b.strip() for b in CODE_BLOCK.findall(subsection())]
+    assert NO_BYTECODE_COMMAND in blocks
+
+
+def test_lauf_nach_d335_output_block_holds_only_offen():
+    assert re.search(r"Ausgabe:\s*```[^\n]*\n\s*offen\s*\n```", subsection())
+
+
+def test_git_status_block_is_the_recorded_output_under_its_label():
+    assert re.search(r"git status vor dem Lauf:\s*```[^\n]*\nOn branch .*?```", subsection(), re.DOTALL)
+
+
+def test_pyc_finding_cites_d335_and_states_the_count():
+    lines = prose(subsection()).splitlines()
+    pyc_lines = [l for l in lines if ".pyc" in l]
+    assert any("D-335" in l and "0 .pyc" in l for l in pyc_lines)
+    assert "schützen" not in section("Testlauf")
+
+
+def test_three_handpruefung_lines_are_offen_and_d169_has_no_name():
+    lines = [l.strip() for l in prose(section("Testlauf")).splitlines()]
+    assert "D-165 Handprüfung: offen" in lines
+    assert "D-166 Handprüfung: offen" in lines
+    assert "D-169: offen" in lines
+
+
+def test_testlauf_section_has_no_en_or_em_dash():
+    body = section("Testlauf")
+    assert "–" not in body
+    assert "—" not in body
+
+
+def test_testlauf_prose_has_no_hyphens_except_in_d_ids():
+    stripped = INLINE_CODE.sub("", prose(section("Testlauf")))
+    assert "-" not in D_ID.sub("", stripped)
+
+
+def test_testlauf_has_no_shell_permission_or_denial_text():
+    body = section("Testlauf").lower()
+    for word in ["permission", "denied", "denial", "approv", "abgelehnt", "erlaubt"]:
+        assert word not in body, word

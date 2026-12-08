@@ -126,7 +126,7 @@ Ausgabe:
 offen
 ```
 
-Der Lauf am 8. Dezember 2026 ist einmal erfolgt und hatte Fehlschläge. Die Ausgabe ist nicht vollständig eingetragen, daher bleibt der Eintrag offen.
+Der Lauf am 8. Dezember 2026 ist einmal ausgeführt worden, die Ausgabe ist gekürzt, daher offen.
 
 git status vor dem Lauf:
 

@@ -129,7 +129,7 @@ offen
 git status vor dem Lauf:
 
 ```
-On branch factory/m3-m4-rv-c5a-testlauf-d335-status-a9
+On branch factory/m3-m4-rv-c5a-r2-testlauf-d335-edit-a2
 nothing to commit, working tree clean
 ```
 
@@ -146,6 +146,8 @@ D-169: offen
 ## Offene Punkte
 
 Der pytest Lauf und der c2 Check sind geparkt, bis der Besitzer python3 und pytest erlaubt.
+
+Der Testlauf Test erwartet nur den Befehl mit den vier Testpfaden als eigene Zeile, die Befehle für den Skeleton Test und den Prüfzeilen Test stehen deshalb nur im Satz oben.
 
 Der Git Index ist nicht geprüft, weil keine Git Abfrage gelaufen ist. Die Existenz beider Testdateien ist nur durch Dateilesen bestätigt, und ob sie gegenüber dem vorherigen Stand verändert wurden, ist ohne Git nicht prüfbar.
 

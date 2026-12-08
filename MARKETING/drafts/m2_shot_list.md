@@ -4,7 +4,7 @@ Dieser Plan führt dich durch sieben Aufnahmen. Du brauchst zwei Sitzungen: Sitz
 
 ## Datenschutz zuerst
 
-1. Keine Hausnummer, keine Wegbeschreibung und kein Ortsname im Bild oder im Text. Hamburg nennst du nur als Stadt, in dem Satz zur persönlichen Lieferung.
+1. Nichts im Bild und im Text, was auf dein Zuhause schließen lässt. Keine Wegbeschreibung und kein Ortsname. Hamburg nennst du nur als Stadt, in dem Satz zur persönlichen Lieferung.
 2. Keine Namensschilder, keine Post, kein Blick aus dem Fenster auf die Umgebung.
 3. Kein Bild, das den Eingang, den Hausflur oder die Klingel zeigt.
 4. Ob und wo die Bilder erscheinen, entscheidest du selbst. Nichts geht ohne dich raus.
@@ -190,13 +190,25 @@ Dieser Plan führt dich durch sieben Aufnahmen. Du brauchst zwei Sitzungen: Sitz
 ## Nach dem Dreh
 
 1. Alle Clips und Fotos einmal durchsehen.
-2. Noch einmal auf Namen, Post, Hausnummer und Umgebung achten.
+2. Noch einmal auf Namen, Post und Umgebung achten.
 3. Die Bilder gehen erst raus, wenn du sie freigegeben hast.
 
-## Nachtrag 14.12.
+## Nachtrag Woche 14.12.
 
 Diese drei Aufnahmen fehlen noch für die Woche vom 14. bis 20. Dezember. Alles bleibt ein Entwurf, bis du freigibst. Keine Namen und keine Ortsangaben im Bild.
 
-1. Montag, 14.12., Reel: Clip mit Untertiteln, rund 15 Sekunden hochkant. Ton auf der Scheibe, Glasur aus dem Eimer, zum Schluss der fertige Frühstücksteller im Licht vom Fenster. Dazu zwei Sätze von dir.
-2. Dienstag, 15.12., Story: Werkbank im Tageslicht, mit einem gezeichneten Fensterrahmen als Umrandung. Ein kurzer Clip geht auch.
-3. Samstag, 19.12., Karussell: drei Bilder. Das Set für vier auf dem Familientisch, Hände von mehreren Generationen, eine handgeschriebene Karte daneben. Nur Hände, keine Gesichter. Einmal von oben, einmal von der Seite, Tageslicht.
+1. Montag, 14.12., Reel: Clip mit Untertiteln, rund 15 Sekunden hochkant. Ton auf der Scheibe, Glasur aus dem Eimer, zum Schluss der fertige Frühstücksteller im Licht vom Fenster. Dazu zwei Sätze von dir. Als Standbild für die Vorschau brauchst du dieses Foto:
+
+Foto folgt von Gwen: Bilder/social/montag_14_12_reel.jpg
+
+2. Dienstag, 15.12., Story: Werkbank im Tageslicht, mit einem gezeichneten Fensterrahmen als Umrandung. Ein kurzer Clip geht auch. Dazu dieses Foto:
+
+Foto folgt von Gwen: Bilder/social/dienstag_15_12_story.jpg
+
+3. Samstag, 19.12., Karussell: drei Bilder. Das Set für vier auf dem Familientisch, Hände von mehreren Generationen, eine handgeschriebene Karte daneben. Nur Hände, keine Gesichter. Einmal von oben, einmal von der Seite, Tageslicht. Dazu diese drei Fotos:
+
+Foto folgt von Gwen: Bilder/social/samstag_19_12_karussell_1.jpg
+
+Foto folgt von Gwen: Bilder/social/samstag_19_12_karussell_2.jpg
+
+Foto folgt von Gwen: Bilder/social/samstag_19_12_karussell_3.jpg

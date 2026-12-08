@@ -21,11 +21,12 @@
       ],
       "alt_text": "Standbild des Reels: ein Frühstücksteller in Schilfgrün auf hellem Holz, Tageslicht vom Fenster.",
       "images": [
-        "Foto folgt von Gwen"
+        "Bilder/social/montag_14_12_reel.jpg"
       ],
       "needs_from_gwen": [
-        "Reel drehen, rund 15 Sekunden hochkant, Shot steht im Nachtrag 14.12. unter Montag, 14.12.",
-        "Freigabe der Bildunterschrift"
+        "Reel drehen, rund 15 Sekunden hochkant, Shot steht im Nachtrag Woche 14.12. unter Montag, 14.12.",
+        "Freigabe der Bildunterschrift",
+        "Foto folgt von Gwen: Bilder/social/montag_14_12_reel.jpg"
       ]
     },
     {
@@ -48,11 +49,12 @@
       ],
       "alt_text": "Werkbank in der Werkstatt mit Ton und einem gezeichneten Fensterrahmen, Tageslicht.",
       "images": [
-        "Foto folgt von Gwen"
+        "Bilder/social/dienstag_15_12_story.jpg"
       ],
       "needs_from_gwen": [
-        "Foto der Werkbank bei Tageslicht, Shot steht im Nachtrag 14.12. unter Dienstag, 15.12.",
-        "Overlay Vorschlag freigeben"
+        "Foto der Werkbank bei Tageslicht, Shot steht im Nachtrag Woche 14.12. unter Dienstag, 15.12.",
+        "Overlay Vorschlag freigeben",
+        "Foto folgt von Gwen: Bilder/social/dienstag_15_12_story.jpg"
       ]
     },
     {
@@ -81,32 +83,6 @@
       ]
     },
     {
-      "id": "story_glasur_donnerstag",
-      "kind": "story",
-      "date": "2026-12-17",
-      "time": "12:30+01:00",
-      "format": "Story",
-      "overlay": {
-        "text": "Glasur aus der Nähe",
-        "markierung": "Vorschlag"
-      },
-      "caption": "Glasur aus der Nähe. Schilfgrün, mit dem Licht vom Fenster. Schreib mir, welche Schale bei dir auf den Tisch kommt.",
-      "hashtags": [
-        "#handgemachtekeramik",
-        "#keramikhamburg",
-        "#steinzeug",
-        "#handgetöpfert",
-        "#nordseeliebe"
-      ],
-      "alt_text": "Zwei Schalen in Schilfgrün ineinander auf hellem Leinen, weiße Wand im Hintergrund.",
-      "images": [
-        "Bilder/keramik-schalen-schilfgruen-leinen.jpeg"
-      ],
-      "needs_from_gwen": [
-        "Overlay Vorschlag freigeben"
-      ]
-    },
-    {
       "id": "feed_karussell_samstag",
       "kind": "feed",
       "date": "2026-12-19",
@@ -124,12 +100,17 @@
       ],
       "alt_text": "Ein Familientisch mit Tellern in Schilfgrün, Hände greifen nach dem Brot, daneben eine handgeschriebene Karte.",
       "images": [
-        "Foto folgt von Gwen"
+        "Bilder/social/samstag_19_12_karussell_1.jpg",
+        "Bilder/social/samstag_19_12_karussell_2.jpg",
+        "Bilder/social/samstag_19_12_karussell_3.jpg"
       ],
       "needs_from_gwen": [
-        "Drei Bilder für das Karussell fotografieren, Shots stehen im Nachtrag 14.12. unter Samstag, 19.12.",
+        "Drei Bilder für das Karussell fotografieren, Shots stehen im Nachtrag Woche 14.12. unter Samstag, 19.12.",
         "Datum 19.12. bestätigen, der Entwurf folgt dem Wochenplan",
-        "Vorschlagstext für Samstag, 19.12. freigeben"
+        "Vorschlagstext für Samstag, 19.12. freigeben",
+        "Foto folgt von Gwen: Bilder/social/samstag_19_12_karussell_1.jpg",
+        "Foto folgt von Gwen: Bilder/social/samstag_19_12_karussell_2.jpg",
+        "Foto folgt von Gwen: Bilder/social/samstag_19_12_karussell_3.jpg"
       ]
     }
   ]

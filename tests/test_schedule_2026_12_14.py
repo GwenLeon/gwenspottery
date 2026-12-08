@@ -1,4 +1,3 @@
-import datetime
 import json
 import re
 from pathlib import Path
@@ -8,6 +7,18 @@ SCHEDULE = ROOT / "MARKETING" / "schedule" / "2026-12-14.json"
 SHOT_LIST = ROOT / "MARKETING" / "drafts" / "m2_shot_list.md"
 
 PLACEHOLDER = "Foto folgt von Gwen"
+SOCIAL_PREFIX = "Bilder/social/"
+# Photos Gwen still has to deliver, per post id. Each path must also be named
+# in that post's needs_from_gwen and in the shot list Nachtrag.
+PLANNED_SOCIAL = {
+    "feed_reel_montag": ["Bilder/social/montag_14_12_reel.jpg"],
+    "story_werkbank_dienstag": ["Bilder/social/dienstag_15_12_story.jpg"],
+    "feed_karussell_samstag": [
+        "Bilder/social/samstag_19_12_karussell_1.jpg",
+        "Bilder/social/samstag_19_12_karussell_2.jpg",
+        "Bilder/social/samstag_19_12_karussell_3.jpg",
+    ],
+}
 # Only existing website photos. Never the WhatsApp photos or the logo.
 IMAGE_PATTERN = re.compile(r"^Bilder/(keramik-[a-z0-9-]+\.jpeg|hero_keramik\.jpg)$")
 ALLOWED_PRICES = {"350", "15", "20"}
@@ -18,7 +29,7 @@ FORBIDDEN_TERMS = [
     "versand", "versende", "verschick",
     "shop", "etsy", "pinterest",
 ]
-WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+DISCOUNT_WORDS = ["nachl", "rabatt"]
 REQUIRED_KEYS = {"date", "time", "format", "caption", "hashtags", "alt_text", "images", "needs_from_gwen"}
 # Fields that are not copy: file paths and ISO dates contain hyphens by design
 NON_COPY_KEYS = {"images", "date", "week_start"}
@@ -37,9 +48,14 @@ def shot_text():
 
 
 def nachtrag():
-    match = re.search(r"^## Nachtrag 14\.12\.\n(.*?)(?=^## |\Z)", shot_text(), flags=re.M | re.S)
-    assert match, "shot list has no 'Nachtrag 14.12.' section"
+    match = re.search(r"^## Nachtrag Woche 14\.12\.\n(.*?)(?=^## |\Z)", shot_text(), flags=re.M | re.S)
+    assert match, "shot list has no 'Nachtrag Woche 14.12.' section"
     return match.group(1)
+
+
+def social_paths(post):
+    """Every images entry of a post that points into Bilder/social/."""
+    return [image for image in post["images"] if image.startswith(SOCIAL_PREFIX)]
 
 
 def copy_strings(value, skip_keys=NON_COPY_KEYS):
@@ -59,16 +75,12 @@ def test_loads_json():
     data = schedule()
     assert data["week_start"] == "2026-12-14"
     assert data["status"] == "entwurf"
-    assert len(data["posts"]) == 5
-    kinds = [post["kind"] for post in data["posts"]]
-    assert kinds.count("feed") == 3
-    assert kinds.count("story") == 2
     for post in data["posts"]:
         assert REQUIRED_KEYS <= set(post), post.get("date")
         assert post["time"].endswith("+01:00"), post["time"]
         assert 5 <= len(post["hashtags"]) <= 8, post["date"]
         assert all(tag.startswith("#") for tag in post["hashtags"]), post["date"]
-    # The 16.12 feed text and the story overlays are suggestions for Gwen to decide on
+    # The 16.12 feed text and the story overlay are suggestions for Gwen to decide on
     by_date = {post["date"]: post for post in data["posts"]}
     assert by_date["2026-12-16"]["markierung"] == "Vorschlag"
     for post in data["posts"]:
@@ -79,19 +91,49 @@ def test_loads_json():
     assert any("[DATUM]" in item for post in data["posts"] for item in post["needs_from_gwen"])
 
 
-def test_media_paths_exist():
-    lines = nachtrag().splitlines()
+def test_post_counts():
+    kinds = [post["kind"] for post in schedule()["posts"]]
+    assert len(kinds) == 4
+    assert kinds.count("feed") == 3
+    assert kinds.count("story") == 1
+
+
+def test_owner_approved_false():
+    data = schedule()
+    assert data["owner_approved"] is False
+
+
+def test_planned_social_matches_schedule():
+    by_id = {post["id"]: post for post in posts()}
+    assert set(PLANNED_SOCIAL) <= set(by_id)
+    # Drift guard in both directions: every social image in a post is planned, and every planned path is used
+    for post_id, post in by_id.items():
+        assert social_paths(post) == PLANNED_SOCIAL.get(post_id, []), post_id
+
+
+def test_media_exists_or_listed_in_needs_from_gwen():
     for post in posts():
         for image in post["images"]:
-            if image == PLACEHOLDER:
-                day = datetime.date.fromisoformat(post["date"])
-                weekday = WEEKDAYS[day.weekday()]
-                label = f"{weekday}, {day.day:02d}.{day.month:02d}."
-                matches = [line for line in lines if label in line and post["format"] in line]
-                assert matches, f"no Nachtrag line for {label} {post['format']}"
-                continue
-            assert IMAGE_PATTERN.match(image), image
-            assert (ROOT / image).is_file(), image
+            if (ROOT / image).is_file():
+                # A delivered photo is fine if it is a website photo or a planned social photo
+                assert IMAGE_PATTERN.match(image) or image in PLANNED_SOCIAL.get(post["id"], []), image
+            else:
+                assert f"{PLACEHOLDER}: {image}" in post["needs_from_gwen"], (post["id"], image)
+
+
+def test_shot_list_nachtrag_names_social_paths():
+    lines = nachtrag().splitlines()
+    paths = {path for post in posts() for path in social_paths(post)}
+    paths |= {path for planned in PLANNED_SOCIAL.values() for path in planned}
+    assert paths, "schedule has no planned Bilder/social paths"
+    for path in sorted(paths):
+        assert any(line.strip() == f"{PLACEHOLDER}: {path}" for line in lines), path
+
+
+def test_shot_list_no_discount_word():
+    lowered = shot_text().lower()
+    for word in DISCOUNT_WORDS:
+        assert word not in lowered, word
 
 
 def test_no_dashes():
@@ -118,8 +160,3 @@ def test_no_forbidden_terms():
         lowered = text.lower()
         for term in FORBIDDEN_TERMS:
             assert term not in lowered, (term, text)
-
-
-def test_owner_approved_false():
-    data = schedule()
-    assert data["owner_approved"] is False

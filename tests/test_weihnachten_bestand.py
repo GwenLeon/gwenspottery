@@ -121,6 +121,8 @@ def assert_no_dashes(text):
         body = line.lstrip()
         if body.startswith("- "):
             body = body[2:]
+        # Inline Code wie Karten IDs ist kein Fließtext.
+        body = re.sub(r"`[^`]*`", " ", body)
         # URLs, Pfade und E Mail Adressen sind keine Satzzeichen.
         words = [w for w in body.split() if "/" not in w and "@" not in w]
         joined = " ".join(words)
@@ -184,6 +186,48 @@ def test_dash_check_ignores_urls_and_bullets():
         assert_no_dashes("Set — fein")
     with pytest.raises(AssertionError, match="Bindestrich"):
         assert_no_dashes("Der Owner-Schritt")
+
+
+def test_dash_check_ignores_inline_code():
+    assert_no_dashes("Die Karte `m3-m4-rv-parked-pytest-c2` ist geparkt.")
+    with pytest.raises(AssertionError, match="Bindestrich"):
+        assert_no_dashes("Die Karte m3-m4-rv-parked-pytest-c2 ist geparkt.")
+    with pytest.raises(AssertionError, match="Bindestrich"):
+        assert_no_dashes("Die `Karte` ist ein Owner-Schritt.")
+
+
+CARD_ID = "m3-m4-rv-parked-pytest-c2"
+
+
+def assert_open_points(text):
+    body = section(text, "Offene Punkte").strip()
+    assert body, "Abschnitt Offene Punkte ist leer"
+    assert "\n" not in body, "Offene Punkte braucht genau einen Satz"
+    prose = re.sub(r"`[^`]*`", "", body)
+    ends = re.findall(r"[.!?](?=\s|$)", prose)
+    assert len(ends) == 1 and prose.rstrip().endswith((".", "!", "?")), (
+        "Offene Punkte braucht genau einen Satz"
+    )
+    assert "Testlauf" in body and "Commit" in body, "Testlauf und Commit fehlen"
+    assert "offen" in body, "Status offen fehlt"
+    assert f"`{CARD_ID}`" in body, "Karten ID fehlt"
+    assert "(" not in prose and ")" not in prose, "Klammern in Offene Punkte"
+    assert_no_dashes(body)
+
+
+def test_open_points_one_sentence():
+    text = read_doc()
+    assert CARD_ID in section(text, "Offene Punkte")
+    assert_open_points(text)
+    two = text.replace(
+        f"`{CARD_ID}` nach.", f"`{CARD_ID}` nach. Mehr folgt.", 1
+    )
+    assert two != text
+    with pytest.raises(AssertionError, match="genau einen Satz"):
+        assert_open_points(two)
+    no_id = text.replace(f"`{CARD_ID}`", "Karte", 1)
+    with pytest.raises(AssertionError, match="Karten ID"):
+        assert_open_points(no_id)
 
 
 def test_ratings_valid():

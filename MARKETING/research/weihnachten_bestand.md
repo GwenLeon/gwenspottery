@@ -51,6 +51,10 @@ PYTHONDONTWRITEBYTECODE=1 python3 -I -m pytest -p no:cacheprovider tests/test_we
 
 Die Testdatei tests/test_weihnachten_bestand.py ist vorhanden. Ob der Test besteht, ist unbekannt, bis der Lauf erfolgt ist.
 
+## Offene Punkte
+
+Der Testlauf und der Commit sind noch offen, beide hole ich über die geparkte pytest Karte `m3-m4-rv-parked-pytest-c2` nach.
+
 ## Notizen
 
 Metricool, lokaler Beleg MARKETING/research/_parts/metricool.md. Das Zugriffsdatum laut Quelle ist 30.11.2026 (MARKETING/research/_parts/metricool.md:3). Ich habe die Seiten heute nicht selbst geöffnet.

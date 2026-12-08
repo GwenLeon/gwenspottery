@@ -9,6 +9,9 @@ SHOT_LIST = ROOT / "MARKETING" / "drafts" / "m2_shot_list.md"
 
 PLACEHOLDER = "Foto folgt von Gwen"
 SOCIAL_PREFIX = "Bilder/social/"
+# The becher post uses the existing website photo, not a dated social crop
+BECHER_PHOTO = "Bilder/keramik-becher-schilfgruen.jpeg"
+DATED_SOCIAL_PREFIX = "Bilder/social/2026-12-14-"
 # Photos Gwen still has to deliver, per post id. Each path must also be named
 # in that post's needs_from_gwen and in the shot list Nachtrag.
 PLANNED_SOCIAL = {
@@ -184,3 +187,17 @@ def test_no_forbidden_terms():
         lowered = text.lower()
         for term in FORBIDDEN_TERMS:
             assert term not in lowered, (term, text)
+
+
+def test_becher_uses_source_photo():
+    # The 16.12 becher post keeps the existing website photo, no 2026-12-14 social crop is made
+    by_id = {post["id"]: post for post in posts()}
+    becher = by_id["bechermittwoch"]
+    assert becher["media"] == [BECHER_PHOTO]
+    assert (ROOT / BECHER_PHOTO).is_file(), BECHER_PHOTO
+    for post in posts():
+        for image in post["media"]:
+            assert not image.startswith(DATED_SOCIAL_PREFIX), (post["id"], image)
+    # The crop note tells Gwen the 4:5 frame and the 1080 px width at upload
+    crop_notes = [item for item in becher["needs_from_gwen"] if "4:5" in item and "1080" in item]
+    assert crop_notes, becher["needs_from_gwen"]

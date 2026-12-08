@@ -73,7 +73,8 @@
       ],
       "needs_from_gwen": [
         "Letzten Anfragetermin [DATUM] festlegen, der Text bleibt bis dahin offen",
-        "Vorschlagstext für Mittwoch, 16.12. freigeben"
+        "Vorschlagstext für Mittwoch, 16.12. freigeben",
+        "Beim Hochladen das Becherfoto im Hochformat 4:5 zuschneiden, 1080 px breit"
       ]
     },
     {
